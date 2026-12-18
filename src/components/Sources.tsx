@@ -5,7 +5,7 @@ export function Sources() {
   return (
     <Section
       id="bronnen"
-      index="07"
+      index="08"
       title="Bronnen"
       lede="De cijfers op deze pagina komen uit de onderstaande openbare publicaties."
     >

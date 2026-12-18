@@ -54,7 +54,7 @@ export function Faq() {
   return (
     <Section
       id="vragen"
-      index="06"
+      index="07"
       title="Veelgestelde vragen"
       lede="Vier vragen over het maximumtarief, lokale afspraken, de gasprijskoppeling en de aansluitplicht."
     >
