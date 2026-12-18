@@ -37,4 +37,4 @@ Handmatig kan ook: draai `npm run build` en publiceer de inhoud van `dist`.
 
 ## Cijfers
 
-De bedragen staan in `src/figures.ts`. De formules staan in `src/calc.ts`. `npm test` controleert het rekenvoorbeeld van 22 GJ en de gepubliceerde procenten.
+De bedragen staan in `src/figures.ts`. De formules staan in `src/calc.ts`. De warmte-etiketten van 2025 staan in `src/data/ennatuurlijkNetworks2025.ts`. `npm test` controleert het rekenvoorbeeld van 22 GJ, de gepubliceerde procenten en die etiketten.

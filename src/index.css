@@ -958,4 +958,317 @@ tbody th {
   a {
     color: inherit;
   }
+
+  .gas-chart.is-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.gas-summary {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+}
+
+.gas-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+.gas-stat.is-highlight {
+  background: var(--pine-soft);
+  border-color: var(--pine);
+}
+
+.gas-figure {
+  margin: 0.1rem 0 0.15rem;
+  font-family: var(--serif);
+  font-size: 2.05rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gas-figure span {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.gas-sub,
+.gas-pair {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.gas-pair + .gas-pair {
+  margin-top: 0.2rem;
+}
+
+.gas-pair strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.gas-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.gas-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gas-sort button,
+.gas-view {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.4rem 0.7rem;
+}
+
+.gas-sort button[aria-pressed='true'],
+.gas-view[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.gas-search {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 16rem;
+  min-width: min(100%, 14rem);
+}
+
+.gas-search span {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.gas-search input {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--ink);
+  padding: 0.42rem 0.6rem;
+}
+
+.gas-count {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  font-size: 0.92rem;
+}
+
+.gas-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+}
+
+.swatch-ketel {
+  background: var(--heat);
+}
+
+.swatch-wkk {
+  background: #a56b2a;
+}
+
+.swatch-rest {
+  background: #e4dccf;
+  border: 1px solid var(--line);
+}
+
+.gas-chart {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.8rem 0.85rem;
+}
+
+.gas-chart.is-scroll {
+  max-height: 36rem;
+  overflow: auto;
+}
+
+.gas-axis,
+.gas-row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 14.5rem) minmax(0, 1fr) 3.6rem;
+  gap: 0.3rem 0.75rem;
+  align-items: center;
+}
+
+.gas-axis {
+  background: var(--card);
+  padding-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gas-chart.is-scroll .gas-axis {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.gas-axis-bar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.gas-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gas-item {
+  margin: 0;
+}
+
+.gas-row {
+  padding: 0.28rem 0;
+}
+
+.gas-row.is-warande {
+  background: var(--pine-soft);
+  box-shadow: inset 3px 0 0 var(--pine);
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.gas-name,
+.gas-pct,
+.gas-note,
+.gas-empty {
+  margin: 0;
+}
+
+.gas-name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.gas-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  background: var(--pine);
+  color: var(--card);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  padding: 0.05rem 0.38rem;
+  vertical-align: 0.12em;
+}
+
+.gas-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gas-track {
+  display: flex;
+  height: 0.9rem;
+  width: 100%;
+  background:
+    linear-gradient(to right, transparent 49.75%, var(--line) 49.75%, var(--line) 50.25%, transparent 50.25%),
+    #e4dccf;
+}
+
+.gas-ketel {
+  background: var(--heat);
+  height: 100%;
+}
+
+.gas-wkk {
+  background: #a56b2a;
+  height: 100%;
+}
+
+.gas-pct {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gas-note {
+  margin: 0.55rem 0 0.15rem;
+  color: var(--pine);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.gas-empty {
+  margin: 0.4rem 0 0.2rem;
+}
+
+.gas-source {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (min-width: 800px) {
+  .gas-summary {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .gas-axis,
+  .gas-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .gas-track,
+  .gas-axis-bar {
+    grid-column: 1 / -1;
+  }
+
+  .gas-axis > span:empty {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .gas-stat,
+  .gas-chart,
+  .gas-ketel,
+  .gas-wkk,
+  .gas-track {
+    border: 1px solid CanvasText;
+  }
 }
