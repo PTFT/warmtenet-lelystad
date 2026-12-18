@@ -40,9 +40,14 @@ export function Header() {
           <span>Bewonersuitleg</span>
           <span aria-hidden="true">·</span>
           <span>Stadsverwarming Lelystad</span>
-          <span className="mast-spacer" />
-          <span>Onafhankelijk, op basis van openbare bronnen</span>
         </div>
+        <p className="independence">
+          <span className="wrap independence-inner">
+            <strong className="independence-mark">Onafhankelijk bewonersinitiatief</strong>
+            {' '}
+            — niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad
+          </span>
+        </p>
       </div>
       <header className="site-header">
         <div className="wrap header-inner">
