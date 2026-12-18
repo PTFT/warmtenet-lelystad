@@ -10,7 +10,7 @@ export function Biomass() {
   return (
     <Section
       id="biomassa"
-      index="05"
+      index="06"
       title="Biomassaprijzen en een gerechtvaardigde prijs"
       lede="Houtsnippers werden in 2026 duurder. Hieronder staat wat dat doet met de prijs van 1 GJ thuis, en welk deel van de tariefstijging daarmee te verklaren is."
     >

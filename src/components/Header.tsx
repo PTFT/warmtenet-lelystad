@@ -5,6 +5,7 @@ const links = [
   ['rekentool', 'Rekentool'],
   ['tarieven', 'Tarieven'],
   ['opwekking', 'Opwekking'],
+  ['gas-per-warmtenet', 'Gas per warmtenet'],
   ['biomassa', 'Biomassa'],
   ['vragen', 'Vragen'],
   ['bronnen', 'Bronnen'],
