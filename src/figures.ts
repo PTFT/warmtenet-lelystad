@@ -1,0 +1,197 @@
+/** Verified public figures. Amounts that are money are stored in euro cents. */
+
+export const money = {
+  gj2026: 4097,
+  gj2027: 5931,
+  fixedHeat2026: 61566,
+  fixedHeat2027: 68395,
+  meter2026: 3373,
+  meter2027: 3551,
+  unit2026: 17851,
+  unit2027: 18408,
+  fixed2026: 82790,
+  fixed2027: 90354,
+  enecoGj: 5931,
+  enecoFixed: 86517,
+  vattenfallGj: 5650,
+  vattenfallFixed: 87300,
+} as const
+
+export const tariffRows = [
+  {
+    id: 'gj',
+    label: 'Levering per GJ',
+    y2026: money.gj2026,
+    y2027: money.gj2027,
+    emphasize: false,
+  },
+  {
+    id: 'heat',
+    label: 'Vaste kosten warmte',
+    y2026: money.fixedHeat2026,
+    y2027: money.fixedHeat2027,
+    emphasize: false,
+  },
+  {
+    id: 'meter',
+    label: 'Meetkosten',
+    y2026: money.meter2026,
+    y2027: money.meter2027,
+    emphasize: false,
+  },
+  {
+    id: 'unit',
+    label: 'Huur afleverset',
+    y2026: money.unit2026,
+    y2027: money.unit2027,
+    emphasize: false,
+  },
+  {
+    id: 'fixed',
+    label: 'Totaal vaste kosten',
+    y2026: money.fixed2026,
+    y2027: money.fixed2027,
+    emphasize: true,
+  },
+] as const
+
+export const suppliers = [
+  {
+    id: 'ennatuurlijk',
+    name: 'Ennatuurlijk',
+    gj: money.gj2027,
+    fixed: money.fixed2027,
+    note: 'Volle ACM-maximum',
+  },
+  {
+    id: 'eneco',
+    name: 'Eneco',
+    gj: money.enecoGj,
+    fixed: money.enecoFixed,
+    note: 'Zelfde GJ-prijs, lager vastrecht',
+  },
+  {
+    id: 'vattenfall',
+    name: 'Vattenfall',
+    gj: money.vattenfallGj,
+    fixed: money.vattenfallFixed,
+    note: 'Onder het maximum per GJ',
+  },
+] as const
+
+export const usageBounds = {
+  min: 5,
+  max: 50,
+  step: 1,
+  defaultGj: 22,
+} as const
+
+export const costBounds = {
+  min: 25,
+  max: 35,
+  step: 0.5,
+  defaultEuro: 30,
+  defaultCents: 3000,
+} as const
+
+export const heat = {
+  y2025: {
+    salesGj: 30079,
+    biomass: 96,
+    gas: 4,
+    co2Kg: 3.7,
+    savingVsBoiler: 94,
+    loss: 42,
+    networkInLabel: '51.900',
+  },
+  y2024: {
+    salesGj: 27473,
+    biomass: 97,
+    gas: 3,
+    co2Kg: 3.1,
+    loss: 42,
+  },
+} as const
+
+export const market = {
+  destatisPercent: 29.2,
+  baltpoolPercent: 60,
+  baltpoolFrom: 20,
+  baltpoolTo: 32,
+  baltpoolPerGj: 9,
+  chipsTonLow: 65,
+  chipsTonHigh: 75,
+  chipsGjLow: 8,
+  chipsGjHigh: 10,
+  gjPerTon: 9,
+} as const
+
+export const costStack = {
+  boilerEfficiency: 95,
+  networkLoss: 42,
+  fuelPerDeliveredGj: 1.8,
+  biomassShare: 96,
+  gasShare: 4,
+  fuelLow: 18,
+  fuelHigh: 24,
+  vat: 21,
+  variableLow: 5,
+  variableHigh: 10,
+  deliveredLow: 25,
+  deliveredHigh: 35,
+  explainableGjLow: 4,
+  explainableGjHigh: 7,
+  explainablePctLow: 10,
+  explainablePctHigh: 17,
+  explainableFixedLow: 3,
+  explainableFixedHigh: 4,
+  designTons: 30000,
+  radiusKm: 70,
+} as const
+
+export const sources = [
+  {
+    title: 'Ennatuurlijk – Tarieven 2027',
+    href: 'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend',
+  },
+  {
+    title: 'Ennatuurlijk – Warmtenet Lelystad',
+    href: 'https://ennatuurlijk.nl/leveringsservice/in-jouw-buurt/warmtenet-lelystad',
+  },
+  {
+    title: 'Ennatuurlijk – Cijfers warmte-etiketten 2025 (PDF)',
+    href: 'https://ennatuurlijk.nl/sites/default/files/2026-05/Cijfers%20warmte-etiketten%202025.pdf',
+  },
+  {
+    title: 'Ennatuurlijk – Invloed van de gasprijs op warmtetarieven',
+    href: 'https://ennatuurlijk.nl/leveringsservice/inspiratie/waarom-heeft-de-gasprijs-invloed-op-mijn-warmtetarief',
+  },
+  {
+    title: 'ACM – Maximumtarieven warmte 2027',
+    href: 'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast',
+  },
+  {
+    title: 'NOS – Gebruik warmtenet wordt fors duurder (dec 2026)',
+    href: 'https://nos.nl/artikel/2644048-gebruik-warmtenet-wordt-fors-duurder-voor-klanten-vattenfall-en-ennatuurlijk',
+  },
+  {
+    title: 'Keuze.nl – Stadsverwarming kosten 2027',
+    href: 'https://www.keuze.nl/energie/stadsverwarming-kosten',
+  },
+  {
+    title: 'Perpetual Next – Warmtecentrale Lelystad (Primco)',
+    href: 'https://perpetualnext.com/divisies/locaties/lelystad/',
+  },
+  {
+    title: 'EEF Flevoland – Primco biomassacentrale',
+    href: 'https://www.eef-flevoland.nl/biomassacentrale-primco-lelystad-draait-goed-eerste-jaar/',
+  },
+  {
+    title: 'De Groene Kolenboer / Destatis – Prijsontwikkeling houtsnippers 2026',
+    href: 'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/',
+  },
+  {
+    title: 'Baltpool – What is driving biomass prices higher (okt 2026)',
+    href: 'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/',
+  },
+] as const
