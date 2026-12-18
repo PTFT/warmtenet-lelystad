@@ -256,8 +256,28 @@ h3 {
   padding: 0.5rem 0;
 }
 
-.mast-spacer {
-  flex: 1 1 auto;
+.independence {
+  margin: 0;
+  background: var(--pine-soft);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.independence-inner {
+  display: block;
+  padding: 0.48rem 0;
+}
+
+.independence-mark {
+  display: inline;
+  background: var(--pine);
+  color: var(--card);
+  font-weight: 700;
+  padding: 0.08rem 0.42rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .site-header {
@@ -924,7 +944,9 @@ tbody th {
   .calc,
   .callout,
   .table-wrap,
-  .steps li {
+  .steps li,
+  .independence,
+  .independence-mark {
     border: 1px solid CanvasText;
   }
 }
@@ -943,6 +965,13 @@ tbody th {
   .site-header,
   .calc-controls {
     position: static;
+  }
+
+  .independence,
+  .independence-mark {
+    background: transparent;
+    color: inherit;
+    padding: 0;
   }
 
   .faq-panel.is-shut {
