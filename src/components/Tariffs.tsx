@@ -38,7 +38,9 @@ export function Tariffs() {
         <p className="fine">
           Het totaal vaste kosten is de som van vaste kosten warmte, meetkosten en huur van de
           afleverset. De prijs per GJ komt daar nog bij. Het verschil per GJ is{' '}
-          {euroFromCents(money.gj2027 - money.gj2026)}.
+          {euroFromCents(money.gj2027 - money.gj2026)}. Ennatuurlijk komt daarmee op{' '}
+          {euroFromCents(money.fixed2027)}. Het persbericht van de ACM noemt €903,53. Het verschil
+          van €0,01 komt door afronding van de onderliggende ACM-onderdelen.
         </p>
       </div>
 

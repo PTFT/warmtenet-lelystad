@@ -17,8 +17,11 @@ export function Biomass() {
       <h3>Wat er in 2026 met de houtsnipperprijs gebeurde</h3>
       <ul className="plain-list">
         <li>
-          De Duitse producentenprijsindex van Destatis stond in september 2026{' '}
-          {formatNl(market.destatisPercent, 1)}% hoger dan een jaar eerder.
+          De Duitse producentenprijsindex van Destatis voor industriële houtsnippers stond in
+          oktober 2026 {formatNl(market.destatisPercent, 1)}% hoger dan een jaar eerder
+          (gepubliceerd op 10 december 2026). Deze index meet industriële houtsnippers, niet
+          houtsnippers uit het bos. Destatis Energiehout stond in september 2026{' '}
+          {formatNl(market.destatisEnergiehoutPercent, 1)}% hoger dan een jaar eerder.
         </li>
         <li>
           Op de Europese biomassabeurs Baltpool lagen de contracten voor het vierde kwartaal
