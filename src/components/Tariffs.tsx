@@ -1,59 +1,65 @@
 import { money, suppliers, tariffRows } from '../figures.ts'
 import { changePercent, euroFromCents, formatPercent } from '../format.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
 
 export function Tariffs() {
+  const { locale, messages } = useLanguage()
+
   return (
     <Section
       id="tarieven"
       index="03"
-      title="Tarieven 2026 en 2027"
-      lede="Het standaardtarief van Ennatuurlijk is inclusief btw en gelijk aan het maximum van de ACM. Daaronder staan de drie grote leveranciers naast elkaar."
+      title={messages.tariffs.title}
+      lede={messages.tariffs.lede}
     >
       <div className="table-block">
-        <p className="scroll-hint">Op een smal scherm veeg je de tabel opzij.</p>
+        <p className="scroll-hint">{messages.scrollHint}</p>
         <div className="table-wrap">
           <table>
-            <caption>Ennatuurlijk standaardtarief, inclusief btw, gelijk aan het ACM-maximum</caption>
+            <caption>{messages.tariffs.caption}</caption>
             <thead>
               <tr>
-                <th scope="col">Onderdeel</th>
+                <th scope="col">{messages.tariffs.item}</th>
                 <th scope="col">2026</th>
                 <th scope="col">2027</th>
-                <th scope="col">Stijging</th>
+                <th scope="col">{messages.tariffs.increase}</th>
               </tr>
             </thead>
             <tbody>
               {tariffRows.map((row) => (
                 <tr key={row.id} className={row.emphasize ? 'is-total' : undefined}>
-                  <th scope="row">{row.label}</th>
-                  <td className="num">{euroFromCents(row.y2026)}</td>
-                  <td className="num">{euroFromCents(row.y2027)}</td>
-                  <td className="num delta">{formatPercent(changePercent(row.y2026, row.y2027))}</td>
+                  <th scope="row">{messages.tariffs.rows[row.id]}</th>
+                  <td className="num">{euroFromCents(row.y2026, locale)}</td>
+                  <td className="num">{euroFromCents(row.y2027, locale)}</td>
+                  <td className="num delta">
+                    {formatPercent(changePercent(row.y2026, row.y2027), 1, locale)}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="fine">
-          Het totaal vaste kosten is de som van vaste kosten warmte, meetkosten en huur van de
-          afleverset. De prijs per GJ komt daar nog bij. Het verschil per GJ is{' '}
-          {euroFromCents(money.gj2027 - money.gj2026)}. Ennatuurlijk komt daarmee op{' '}
-          {euroFromCents(money.fixed2027)}. Het persbericht van de ACM noemt €903,53. Het verschil
-          van €0,01 komt door afronding van de onderliggende ACM-onderdelen.
+          {messages.tariffs.fine(
+            euroFromCents(money.gj2027 - money.gj2026, locale),
+            euroFromCents(money.fixed2027, locale),
+            euroFromCents(money.acmFixed2027, locale),
+            euroFromCents(1, locale),
+          )}
         </p>
       </div>
 
       <div className="table-block">
-        <p className="scroll-hint">Op een smal scherm veeg je de tabel opzij.</p>
+        <p className="scroll-hint">{messages.scrollHint}</p>
         <div className="table-wrap">
           <table>
-            <caption>Grote drie warmteleveranciers in 2027, inclusief btw</caption>
+            <caption>{messages.tariffs.suppliersCaption}</caption>
             <thead>
               <tr>
-                <th scope="col">Leverancier</th>
-                <th scope="col">Per GJ</th>
-                <th scope="col">Vaste kosten per jaar</th>
+                <th scope="col">{messages.tariffs.supplier}</th>
+                <th scope="col">{messages.tariffs.perGj}</th>
+                <th scope="col">{messages.tariffs.fixedPerYear}</th>
               </tr>
             </thead>
             <tbody>
@@ -61,20 +67,16 @@ export function Tariffs() {
                 <tr key={supplier.id} className={supplier.id === 'ennatuurlijk' ? 'is-here' : undefined}>
                   <th scope="row">
                     {supplier.name}
-                    <span className="row-note">{supplier.note}</span>
+                    <span className="row-note">{messages.tariffs.notes[supplier.id]}</span>
                   </th>
-                  <td className="num">{euroFromCents(supplier.gj)}</td>
-                  <td className="num">{euroFromCents(supplier.fixed)}</td>
+                  <td className="num">{euroFromCents(supplier.gj, locale)}</td>
+                  <td className="num">{euroFromCents(supplier.fixed, locale)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="fine">
-          Ennatuurlijk rekent het volle ACM-maximum. Eneco zit op dezelfde prijs per GJ, met een
-          lager vastrecht. Vattenfall zit daaronder op de GJ-prijs. Op het warmtenet in Warande
-          levert Ennatuurlijk; overstappen naar een andere leverancier kan niet.
-        </p>
+        <p className="fine">{messages.tariffs.suppliersFine}</p>
       </div>
     </Section>
   )

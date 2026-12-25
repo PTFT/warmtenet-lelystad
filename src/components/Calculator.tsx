@@ -10,17 +10,25 @@ import {
   signedEuroFromCents,
   signedEuroWholeFromCents,
 } from '../format.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
 
 export function Calculator() {
+  const { locale, messages } = useLanguage()
   const usageId = useId()
   const rateId = useId()
   const [gj, setGj] = useState<number>(usageBounds.defaultGj)
   const [gjDraft, setGjDraft] = useState(String(usageBounds.defaultGj))
   const [rate, setRate] = useState<number>(costBounds.defaultEuro)
   const [rateDraft, setRateDraft] = useState(formatInput(costBounds.defaultEuro, costBounds.step))
+  const [draftLocale, setDraftLocale] = useState(locale)
 
   const result = breakdown(gj, Math.round(rate * 100))
   const maxBar = Math.max(result.year2026, result.year2027, result.costBased)
+
+  if (draftLocale !== locale) {
+    setDraftLocale(locale)
+    setRateDraft(formatInput(rate, costBounds.step, locale))
+  }
 
   function commitGj(raw: string, snapOnBlur: boolean) {
     const parsed = parseNl(raw)
@@ -36,12 +44,12 @@ export function Calculator() {
   function commitRate(raw: string, snapOnBlur: boolean) {
     const parsed = parseNl(raw)
     if (parsed === null || (!snapOnBlur && (parsed < costBounds.min || parsed > costBounds.max))) {
-      setRateDraft(snapOnBlur ? formatInput(rate, costBounds.step) : raw)
+      setRateDraft(snapOnBlur ? formatInput(rate, costBounds.step, locale) : raw)
       return
     }
     const next = snapToStep(parsed, costBounds.min, costBounds.max, costBounds.step)
     setRate(next)
-    setRateDraft(snapOnBlur ? formatInput(next, costBounds.step) : raw)
+    setRateDraft(snapOnBlur ? formatInput(next, costBounds.step, locale) : raw)
   }
 
   function setUsage(next: number) {
@@ -51,7 +59,7 @@ export function Calculator() {
 
   function setCost(next: number) {
     setRate(next)
-    setRateDraft(formatInput(next, costBounds.step))
+    setRateDraft(formatInput(next, costBounds.step, locale))
   }
 
   return (
@@ -60,11 +68,8 @@ export function Calculator() {
         <div className="section-head">
           <p className="section-index">02</p>
           <div>
-            <h2 id="rekentool-title">Wat betekent dit voor jouw rekening?</h2>
-            <p className="lede">
-              Zet je jaarverbruik in gigajoule. Je ziet de jaarkosten van 2026 en 2027, het
-              verschil, en wat dezelfde warmte zou kosten bij een kostengebaseerd tarief.
-            </p>
+            <h2 id="rekentool-title">{messages.calc.title}</h2>
+            <p className="lede">{messages.calc.lede}</p>
           </div>
         </div>
 
@@ -75,7 +80,7 @@ export function Calculator() {
           >
             <div className="field">
               <div className="field-top">
-                <label htmlFor={usageId}>Jaarlijks warmteverbruik</label>
+                <label htmlFor={usageId}>{messages.calc.usageLabel}</label>
                 <div className="unit-input">
                   <input
                     id={usageId}
@@ -97,8 +102,8 @@ export function Calculator() {
                 max={usageBounds.max}
                 step={usageBounds.step}
                 value={gj}
-                aria-label="Jaarlijks warmteverbruik in gigajoule"
-                aria-valuetext={`${gj} gigajoule`}
+                aria-label={messages.calc.usageAria}
+                aria-valuetext={messages.calc.usageValue(gj)}
                 onChange={(event) => setUsage(Number(event.target.value))}
               />
               <div className="range-scale">
@@ -106,10 +111,9 @@ export function Calculator() {
                 <span>{usageBounds.max} GJ</span>
               </div>
               <p className="hint" id={`${usageId}-hint`}>
-                Tussen {usageBounds.min} en {usageBounds.max} GJ. {usageBounds.defaultGj} GJ is
-                het rekenvoorbeeld op deze pagina.
+                {messages.calc.usageHint(usageBounds.min, usageBounds.max, usageBounds.defaultGj)}
               </p>
-              <div className="presets" role="group" aria-label="Snelkeuze verbruik">
+              <div className="presets" role="group" aria-label={messages.calc.presets}>
                 {[10, 22, 30, 40].map((preset) => (
                   <button
                     key={preset}
@@ -125,7 +129,7 @@ export function Calculator() {
 
             <div className="field">
               <div className="field-top">
-                <label htmlFor={rateId}>Kostengebaseerd tarief</label>
+                <label htmlFor={rateId}>{messages.calc.rateLabel}</label>
                 <div className="unit-input">
                   <input
                     id={rateId}
@@ -147,8 +151,8 @@ export function Calculator() {
                 max={costBounds.max}
                 step={costBounds.step}
                 value={rate}
-                aria-label="Kostengebaseerd tarief per gigajoule"
-                aria-valuetext={`${formatInput(rate, costBounds.step)} euro per gigajoule`}
+                aria-label={messages.calc.rateAria}
+                aria-valuetext={messages.calc.rateValue(formatInput(rate, costBounds.step, locale))}
                 onChange={(event) => setCost(Number(event.target.value))}
               />
               <div className="range-scale">
@@ -156,51 +160,61 @@ export function Calculator() {
                 <span>€{costBounds.max}</span>
               </div>
               <p className="hint" id={`${rateId}-hint`}>
-                Schatting tussen €{costBounds.min} en €{costBounds.max} per GJ. Standaard €{costBounds.defaultEuro}. Het vastrecht blijft {euroFromCents(money.fixed2027)}.
+                {messages.calc.rateHint(
+                  costBounds.min,
+                  costBounds.max,
+                  costBounds.defaultEuro,
+                  euroFromCents(money.fixed2027, locale),
+                )}
               </p>
             </div>
           </form>
 
           <div className="calc-results">
             <div className="callout" aria-live="polite">
-              <p className="callout-kicker">Extra in 2027, afgerond op hele euro’s</p>
+              <p className="callout-kicker">{messages.calc.extraKicker}</p>
               <p className="callout-title">
-                Van {euroWholeFromCents(result.year2026)} naar {euroWholeFromCents(result.year2027)}
+                {messages.calc.extraTitle(
+                  euroWholeFromCents(result.year2026, locale),
+                  euroWholeFromCents(result.year2027, locale),
+                )}
               </p>
               <p className="callout-detail">
-                {signedEuroWholeFromCents(result.extraYear)} per jaar, ongeveer{' '}
-                {signedEuroWholeFromCents(result.extraMonth)} per maand (
-                {formatPercent(result.extraPercent)}).
+                {messages.calc.extraDetail(
+                  signedEuroWholeFromCents(result.extraYear, locale),
+                  signedEuroWholeFromCents(result.extraMonth, locale),
+                  formatPercent(result.extraPercent, 1, locale),
+                )}
               </p>
             </div>
 
             <dl className="lines">
               <div>
-                <dt>Jaarkosten 2026 (Ennatuurlijk / ACM-maximum)</dt>
-                <dd className="num">{euroFromCents(result.year2026)}</dd>
+                <dt>{messages.calc.year2026}</dt>
+                <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
                 <dd className="formula">
-                  {gj} × {euroFromCents(money.gj2026)} + {euroFromCents(money.fixed2026)}
+                  {gj} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
                 </dd>
               </div>
               <div>
-                <dt>Jaarkosten 2027 (Ennatuurlijk)</dt>
-                <dd className="num">{euroFromCents(result.year2027)}</dd>
+                <dt>{messages.calc.year2027}</dt>
+                <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
                 <dd className="formula">
-                  {gj} × {euroFromCents(money.gj2027)} + {euroFromCents(money.fixed2027)}
+                  {gj} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
                 </dd>
               </div>
               <div>
-                <dt>Extra kosten in 2027, per jaar</dt>
-                <dd className="num">{signedEuroFromCents(result.extraYear)}</dd>
+                <dt>{messages.calc.extraYear}</dt>
+                <dd className="num">{signedEuroFromCents(result.extraYear, locale)}</dd>
               </div>
               <div>
-                <dt>Extra kosten in 2027, per maand</dt>
-                <dd className="num">{signedEuroFromCents(result.extraMonth)}</dd>
-                <dd className="formula">Jaarbedrag gedeeld door 12</dd>
+                <dt>{messages.calc.extraMonth}</dt>
+                <dd className="num">{signedEuroFromCents(result.extraMonth, locale)}</dd>
+                <dd className="formula">{messages.calc.extraMonthFormula}</dd>
               </div>
               <div>
-                <dt>Extra kosten in 2027, in procenten</dt>
-                <dd className="num">{formatPercent(result.extraPercent)}</dd>
+                <dt>{messages.calc.extraPercent}</dt>
+                <dd className="num">{formatPercent(result.extraPercent, 1, locale)}</dd>
               </div>
             </dl>
 
@@ -210,41 +224,47 @@ export function Calculator() {
                 cents={result.year2026}
                 max={maxBar}
                 tone="ink"
+                locale={locale}
               />
               <Bar
                 label="2027"
                 cents={result.year2027}
                 max={maxBar}
                 tone="heat"
+                locale={locale}
               />
               <Bar
-                label="Kosten"
+                label={messages.calc.barCosts}
                 cents={result.costBased}
                 max={maxBar}
                 tone="pine"
+                locale={locale}
               />
             </div>
 
             <div className="gap">
-              <h3>Verschil door de gasprijskoppeling</h3>
+              <h3>{messages.calc.gapTitle}</h3>
               <p>
-                Bij {euroFromCents(result.rateCents)} per GJ plus {euroFromCents(money.fixed2027)}{' '}
-                vastrecht kost dezelfde warmte{' '}
-                <strong className="num">{euroFromCents(result.costBased)}</strong> per jaar.
+                {messages.calc.gapLead(
+                  euroFromCents(result.rateCents, locale),
+                  euroFromCents(money.fixed2027, locale),
+                  euroFromCents(result.costBased, locale),
+                )}
               </p>
               <p className="formula">
-                {gj} × {euroFromCents(result.rateCents)} + {euroFromCents(money.fixed2027)}
+                {gj} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
               </p>
               <p>
-                Het Ennatuurlijk-tarief van 2027 ligt{' '}
-                <strong className="num">{euroFromCents(result.gasGap)}</strong> per jaar hoger (
-                {euroFromCents(result.perGjGap)} per GJ × {gj} GJ). Het vastrecht is in beide
-                bedragen gelijk. Dit verschil ontstaat door de koppeling aan de gasprijs.
+                {messages.calc.gapBody(
+                  euroFromCents(result.gasGap, locale),
+                  euroFromCents(result.perGjGap, locale),
+                  gj,
+                )}
               </p>
             </div>
 
             <div className="supplier-live">
-              <h3>Zelfde verbruik bij drie leveranciers, 2027</h3>
+              <h3>{messages.calc.suppliersTitle}</h3>
               <ul>
                 {result.suppliers.map((supplier) => {
                   const meta = suppliers.find((item) => item.id === supplier.id)
@@ -252,18 +272,14 @@ export function Calculator() {
                     <li key={supplier.id}>
                       <span>
                         {supplier.name}
-                        {meta ? <small>{meta.note}</small> : null}
+                        {meta ? <small>{messages.tariffs.notes[meta.id]}</small> : null}
                       </span>
-                      <span className="num">{euroFromCents(supplier.total)}</span>
+                      <span className="num">{euroFromCents(supplier.total, locale)}</span>
                     </li>
                   )
                 })}
               </ul>
-              <p className="fine">
-                Dit zijn de landelijke standaardtarieven, inclusief btw. Op het warmtenet in
-                Warande levert Ennatuurlijk. Overstappen naar Eneco of Vattenfall op hetzelfde net
-                kan niet.
-              </p>
+              <p className="fine">{messages.calc.suppliersFine}</p>
             </div>
           </div>
         </div>
@@ -277,11 +293,13 @@ function Bar({
   cents,
   max,
   tone,
+  locale,
 }: {
   label: string
   cents: number
   max: number
   tone: 'ink' | 'heat' | 'pine'
+  locale: 'nl' | 'en'
 }) {
   const width = Math.max(8, (cents / max) * 100)
   return (
@@ -290,7 +308,7 @@ function Bar({
       <span className="bar-track">
         <span className="bar-fill" style={{ width: `${width}%` }} />
       </span>
-      <span className="num bar-value">{euroFromCents(cents)}</span>
+      <span className="num bar-value">{euroFromCents(cents, locale)}</span>
     </div>
   )
 }

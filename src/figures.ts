@@ -11,6 +11,7 @@ export const money = {
   unit2027: 18408,
   fixed2026: 82790,
   fixed2027: 90354,
+  acmFixed2027: 90353,
   enecoGj: 5931,
   enecoFixed: 86517,
   vattenfallGj: 5650,
