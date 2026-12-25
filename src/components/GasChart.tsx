@@ -7,17 +7,12 @@ import {
   weightedAverageGasPct,
 } from '../data/networkStats.ts'
 import { money, sources } from '../figures.ts'
-import { euroFromCents, formatNl } from '../format.ts'
+import { euroFromCents, formatNumber } from '../format.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
 
 type SortMode = 'gas-desc' | 'gas-asc' | 'afzet-desc'
 type ViewMode = 'compact' | 'all'
-
-const sorts: { id: SortMode; label: string }[] = [
-  { id: 'gas-desc', label: 'Meeste gas eerst' },
-  { id: 'gas-asc', label: 'Minste gas eerst' },
-  { id: 'afzet-desc', label: 'Grootste afzet (GJ)' },
-]
 
 function compareNetworks(a: Warmtenet2025, b: Warmtenet2025, sort: SortMode): number {
   const primary =
@@ -55,13 +50,20 @@ function visibleNetworks(sort: SortMode, query: string, view: ViewMode): {
 }
 
 export function GasChart() {
+  const { locale, messages } = useLanguage()
   const [sort, setSort] = useState<SortMode>('gas-desc')
   const [view, setView] = useState<ViewMode>('compact')
   const [query, setQuery] = useState('')
 
+  const sorts: { id: SortMode; label: string }[] = [
+    { id: 'gas-desc', label: messages.gas.sortGasDesc },
+    { id: 'gas-asc', label: messages.gas.sortGasAsc },
+    { id: 'afzet-desc', label: messages.gas.sortSales },
+  ]
+
   const etiket = sources.find((source) => source.href.includes('warmte-etiketten'))
   const lelystad = ennatuurlijkNetworks2025.find((network) => network.naam === LELYSTAD_WARANDE)
-  if (!lelystad) throw new Error('Lelystad Warande ontbreekt in het etiket 2025')
+  if (!lelystad) throw new Error(messages.gas.missingWarande)
 
   const weighted = weightedAverageGasPct(ennatuurlijkNetworks2025)
   const highGas = networksWithGasAtLeast(ennatuurlijkNetworks2025, 50)
@@ -74,41 +76,35 @@ export function GasChart() {
     <Section
       id="gas-per-warmtenet"
       index="05"
-      title="Aandeel aardgas per warmtenet"
-      lede={
-        <>
-          Ennatuurlijk rekent hetzelfde standaardtarief van {euroFromCents(money.gj2027)} per GJ,
-          terwijl het aandeel aardgas per net loopt van 0–4% (zoals Lelystad Warande) tot 100%
-          (zoals Zeewolde Polderwijk).
-        </>
-      }
+      title={messages.gas.title}
+      lede={messages.gas.lede(euroFromCents(money.gj2027, locale))}
     >
       <div className="gas-summary">
         <article className="gas-stat is-highlight">
           <p className="kicker">Lelystad Warande</p>
           <p className="gas-figure">
-            {lelystad.totaalGasPct}% <span>aardgas</span>
+            {lelystad.totaalGasPct}% <span>{messages.gas.naturalGas}</span>
           </p>
-          <p className="gas-sub">{formatNl(lelystad.afzetGj, 0)} GJ afzet</p>
+          <p className="gas-sub">{messages.gas.sales(formatNumber(lelystad.afzetGj, 0, locale))}</p>
         </article>
         <article className="gas-stat">
-          <p className="kicker">Gewogen gemiddelde</p>
-          <p className="gas-figure">{formatNl(weighted, 1)}%</p>
-          <p className="gas-sub">alle Ennatuurlijk-netten, gewogen naar GJ-afzet</p>
+          <p className="kicker">{messages.gas.weighted}</p>
+          <p className="gas-figure">{formatNumber(weighted, 1, locale)}%</p>
+          <p className="gas-sub">{messages.gas.weightedSub}</p>
         </article>
         <article className="gas-stat">
-          <p className="kicker">Hoge en lage gasnetten</p>
+          <p className="kicker">{messages.gas.highLow}</p>
           <p className="gas-pair">
-            <strong>{highGas}</strong> netten ≥ 50% aardgas
+            <strong>{highGas}</strong> {messages.gas.highGas}
           </p>
           <p className="gas-pair">
-            <strong>{lowGas}</strong> netten ≤ 10% aardgas
+            <strong>{lowGas}</strong> {messages.gas.lowGas}
           </p>
         </article>
       </div>
 
       <div className="gas-controls">
-        <div className="gas-sort" role="group" aria-label="Sortering">
+        <div className="gas-sort" role="group" aria-label={messages.gas.sortLabel}>
           {sorts.map((option) => (
             <button
               key={option.id}
@@ -121,11 +117,11 @@ export function GasChart() {
           ))}
         </div>
         <label className="gas-search">
-          <span>Zoeken</span>
+          <span>{messages.gas.search}</span>
           <input
             type="search"
             value={query}
-            placeholder="Zoek plaats of warmtenet..."
+            placeholder={messages.gas.searchPlaceholder}
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
@@ -135,30 +131,28 @@ export function GasChart() {
           aria-pressed={view === 'all'}
           onClick={() => setView(view === 'compact' ? 'all' : 'compact')}
         >
-          {view === 'compact'
-            ? `Toon alle ${total} warmtenetten`
-            : 'Toon top 15 + Lelystad Warande'}
+          {view === 'compact' ? messages.gas.showAll(total) : messages.gas.showCompact}
         </button>
       </div>
 
       <p className="gas-count">
         {view === 'all' && !searching
-          ? `Alle ${total} warmtenetten`
-          : `${rows.length} van ${total} warmtenetten`}
+          ? messages.gas.countAll(total)
+          : messages.gas.countSome(rows.length, total)}
       </p>
 
       <ul className="gas-legend">
         <li>
           <span className="swatch swatch-ketel" aria-hidden="true" />
-          Aardgasketel (piek/back-up)
+          {messages.gas.legendBoiler}
         </li>
         <li>
           <span className="swatch swatch-wkk" aria-hidden="true" />
-          Aardgas (WKK)
+          {messages.gas.legendChp}
         </li>
         <li>
           <span className="swatch swatch-rest" aria-hidden="true" />
-          Geen aardgas
+          {messages.gas.legendNone}
         </li>
       </ul>
 
@@ -173,7 +167,7 @@ export function GasChart() {
           <span />
         </div>
         {rows.length === 0 ? (
-          <p className="gas-empty">Geen warmtenet gevonden.</p>
+          <p className="gas-empty">{messages.gas.empty}</p>
         ) : (
           <ol className="gas-list">
             {rows.map((network) => {
@@ -181,20 +175,24 @@ export function GasChart() {
               return (
                 <li key={network.naam} className="gas-item">
                   {warandePinned && isWarande ? (
-                    <p className="gas-note">
-                      Lelystad Warande valt buiten deze top 15 en staat hier extra.
-                    </p>
+                    <p className="gas-note">{messages.gas.pinned}</p>
                   ) : null}
                   <div className={isWarande ? 'gas-row is-warande' : 'gas-row'}>
                     <p className="gas-name">
                       {network.naam}
                       {isWarande ? <span className="gas-badge">Warande</span> : null}
-                      <span className="gas-meta">{formatNl(network.afzetGj, 0)} GJ</span>
+                      <span className="gas-meta">{formatNumber(network.afzetGj, 0, locale)} GJ</span>
                     </p>
                     <div
                       className="gas-track"
                       role="img"
-                      aria-label={`${network.naam}: ${network.totaalGasPct}% aardgas, waarvan ${network.aardgasketelPct}% aardgasketel en ${network.aardgasWkkPct}% aardgas-wkk. Afzet ${formatNl(network.afzetGj, 0)} GJ.`}
+                      aria-label={messages.gas.barAria(
+                        network.naam,
+                        network.totaalGasPct,
+                        network.aardgasketelPct,
+                        network.aardgasWkkPct,
+                        formatNumber(network.afzetGj, 0, locale),
+                      )}
                     >
                       <span className="gas-ketel" style={{ width: `${network.aardgasketelPct}%` }} />
                       <span className="gas-wkk" style={{ width: `${network.aardgasWkkPct}%` }} />
@@ -209,17 +207,16 @@ export function GasChart() {
       </div>
 
       <p className="gas-source">
-        Bron:{' '}
+        {messages.gas.source}{' '}
         {etiket ? (
           <a className="ext" href={etiket.href} target="_blank" rel="noopener noreferrer">
-            Ennatuurlijk – Cijfers warmte-etiketten 2025
-            <span className="sr-only"> (opent in een nieuw tabblad)</span>
+            {messages.gas.sourceTitle}
+            <span className="sr-only">{messages.opensNewTab}</span>
           </a>
         ) : (
-          'Ennatuurlijk – Cijfers warmte-etiketten 2025'
+          messages.gas.sourceTitle
         )}
-        . De balk loopt van 0% tot 100%. Donkerrood is de aardgasketel, oker is aardgas-wkk. Door
-        afronding in het etiket tellen de bronnen bij een paar netten op tot 99% of 101%.
+        {messages.gas.sourceNote}
       </p>
     </Section>
   )

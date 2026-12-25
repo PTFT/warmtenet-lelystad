@@ -8,12 +8,15 @@ import { Header } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
 import { Sources } from './components/Sources.tsx'
 import { Tariffs } from './components/Tariffs.tsx'
+import { useLanguage } from './i18n/languageContext.ts'
 
 export function App() {
+  const { messages } = useLanguage()
+
   return (
     <>
       <a className="skip" href="#inhoud">
-        Naar de inhoud
+        {messages.skip}
       </a>
       <Header />
       <main id="inhoud" tabIndex={-1}>

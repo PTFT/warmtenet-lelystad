@@ -1,13 +1,16 @@
 import { sources } from '../figures.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
 
 export function Sources() {
+  const { messages } = useLanguage()
+
   return (
     <Section
       id="bronnen"
       index="08"
-      title="Bronnen"
-      lede="De cijfers op deze pagina komen uit de onderstaande openbare publicaties."
+      title={messages.sources.title}
+      lede={messages.sources.lede}
     >
       <ol className="sources">
         {sources.map((source) => {
@@ -15,8 +18,8 @@ export function Sources() {
           return (
             <li key={source.href}>
               <a className="ext" href={source.href} target="_blank" rel="noopener noreferrer">
-                {source.title}
-                <span className="sr-only"> (opent in een nieuw tabblad)</span>
+                {messages.sources.titles[source.href] ?? source.title}
+                <span className="sr-only">{messages.opensNewTab}</span>
               </a>
               <span className="source-host">{host}</span>
             </li>

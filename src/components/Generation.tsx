@@ -1,98 +1,92 @@
 import { costStack, heat } from '../figures.ts'
-import { formatNl } from '../format.ts'
+import { formatNumber } from '../format.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
 
 export function Generation() {
+  const { locale, messages } = useLanguage()
+  const [operatorName, operatorParent] = messages.generation.operatorValue.split('\n')
+  const networkIn =
+    locale === 'en' ? heat.y2025.networkInLabel.replace('.', ',') : heat.y2025.networkInLabel
+
   return (
     <Section
       id="opwekking"
       index="04"
-      title="Hoe wordt de warmte in Warande opgewekt?"
-      lede="De warmte voor Warande komt uit de biomassacentrale van Primco in Lelystad. Gas is de back-up, niet de basis."
+      title={messages.generation.title}
+      lede={messages.generation.lede}
     >
       <dl className="facts">
         <div>
-          <dt>Exploitant</dt>
+          <dt>{messages.generation.operator}</dt>
           <dd>
-            Primco BMC Lelystad B.V.
+            {operatorName}
             <br />
-            Perpetual Next
+            {operatorParent}
           </dd>
         </div>
         <div>
-          <dt>In bedrijf</dt>
-          <dd>Sinds oktober 2018</dd>
+          <dt>{messages.generation.started}</dt>
+          <dd>{messages.generation.startedValue}</dd>
         </div>
         <div>
-          <dt>Afnemers</dt>
-          <dd>Ennatuurlijk (Warande), Vattenfall en The Green Solution</dd>
+          <dt>{messages.generation.customers}</dt>
+          <dd>{messages.generation.customersValue}</dd>
         </div>
       </dl>
 
       <div className="split">
         <div>
-          <h3>Proces</h3>
-          <p>
-            De centrale verbrandt houtsnippers alleen voor warmte. Er is geen
-            elektriciteitsopwekking en geen warmtekrachtkoppeling (WKK). Het energetisch rendement
-            ligt ruim boven {costStack.boilerEfficiency}%.
-          </p>
-          <p>
-            Twee warmtebuffers worden ’s nachts opgeladen en vangen de ochtendpiek op.
-            Gasgestookte ketels van Ennatuurlijk springen alleen bij op extreem koude dagen, bij
-            onderhoud of bij storingen.
-          </p>
+          <h3>{messages.generation.process}</h3>
+          <p>{messages.generation.processBody(costStack.boilerEfficiency)}</p>
+          <p>{messages.generation.processBackup}</p>
         </div>
         <div>
-          <h3>Grondstoffen</h3>
-          <p>
-            De houtsnippers komen van lokaal snoei- en dunningshout, groen- en tuinafval,
-            stormhout en zieke bomen. Er gaan geen stammen in. Het hout komt uit de Flevopolder en
-            van de Veluwe, binnen {costStack.radiusKm} kilometer.
-          </p>
-          <p>
-            De houtsnippers zijn Better Biomass-gecertificeerd (NTA 8080). Het ontwerpcijfer is
-            tot {formatNl(costStack.designTons, 0)} ton per jaar voor de hele centrale samen. Het
-            werkelijke jaarverbruik wordt niet openbaar gepubliceerd.
-          </p>
+          <h3>{messages.generation.feedstock}</h3>
+          <p>{messages.generation.feedstockBody(costStack.radiusKm)}</p>
+          <p>{messages.generation.feedstockCert(formatNumber(costStack.designTons, 0, locale))}</p>
         </div>
       </div>
 
-      <h3>Warmte-etiket Ennatuurlijk Lelystad Warande</h3>
-      <p className="scroll-hint">Op een smal scherm veeg je de tabel opzij.</p>
+      <h3>{messages.generation.labelTitle}</h3>
+      <p className="scroll-hint">{messages.scrollHint}</p>
       <div className="table-wrap">
         <table>
-          <caption>Warmte-etiket 2025 vergeleken met 2024</caption>
+          <caption>{messages.generation.labelCaption}</caption>
           <thead>
             <tr>
-              <th scope="col">Onderdeel</th>
+              <th scope="col">{messages.generation.item}</th>
               <th scope="col">2025</th>
               <th scope="col">2024</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Afzet</th>
-              <td className="num">{formatNl(heat.y2025.salesGj, 0)} GJ</td>
-              <td className="num">{formatNl(heat.y2024.salesGj, 0)} GJ</td>
+              <th scope="row">{messages.generation.sales}</th>
+              <td className="num">{formatNumber(heat.y2025.salesGj, 0, locale)} GJ</td>
+              <td className="num">{formatNumber(heat.y2024.salesGj, 0, locale)} GJ</td>
             </tr>
             <tr>
-              <th scope="row">Biomassa</th>
+              <th scope="row">{messages.generation.biomass}</th>
               <td className="num">{heat.y2025.biomass}%</td>
               <td className="num">{heat.y2024.biomass}%</td>
             </tr>
             <tr>
-              <th scope="row">Aardgas</th>
+              <th scope="row">{messages.generation.gas}</th>
               <td className="num">{heat.y2025.gas}%</td>
               <td className="num">{heat.y2024.gas}%</td>
             </tr>
             <tr>
-              <th scope="row">CO₂</th>
-              <td className="num">{formatNl(heat.y2025.co2Kg, 1)} kg per GJ</td>
-              <td className="num">{formatNl(heat.y2024.co2Kg, 1)} kg per GJ</td>
+              <th scope="row">{messages.generation.co2}</th>
+              <td className="num">
+                {messages.generation.kgPerGj(formatNumber(heat.y2025.co2Kg, 1, locale))}
+              </td>
+              <td className="num">
+                {messages.generation.kgPerGj(formatNumber(heat.y2024.co2Kg, 1, locale))}
+              </td>
             </tr>
             <tr>
-              <th scope="row">Distributieverlies</th>
+              <th scope="row">{messages.generation.loss}</th>
               <td className="num">{heat.y2025.loss}%</td>
               <td className="num">{heat.y2024.loss}%</td>
             </tr>
@@ -101,20 +95,19 @@ export function Generation() {
       </div>
 
       <div className="loss" aria-hidden="true">
-        <div className="loss-arrive">Afzet</div>
-        <div className="loss-lost">Verlies 42%</div>
+        <div className="loss-arrive">{messages.generation.lossBarSales}</div>
+        <div className="loss-lost">{messages.generation.lossBarLost(heat.y2025.loss)}</div>
       </div>
       <p>
-        In 2025 ging ongeveer {heat.y2025.networkInLabel} GJ het net in voor een afzet van{' '}
-        {formatNl(heat.y2025.salesGj, 0)} GJ. Het distributieverlies was {heat.y2025.loss}%. De
-        CO₂-uitstoot was {formatNl(heat.y2025.co2Kg, 1)} kg per GJ, een besparing van{' '}
-        {heat.y2025.savingVsBoiler}% ten opzichte van een cv-ketel.
+        {messages.generation.summary(
+          networkIn,
+          formatNumber(heat.y2025.salesGj, 0, locale),
+          heat.y2025.loss,
+          formatNumber(heat.y2025.co2Kg, 1, locale),
+          heat.y2025.savingVsBoiler,
+        )}
       </p>
-      <p className="fine">
-        Voor 2024 staan afzet, mix, CO₂ en hetzelfde distributieverlies van {heat.y2024.loss}% op
-        het etiket. Een besparingspercentage en de invoer op het net zijn voor 2024 hier niet
-        apart genoemd.
-      </p>
+      <p className="fine">{messages.generation.fine2024(heat.y2024.loss)}</p>
     </Section>
   )
 }

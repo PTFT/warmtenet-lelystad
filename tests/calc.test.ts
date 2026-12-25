@@ -90,6 +90,8 @@ test('dutch parsing and step snapping', () => {
   assert.equal(parseNl('22 GJ'), null)
   assert.equal(formatNl(29.2, 1), '29,2')
   assert.equal(formatNl(30079, 0), '30.079')
+  assert.equal(euroFromCents(money.gj2027, 'en'), '€59.31')
+  assert.equal(formatPercent(changePercent(money.gj2026, money.gj2027), 1, 'en'), '+44.8%')
   assert.equal(snapToStep(22.4, 5, 50, 1), 22)
   assert.equal(snapToStep(4, 5, 50, 1), 5)
   assert.equal(snapToStep(90, 5, 50, 1), 50)
