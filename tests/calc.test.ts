@@ -24,6 +24,8 @@ test('money strings match the published tariffs', () => {
   assert.equal(euroFromCents(money.unit2027), '€184,08')
   assert.equal(euroFromCents(money.fixed2026), '€827,90')
   assert.equal(euroFromCents(money.fixed2027), '€903,54')
+  assert.equal(euroFromCents(money.acmFixed2027), '€903,53')
+  assert.equal(euroFromCents(money.acmFixed2027, 'en'), '€903.53')
   assert.equal(euroFromCents(money.enecoFixed), '€865,17')
   assert.equal(euroFromCents(money.vattenfallGj), '€56,50')
   assert.equal(euroFromCents(money.vattenfallFixed), '€873,00')

@@ -82,7 +82,7 @@ export type Messages = {
       unit: string
       fixed: string
     }
-    fine: (delta: string) => string
+    fine: (delta: string, published: string, acm: string, rounding: string) => string
     suppliersCaption: string
     supplier: string
     perGj: string
@@ -170,7 +170,7 @@ export type Messages = {
     title: string
     lede: string
     priceTitle: string
-    destatis: (percent: string) => string
+    destatis: (percent: string, energiehout: string) => string
     baltpool: (percent: number, from: number, to: number, perGj: number) => string
     chips: (
       tonLow: number,
@@ -316,8 +316,8 @@ export const nl: Messages = {
       unit: 'Huur afleverset',
       fixed: 'Totaal vaste kosten',
     },
-    fine: (delta) =>
-      `Het totaal vaste kosten is de som van vaste kosten warmte, meetkosten en huur van de afleverset. De prijs per GJ komt daar nog bij. Het verschil per GJ is ${delta}.`,
+    fine: (delta, published, acm, rounding) =>
+      `Het totaal vaste kosten is de som van vaste kosten warmte, meetkosten en huur van de afleverset. De prijs per GJ komt daar nog bij. Het verschil per GJ is ${delta}. Ennatuurlijk komt daarmee op ${published}. Het persbericht van de ACM noemt ${acm}. Het verschil van ${rounding} komt door afronding van de onderliggende ACM-onderdelen.`,
     suppliersCaption: 'Grote drie warmteleveranciers in 2027, inclusief btw',
     supplier: 'Leverancier',
     perGj: 'Per GJ',
@@ -403,8 +403,8 @@ export const nl: Messages = {
     title: 'Biomassaprijzen en een gerechtvaardigde prijs',
     lede: 'Houtsnippers werden in 2026 duurder. Hieronder staat wat dat doet met de prijs van 1 GJ thuis, en welk deel van de tariefstijging daarmee te verklaren is.',
     priceTitle: 'Wat er in 2026 met de houtsnipperprijs gebeurde',
-    destatis: (percent) =>
-      `De Duitse producentenprijsindex van Destatis stond in september 2026 ${percent}% hoger dan een jaar eerder.`,
+    destatis: (percent, energiehout) =>
+      `De Duitse producentenprijsindex van Destatis voor industriële houtsnippers stond in oktober 2026 ${percent}% hoger dan een jaar eerder (gepubliceerd op 10 december 2026). Deze index meet industriële houtsnippers, niet houtsnippers uit het bos. Destatis Energiehout stond in september 2026 ${energiehout}% hoger dan een jaar eerder.`,
     baltpool: (percent, from, to, perGj) =>
       `Op de Europese biomassabeurs Baltpool lagen de contracten voor het vierde kwartaal ongeveer ${percent}% hoger dan een jaar eerder: van €${from} naar ruim €${to} per MWh, omgerekend ongeveer €${perGj} per GJ.`,
     chips: (tonLow, tonHigh, gjPerTon, gjLow, gjHigh) =>
@@ -488,7 +488,7 @@ export const nl: Messages = {
         'Ennatuurlijk – Invloed van de gasprijs op warmtetarieven',
       'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast':
         'ACM – Maximumtarieven warmte 2027',
-      'https://nos.nl/artikel/2644048-gebruik-warmtenet-wordt-fors-duurder-voor-klanten-vattenfall-en-ennatuurlijk':
+      'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in':
         'NOS – Gebruik warmtenet wordt fors duurder (dec 2026)',
       'https://www.keuze.nl/energie/stadsverwarming-kosten':
         'Keuze.nl – Stadsverwarming kosten 2027',
@@ -599,8 +599,8 @@ export const en: Messages = {
       unit: 'Delivery set rental',
       fixed: 'Total fixed costs',
     },
-    fine: (delta) =>
-      `Total fixed costs are the sum of fixed heat costs, metering costs and delivery-set rental. The price per GJ comes on top of that. The difference per GJ is ${delta}.`,
+    fine: (delta, published, acm, rounding) =>
+      `Total fixed costs are the sum of fixed heat costs, metering costs and delivery-set rental. The price per GJ comes on top of that. The difference per GJ is ${delta}. Ennatuurlijk’s published fixed costs therefore sum to ${published}. The ACM press release names ${acm}. The ${rounding} difference comes from rounding the underlying ACM sub-components.`,
     suppliersCaption: 'Three large heat suppliers in 2027, including VAT',
     supplier: 'Supplier',
     perGj: 'Per GJ',
@@ -686,8 +686,8 @@ export const en: Messages = {
     title: 'Biomass prices and a justified price',
     lede: 'Wood chips became more expensive in 2026. Below is what that does to the price of 1 GJ at home, and which part of the tariff increase can be explained by it.',
     priceTitle: 'What happened to the wood-chip price in 2026',
-    destatis: (percent) =>
-      `The German Destatis producer price index was ${percent}% higher in September 2026 than a year earlier.`,
+    destatis: (percent, energiehout) =>
+      `The German Destatis producer price index for industrial wood chips was ${percent}% higher in October 2026 than a year earlier (published 10 December 2026). This index measures industrial wood chips, not forest wood chips. Destatis Energiehout was ${energiehout}% higher in September 2026 than a year earlier.`,
     baltpool: (percent, from, to, perGj) =>
       `On the European biomass exchange Baltpool, fourth-quarter contracts were about ${percent}% higher than a year earlier: from €${from} to just over €${to} per MWh, equivalent to about €${perGj} per GJ.`,
     chips: (tonLow, tonHigh, gjPerTon, gjLow, gjHigh) =>
@@ -771,7 +771,7 @@ export const en: Messages = {
         'Ennatuurlijk – Influence of the gas price on heat tariffs',
       'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast':
         'ACM – Maximum heat tariffs 2027',
-      'https://nos.nl/artikel/2644048-gebruik-warmtenet-wordt-fors-duurder-voor-klanten-vattenfall-en-ennatuurlijk':
+      'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in':
         'NOS – Heat network use becomes much more expensive (Dec 2026)',
       'https://www.keuze.nl/energie/stadsverwarming-kosten':
         'Keuze.nl – District heating costs 2027',

@@ -49,6 +49,18 @@ describe('language switcher', () => {
     expect(screen.getByRole('button', { name: nl.langSwitchToEn }).getAttribute('aria-pressed')).toBe(
       'false',
     )
+    expect(
+      screen.getByText(nl.tariffs.fine('€18,34', '€903,54', '€903,53', '€0,01')),
+    ).toBeTruthy()
+    expect(screen.getByText(nl.biomass.destatis('24,0', '3,0'))).toBeTruthy()
+    expect(
+      screen.getByRole('link', {
+        name: /NOS – Gebruik warmtenet wordt fors duurder \(dec 2026\)/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in',
+    )
   })
 
   it('switches to English from the top-right control and back to Dutch', async () => {
@@ -71,6 +83,10 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(screen.getAllByText('€59.31').length).toBeGreaterThan(0)
+    expect(
+      screen.getByText(en.tariffs.fine('€18.34', '€903.54', '€903.53', '€0.01')),
+    ).toBeTruthy()
+    expect(screen.getByText(en.biomass.destatis('24.0', '3.0'))).toBeTruthy()
     expect(screen.getByRole('button', { name: en.langEn }).getAttribute('aria-pressed')).toBe('true')
 
     await user.click(screen.getByRole('button', { name: en.langSwitchToNl }))

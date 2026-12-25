@@ -41,7 +41,12 @@ export function Tariffs() {
           </table>
         </div>
         <p className="fine">
-          {messages.tariffs.fine(euroFromCents(money.gj2027 - money.gj2026, locale))}
+          {messages.tariffs.fine(
+            euroFromCents(money.gj2027 - money.gj2026, locale),
+            euroFromCents(money.fixed2027, locale),
+            euroFromCents(money.acmFixed2027, locale),
+            euroFromCents(1, locale),
+          )}
         </p>
       </div>
 

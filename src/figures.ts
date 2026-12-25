@@ -11,6 +11,7 @@ export const money = {
   unit2027: 18408,
   fixed2026: 82790,
   fixed2027: 90354,
+  acmFixed2027: 90353,
   enecoGj: 5931,
   enecoFixed: 86517,
   vattenfallGj: 5650,
@@ -114,7 +115,8 @@ export const heat = {
 } as const
 
 export const market = {
-  destatisPercent: 29.2,
+  destatisPercent: 24.0,
+  destatisEnergiehoutPercent: 3.0,
   baltpoolPercent: 60,
   baltpoolFrom: 20,
   baltpoolTo: 32,
@@ -172,7 +174,7 @@ export const sources = [
   },
   {
     title: 'NOS – Gebruik warmtenet wordt fors duurder (dec 2026)',
-    href: 'https://nos.nl/artikel/2644048-gebruik-warmtenet-wordt-fors-duurder-voor-klanten-vattenfall-en-ennatuurlijk',
+    href: 'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in',
   },
   {
     title: 'Keuze.nl – Stadsverwarming kosten 2027',

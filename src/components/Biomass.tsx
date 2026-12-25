@@ -18,7 +18,12 @@ export function Biomass() {
     >
       <h3>{messages.biomass.priceTitle}</h3>
       <ul className="plain-list">
-        <li>{messages.biomass.destatis(formatNumber(market.destatisPercent, 1, locale))}</li>
+        <li>
+          {messages.biomass.destatis(
+            formatNumber(market.destatisPercent, 1, locale),
+            formatNumber(market.destatisEnergiehoutPercent, 1, locale),
+          )}
+        </li>
         <li>
           {messages.biomass.baltpool(
             market.baltpoolPercent,
