@@ -225,6 +225,7 @@ export type Messages = {
     title: string
     lede: string
     titles: Record<string, string>
+    cite: (number: number, title: string) => string
   }
   footer: {
     updated: string
@@ -505,6 +506,12 @@ export const nl: Messages = {
         'EEF Flevoland – Primco biomassacentrale',
       'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/':
         'De Groene Kolenboer / Destatis – Prijsontwikkeling houtsnippers 2026',
+      'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html':
+        'Destatis – FAQ producentenprijzen houtpellets en houtsnippers (GP 1610 23)',
+      'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81':
+        'Destatis GENESIS-Online – Producentenprijsindex industriële houtsnippers (tabel 61241-0006)',
+      'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=':
+        'Destatis GENESIS-Online – Bosbouwprijzen en energiehout (tabel 61231-0002)',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (okt 2026)',
       'https://www.gemeentelelystad.nl/nieuweenergie':
@@ -512,6 +519,7 @@ export const nl: Messages = {
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
         'AD.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro (dec 2026)',
     },
+    cite: (number, title) => `Bron ${number}: ${title}`,
   },
   footer: {
     updated: 'Laatst bijgewerkt: december 2026',
@@ -793,6 +801,12 @@ export const en: Messages = {
         'EEF Flevoland – Primco biomass plant',
       'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/':
         'De Groene Kolenboer / Destatis – Wood-chip price trend 2026',
+      'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html':
+        'Destatis – FAQ producer prices for wood pellets and wood chips (GP 1610 23)',
+      'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81':
+        'Destatis GENESIS-Online – Producer price index industrial wood chips (table 61241-0006)',
+      'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=':
+        'Destatis GENESIS-Online – Forestry prices and energy wood (table 61231-0002)',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (Oct 2026)',
       'https://www.gemeentelelystad.nl/nieuweenergie':
@@ -800,6 +814,7 @@ export const en: Messages = {
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
         'AD.nl – Average district-heating household will pay nearly 2400 euros (Dec 2026)',
     },
+    cite: (number, title) => `Source ${number}: ${title}`,
   },
   footer: {
     updated: 'Last updated: December 2026',

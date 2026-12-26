@@ -193,6 +193,18 @@ export const sources = [
     href: 'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/',
   },
   {
+    title: 'Destatis – FAQ producentenprijzen houtpellets en houtsnippers (GP 1610 23)',
+    href: 'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html',
+  },
+  {
+    title: 'Destatis GENESIS-Online – Producentenprijsindex industriële houtsnippers (tabel 61241-0006)',
+    href: 'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81',
+  },
+  {
+    title: 'Destatis GENESIS-Online – Bosbouwprijzen en energiehout (tabel 61231-0002)',
+    href: 'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=',
+  },
+  {
     title: 'Baltpool – What is driving biomass prices higher (okt 2026)',
     href: 'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/',
   },
@@ -205,3 +217,22 @@ export const sources = [
     href: 'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
   },
 ] as const
+
+export const destatisCitationHrefs = [
+  'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/',
+  'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html',
+  'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81',
+  'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=',
+] as const
+
+export function sourceNumber(href: string): number {
+  const index = sources.findIndex((source) => source.href === href)
+  if (index < 0) {
+    throw new Error(`Unknown source: ${href}`)
+  }
+  return index + 1
+}
+
+export function sourceAnchorId(number: number): string {
+  return `source-${number}`
+}

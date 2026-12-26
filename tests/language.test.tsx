@@ -7,7 +7,7 @@ import {
   readStoredLanguage,
 } from '../src/i18n/language.ts'
 import { LanguageProvider } from '../src/i18n/LanguageProvider.tsx'
-import { sources } from '../src/figures.ts'
+import { destatisCitationHrefs, sourceAnchorId, sourceNumber, sources } from '../src/figures.ts'
 import { en, nl } from '../src/i18n/messages.ts'
 
 function renderApp() {
@@ -58,6 +58,17 @@ describe('language switcher', () => {
       screen.getByText(nl.tariffs.fine('€18,34', '€903,54', '€903,53', '€0,01')),
     ).toBeTruthy()
     expect(screen.getByText(nl.biomass.destatis('24,0', '3,0'))).toBeTruthy()
+    for (const href of destatisCitationHrefs) {
+      const number = sourceNumber(href)
+      const cite = screen.getByRole('link', {
+        name: nl.sources.cite(number, nl.sources.titles[href]),
+      })
+      expect(cite).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+      expect(document.getElementById(sourceAnchorId(number))).toBeTruthy()
+    }
+    sources.forEach((_, index) => {
+      expect(document.getElementById(sourceAnchorId(index + 1))).toBeTruthy()
+    })
     expect(
       screen.getByRole('link', {
         name: /NOS – Gebruik warmtenet wordt fors duurder \(dec 2026\)/,
@@ -78,6 +89,14 @@ describe('language switcher', () => {
     ).toHaveProperty(
       'href',
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /Destatis – FAQ producentenprijzen houtpellets en houtsnippers \(GP 1610 23\).*opent in een nieuw tabblad/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html',
     )
     for (const source of sources) {
       expect(nl.sources.titles[source.href]).toBeTruthy()
@@ -120,12 +139,28 @@ describe('language switcher', () => {
       'href',
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
     )
+    expect(
+      screen.getByRole('link', {
+        name: /Destatis – FAQ producer prices for wood pellets and wood chips \(GP 1610 23\).*opens in a new tab/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html',
+    )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(screen.getAllByText('€59.31').length).toBeGreaterThan(0)
     expect(
       screen.getByText(en.tariffs.fine('€18.34', '€903.54', '€903.53', '€0.01')),
     ).toBeTruthy()
     expect(screen.getByText(en.biomass.destatis('24.0', '3.0'))).toBeTruthy()
+    for (const href of destatisCitationHrefs) {
+      const number = sourceNumber(href)
+      expect(
+        screen.getByRole('link', {
+          name: en.sources.cite(number, en.sources.titles[href]),
+        }),
+      ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+    }
     expect(screen.getByRole('button', { name: en.langEn }).getAttribute('aria-pressed')).toBe('true')
 
     await user.click(screen.getByRole('button', { name: en.langSwitchToNl }))

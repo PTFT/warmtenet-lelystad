@@ -881,10 +881,30 @@ tbody th {
 
 .sources li {
   margin: 0.7rem 0;
+  scroll-margin-top: 5.5rem;
 }
 
 .sources a {
   font-weight: 700;
+}
+
+.cites {
+  white-space: nowrap;
+}
+
+.cite {
+  margin-left: 0.12rem;
+  color: var(--link);
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 0;
+  text-decoration: none;
+  vertical-align: super;
+}
+
+.cite:hover,
+.cite:focus-visible {
+  text-decoration: underline;
 }
 
 .ext::after {
@@ -951,7 +971,8 @@ tbody th {
     padding: 0.28rem 0.48rem;
   }
 
-  .section {
+  .section,
+  .sources li {
     scroll-margin-top: 11rem;
   }
 }
