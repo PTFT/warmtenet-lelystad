@@ -231,6 +231,8 @@ export type Messages = {
   footer: {
     updated: string
     body: string
+    contactBefore: string
+    contactEmail: string
   }
 }
 
@@ -527,6 +529,8 @@ export const nl: Messages = {
   footer: {
     updated: 'Laatst bijgewerkt: december 2026',
     body: 'Dit is een onafhankelijk bewonersinitiatief uit Lelystad Warande, op basis van openbare bronnen, en niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
+    contactBefore: 'Vragen of opmerkingen kunnen worden gestuurd naar',
+    contactEmail: 'info@warmtenet-lelystad.nl',
   },
 }
 
@@ -824,6 +828,8 @@ export const en: Messages = {
   footer: {
     updated: 'Last updated: December 2026',
     body: 'This is an independent residents’ initiative from Lelystad Warande, based on public sources, and not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
+    contactBefore: 'Questions or comments can be sent to',
+    contactEmail: 'info@warmtenet-lelystad.nl',
   },
 }
 

@@ -63,6 +63,10 @@ describe('language switcher', () => {
     expect(
       screen.getByText(nl.tariffs.fine('€18,34', '€903,54', '€903,53', '€0,01')),
     ).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: nl.footer.contactEmail }),
+    ).toHaveProperty('href', `mailto:${nl.footer.contactEmail}`)
+    expect(screen.getByText(nl.footer.contactBefore, { exact: false })).toBeTruthy()
     expect(screen.getByText(nl.biomass.destatis('24,0', '3,0'))).toBeTruthy()
     expect(
       screen.getByText(nl.biomass.chips('59', '6,6', '9', '83', '7,6', '11')),
@@ -183,6 +187,10 @@ describe('language switcher', () => {
       'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf',
     )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: en.footer.contactEmail }),
+    ).toHaveProperty('href', `mailto:${en.footer.contactEmail}`)
+    expect(screen.getByText(en.footer.contactBefore, { exact: false })).toBeTruthy()
     expect(screen.getAllByText('€59.31').length).toBeGreaterThan(0)
     expect(
       screen.getByText(en.tariffs.fine('€18.34', '€903.54', '€903.53', '€0.01')),
