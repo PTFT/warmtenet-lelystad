@@ -523,6 +523,10 @@ export const nl: Messages = {
         'Gemeente Lelystad – Op weg naar nieuwe energie',
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
         'AD.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro (dec 2026)',
+      'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf':
+        'ACM – Rendementsmonitor warmteleveranciers 2024 (PDF)',
+      'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte':
+        'ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -822,6 +826,10 @@ export const en: Messages = {
         'Municipality of Lelystad – Towards new energy',
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
         'AD.nl – Average district-heating household will pay nearly 2400 euros (Dec 2026)',
+      'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf':
+        'ACM – Rate-of-return monitor for heat suppliers 2024 (PDF)',
+      'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte':
+        'ACM – Study: Potentially large tariff differences under cost-based heat tariffs',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },

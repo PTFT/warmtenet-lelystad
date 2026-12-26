@@ -1,8 +1,26 @@
 import { useState } from 'react'
-import { money } from '../figures.ts'
+import {
+  acmCostBasedCitationHref,
+  acmRendementCitationHref,
+  money,
+} from '../figures.ts'
 import { euroFromCents } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
+import { SourceCite } from './SourceCite.tsx'
+
+function faqCitationHref(paragraph: string): string | null {
+  if (paragraph.includes('rendementstoets') || paragraph.includes('return test')) {
+    return acmRendementCitationHref
+  }
+  if (
+    paragraph.includes('kostengebaseerde tarieven') ||
+    paragraph.includes('cost-based tariffs')
+  ) {
+    return acmCostBasedCitationHref
+  }
+  return null
+}
 
 export function Faq() {
   const { locale, messages } = useLanguage()
@@ -50,13 +68,22 @@ export function Faq() {
                 aria-labelledby={`${item.id}-button`}
                 className={expanded ? 'faq-panel' : 'faq-panel is-shut'}
               >
-                {item.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>
-                    {paragraph === 'plicht-vastrecht'
-                      ? messages.faq.standingCharge(fixed2027)
-                      : paragraph}
-                  </p>
-                ))}
+                {item.paragraphs.map((paragraph) => {
+                  const citationHref = faqCitationHref(paragraph)
+                  return (
+                    <p key={paragraph}>
+                      {paragraph === 'plicht-vastrecht'
+                        ? messages.faq.standingCharge(fixed2027)
+                        : paragraph}
+                      {citationHref ? (
+                        <>
+                          {'\u00A0'}
+                          <SourceCite href={citationHref} />
+                        </>
+                      ) : null}
+                    </p>
+                  )
+                })}
               </div>
             </div>
           )

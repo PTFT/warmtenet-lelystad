@@ -8,6 +8,8 @@ import {
 } from '../src/i18n/language.ts'
 import { LanguageProvider } from '../src/i18n/LanguageProvider.tsx'
 import {
+  acmCostBasedCitationHref,
+  acmRendementCitationHref,
   destatisCitationHrefs,
   pblCitationHref,
   sourceAnchorId,
@@ -42,7 +44,7 @@ describe('language switcher', () => {
     expect(readStoredLanguage()).toBe('nl')
   })
 
-  it('renders Dutch by default for a first-time visitor', () => {
+  it('renders Dutch by default for a first-time visitor', async () => {
     renderApp()
 
     expect(document.documentElement.lang).toBe('nl')
@@ -89,6 +91,27 @@ describe('language switcher', () => {
       expect(cite).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
       expect(document.getElementById(sourceAnchorId(number))).toBeTruthy()
     }
+    {
+      const number = sourceNumber(acmRendementCitationHref)
+      const cite = screen.getByRole('link', {
+        name: nl.sources.cite(number, nl.sources.titles[acmRendementCitationHref]),
+      })
+      expect(cite).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+      expect(document.getElementById(sourceAnchorId(number))).toBeTruthy()
+    }
+    await userEvent.setup().click(
+      screen.getByRole('button', {
+        name: nl.faq.items.find((item) => item.id === 'koppeling')!.question,
+      }),
+    )
+    {
+      const number = sourceNumber(acmCostBasedCitationHref)
+      const cite = screen.getByRole('link', {
+        name: nl.sources.cite(number, nl.sources.titles[acmCostBasedCitationHref]),
+      })
+      expect(cite).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+      expect(document.getElementById(sourceAnchorId(number))).toBeTruthy()
+    }
     sources.forEach((_, index) => {
       expect(document.getElementById(sourceAnchorId(index + 1))).toBeTruthy()
     })
@@ -128,6 +151,22 @@ describe('language switcher', () => {
     ).toHaveProperty(
       'href',
       'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /ACM – Rendementsmonitor warmteleveranciers 2024 \(PDF\).*opent in een nieuw tabblad/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte.*opent in een nieuw tabblad/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte',
     )
     for (const source of sources) {
       expect(nl.sources.titles[source.href]).toBeTruthy()
@@ -186,6 +225,22 @@ describe('language switcher', () => {
       'href',
       'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf',
     )
+    expect(
+      screen.getByRole('link', {
+        name: /ACM – Rate-of-return monitor for heat suppliers 2024 \(PDF\).*opens in a new tab/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /ACM – Study: Potentially large tariff differences under cost-based heat tariffs.*opens in a new tab/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte',
+    )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(
       screen.getByRole('link', { name: en.footer.contactEmail }),
@@ -214,6 +269,27 @@ describe('language switcher', () => {
       expect(
         screen.getByRole('link', {
           name: en.sources.cite(number, en.sources.titles[pblCitationHref]),
+        }),
+      ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+    }
+    {
+      const number = sourceNumber(acmRendementCitationHref)
+      expect(
+        screen.getByRole('link', {
+          name: en.sources.cite(number, en.sources.titles[acmRendementCitationHref]),
+        }),
+      ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+    }
+    await user.click(
+      screen.getByRole('button', {
+        name: en.faq.items.find((item) => item.id === 'koppeling')!.question,
+      }),
+    )
+    {
+      const number = sourceNumber(acmCostBasedCitationHref)
+      expect(
+        screen.getByRole('link', {
+          name: en.sources.cite(number, en.sources.titles[acmCostBasedCitationHref]),
         }),
       ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
     }
