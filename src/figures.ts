@@ -121,11 +121,12 @@ export const market = {
   baltpoolFrom: 20,
   baltpoolTo: 32,
   baltpoolPerGj: 9,
-  chipsTonLow: 65,
-  chipsTonHigh: 75,
-  chipsGjLow: 8,
-  chipsGjHigh: 10,
-  gjPerTon: 9,
+  pruningTon: 59,
+  pruningGj: 6.6,
+  pruningGjPerTon: 9,
+  chipsTon: 83,
+  chipsGj: 7.6,
+  chipsGjPerTon: 11,
 } as const
 
 export const costStack = {
@@ -209,6 +210,10 @@ export const sources = [
     href: 'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/',
   },
   {
+    title: 'PBL – Eindadvies basisbedragen SDE++ 2026 (Tabel 10.2, feb 2026)',
+    href: 'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf',
+  },
+  {
     title: 'Gemeente Lelystad – Op weg naar nieuwe energie',
     href: 'https://www.gemeentelelystad.nl/nieuweenergie',
   },
@@ -224,6 +229,9 @@ export const destatisCitationHrefs = [
   'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81',
   'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=',
 ] as const
+
+export const pblCitationHref =
+  'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)
