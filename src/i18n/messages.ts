@@ -52,7 +52,13 @@ export type Messages = {
     rateLabel: string
     rateAria: string
     rateValue: (rate: string) => string
-    rateHint: (min: number, max: number, fallback: number, fixed: string) => string
+    rateHint: (
+      min: number,
+      max: number,
+      fallback: number,
+      fixed: string,
+      tariff: string,
+    ) => string
     extraKicker: string
     extraTitle: (from: string, to: string) => string
     extraDetail: (year: string, month: string, percent: string) => string
@@ -278,11 +284,12 @@ export const nl: Messages = {
     usageHint: (min, max, example) =>
       `Tussen ${min} en ${max} GJ. ${example} GJ is het rekenvoorbeeld op deze pagina.`,
     presets: 'Snelkeuze verbruik',
-    rateLabel: 'Kostengebaseerd tarief',
-    rateAria: 'Kostengebaseerd tarief per gigajoule',
+    rateLabel: 'Geschat kostendekkend tarief Lelystad (2027)',
+    rateAria:
+      'Geschat kostendekkend leveringstarief warmtecentrale Lelystad in 2027 in euro per gigajoule',
     rateValue: (rate) => `${rate} euro per gigajoule`,
-    rateHint: (min, max, fallback, fixed) =>
-      `Schatting tussen €${min} en €${max} per GJ. Standaard €${fallback}. Het vastrecht blijft ${fixed}.`,
+    rateHint: (min, max, fallback, fixed, tariff) =>
+      `Schatting van de werkelijke kosten per geleverde GJ van de lokale biomassacentrale in Lelystad (€${min}–€${max}/GJ, standaard €${fallback}), in plaats van ${tariff} op basis van de gasprijs. De vaste kosten blijven ${fixed}.`,
     extraKicker: 'Extra in 2027, afgerond op hele euro’s',
     extraTitle: (from, to) => `Van ${from} naar ${to}`,
     extraDetail: (year, month, percent) =>
@@ -565,11 +572,12 @@ export const en: Messages = {
     usageHint: (min, max, example) =>
       `Between ${min} and ${max} GJ. ${example} GJ is the worked example on this page.`,
     presets: 'Quick usage selection',
-    rateLabel: 'Cost-based tariff',
-    rateAria: 'Cost-based tariff per gigajoule',
+    rateLabel: 'Estimated cost-covering rate Lelystad (2027)',
+    rateAria:
+      'Estimated cost-covering delivery rate for the Lelystad biomass plant in 2027 in euro per gigajoule',
     rateValue: (rate) => `${rate} euros per gigajoule`,
-    rateHint: (min, max, fallback, fixed) =>
-      `Estimate between €${min} and €${max} per GJ. Default €${fallback}. The standing charge remains ${fixed}.`,
+    rateHint: (min, max, fallback, fixed, tariff) =>
+      `Estimated actual cost per delivered GJ for the local biomass plant in Lelystad (€${min}–€${max}/GJ, default €${fallback}), instead of ${tariff} based on the gas price. Fixed costs remain ${fixed}.`,
     extraKicker: 'Extra in 2027, rounded to whole euros',
     extraTitle: (from, to) => `From ${from} to ${to}`,
     extraDetail: (year, month, percent) =>
