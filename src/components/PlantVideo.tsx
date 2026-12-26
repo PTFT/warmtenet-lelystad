@@ -6,7 +6,7 @@ import { SourceCite } from './SourceCite.tsx'
 
 export function PlantVideo() {
   const { messages } = useLanguage()
-  const copy = messages.generation.video
+  const copy = messages.hero.video
   const [playing, setPlaying] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
 

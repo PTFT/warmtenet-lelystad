@@ -40,6 +40,15 @@ export type Messages = {
     costBandNote: string
     fine: string
     cta: string
+    video: {
+      heading: string
+      invite: string
+      playAria: string
+      caption: string
+      iframeTitle: string
+      watchOnYoutube: string
+      duration: string
+    }
   }
   calc: {
     title: string
@@ -115,15 +124,6 @@ export type Messages = {
     feedstock: string
     feedstockBody: (km: number) => string
     feedstockCert: (tons: string) => string
-    video: {
-      heading: string
-      invite: string
-      playAria: string
-      caption: string
-      iframeTitle: string
-      watchOnYoutube: string
-      duration: string
-    }
     labelTitle: string
     labelCaption: string
     item: string
@@ -287,6 +287,16 @@ export const nl: Messages = {
     costBandNote: 'Inclusief duurdere houtsnippers in 2026.',
     fine: 'Tarieven van leveranciers zijn inclusief btw. De bandbreedte van €25–€35 is een schatting van de kostendekkende prijs, geen officieel tarief.',
     cta: 'Reken met je eigen verbruik',
+    video: {
+      heading: 'De centrale in beeld',
+      invite: 'Bekijk de centrale in beeld (0:50)',
+      playAria: 'Speel de video af: Bekijk de centrale in beeld (0:50)',
+      caption:
+        'Korte bedrijfsfilm (2019) van installatiebouwer HoSt over de Primco-warmtecentrale in Lelystad, waar snoeihout wordt omgezet in warmte voor het warmtenet.',
+      iframeTitle: 'HoSt-bedrijfsfilm: Primco-warmtecentrale Lelystad (2019)',
+      watchOnYoutube: 'Bekijk de video op YouTube',
+      duration: '0:50',
+    },
   },
   calc: {
     title: 'Wat betekent dit voor jouw rekening?',
@@ -369,16 +379,6 @@ export const nl: Messages = {
       `De houtsnippers komen van lokaal snoei- en dunningshout, groen- en tuinafval, stormhout en zieke bomen. Er gaan geen stammen in. Het hout komt uit de Flevopolder en van de Veluwe, binnen ${km} kilometer.`,
     feedstockCert: (tons) =>
       `De houtsnippers zijn Better Biomass-gecertificeerd (NTA 8080). Het ontwerpcijfer is tot ${tons} ton per jaar voor de hele centrale samen. Het werkelijke jaarverbruik wordt niet openbaar gepubliceerd.`,
-    video: {
-      heading: 'De centrale in beeld',
-      invite: 'Bekijk de centrale in beeld (0:50)',
-      playAria: 'Speel de video af: Bekijk de centrale in beeld (0:50)',
-      caption:
-        'Korte bedrijfsfilm (2019) van installatiebouwer HoSt over de Primco-warmtecentrale in Lelystad, waar snoeihout wordt omgezet in warmte voor het warmtenet.',
-      iframeTitle: 'HoSt-bedrijfsfilm: Primco-warmtecentrale Lelystad (2019)',
-      watchOnYoutube: 'Bekijk de video op YouTube',
-      duration: '0:50',
-    },
     labelTitle: 'Warmte-etiket Ennatuurlijk Lelystad Warande',
     labelCaption: 'Warmte-etiket 2025 vergeleken met 2024',
     item: 'Onderdeel',
@@ -602,6 +602,16 @@ export const en: Messages = {
     costBandNote: 'Including more expensive wood chips in 2026.',
     fine: 'Supplier tariffs include VAT. The €25–€35 range is an estimate of the cost-covering price, not an official tariff.',
     cta: 'Calculate with your own usage',
+    video: {
+      heading: 'The plant on film',
+      invite: 'See the plant in action (0:50)',
+      playAria: 'Play the video: See the plant in action (0:50)',
+      caption:
+        'Short promotional clip (2019) by plant builder HoSt showing the Primco biomass heating plant in Lelystad, which turns local prunings into district heat.',
+      iframeTitle: 'HoSt promotional clip: Primco heating plant Lelystad (2019)',
+      watchOnYoutube: 'Watch the video on YouTube',
+      duration: '0:50',
+    },
   },
   calc: {
     title: 'What does this mean for your bill?',
@@ -684,16 +694,6 @@ export const en: Messages = {
       `The wood chips come from local pruning and thinning wood, green and garden waste, storm wood and diseased trees. No trunks are used. The wood comes from the Flevopolder and the Veluwe, within ${km} kilometres.`,
     feedstockCert: (tons) =>
       `The wood chips are Better Biomass certified (NTA 8080). The design figure is up to ${tons} tonnes per year for the whole plant combined. Actual annual consumption is not published.`,
-    video: {
-      heading: 'The plant on film',
-      invite: 'See the plant in action (0:50)',
-      playAria: 'Play the video: See the plant in action (0:50)',
-      caption:
-        'Short promotional clip (2019) by plant builder HoSt showing the Primco biomass heating plant in Lelystad, which turns local prunings into district heat.',
-      iframeTitle: 'HoSt promotional clip: Primco heating plant Lelystad (2019)',
-      watchOnYoutube: 'Watch the video on YouTube',
-      duration: '0:50',
-    },
     labelTitle: 'Heat label Ennatuurlijk Lelystad Warande',
     labelCaption: 'Heat label 2025 compared with 2024',
     item: 'Item',

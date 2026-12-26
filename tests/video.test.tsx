@@ -23,6 +23,12 @@ function youtubeIframe() {
   return document.querySelector('iframe[src*="youtube"]')
 }
 
+function heroSection() {
+  const hero = document.getElementById('kerncijfers')
+  if (!hero) throw new Error('Hero section missing')
+  return hero
+}
+
 describe('plant video facade', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -35,14 +41,16 @@ describe('plant video facade', () => {
     localStorage.clear()
   })
 
-  it('shows a static Dutch poster without loading the YouTube iframe', () => {
+  it('shows a static Dutch poster in the hero without loading the YouTube iframe', () => {
     renderApp()
 
-    const play = screen.getByRole('button', { name: nl.generation.video.playAria })
-    expect(play).toBeTruthy()
-    expect(screen.getByText(nl.generation.video.invite)).toBeTruthy()
-    expect(screen.getByText(nl.generation.video.caption)).toBeTruthy()
-    expect(screen.getByText(nl.generation.video.duration)).toBeTruthy()
+    const play = screen.getByRole('button', { name: nl.hero.video.playAria })
+    expect(heroSection().contains(play)).toBe(true)
+    expect(document.getElementById('opwekking')?.querySelector('.plant-video')).toBeNull()
+    expect(screen.getByRole('heading', { name: nl.hero.video.heading })).toBeTruthy()
+    expect(screen.getByText(nl.hero.video.invite)).toBeTruthy()
+    expect(screen.getByText(nl.hero.video.caption)).toBeTruthy()
+    expect(screen.getByText(nl.hero.video.duration)).toBeTruthy()
     expect(play.querySelector('img')?.getAttribute('src')).toMatch(
       /host-lelystad-heating-plant/,
     )
@@ -72,10 +80,11 @@ describe('plant video facade', () => {
     const user = userEvent.setup()
     renderApp()
 
-    await user.click(screen.getByRole('button', { name: nl.generation.video.playAria }))
+    await user.click(screen.getByRole('button', { name: nl.hero.video.playAria }))
 
-    const iframe = screen.getByTitle(nl.generation.video.iframeTitle)
+    const iframe = screen.getByTitle(nl.hero.video.iframeTitle)
     expect(iframe.tagName).toBe('IFRAME')
+    expect(heroSection().contains(iframe)).toBe(true)
     expect(iframe).toHaveProperty('src', hostPlantVideoEmbedSrc)
     expect(iframe.getAttribute('src')).toContain(
       'https://www.youtube-nocookie.com/embed/eL3DlglY3wo',
@@ -85,8 +94,9 @@ describe('plant video facade', () => {
       'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
     )
     expect(iframe.hasAttribute('allowfullscreen')).toBe(true)
-    expect(screen.queryByRole('button', { name: nl.generation.video.playAria })).toBeNull()
-    expect(screen.getByText(nl.generation.video.caption)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: nl.hero.video.playAria })).toBeNull()
+    expect(screen.getByText(nl.hero.video.caption)).toBeTruthy()
+    expect(window.location.hash === '' || window.location.hash === '#kerncijfers').toBe(true)
   })
 
   it('shows the English poster, citation and inline embed after switching language', async () => {
@@ -95,10 +105,12 @@ describe('plant video facade', () => {
 
     await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
 
-    expect(screen.getByRole('heading', { name: en.generation.video.heading })).toBeTruthy()
-    expect(screen.getByRole('button', { name: en.generation.video.playAria })).toBeTruthy()
-    expect(screen.getByText(en.generation.video.invite)).toBeTruthy()
-    expect(screen.getByText(en.generation.video.caption)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: en.hero.video.heading })).toBeTruthy()
+    const play = screen.getByRole('button', { name: en.hero.video.playAria })
+    expect(heroSection().contains(play)).toBe(true)
+    expect(document.getElementById('opwekking')?.querySelector('.plant-video')).toBeNull()
+    expect(screen.getByText(en.hero.video.invite)).toBeTruthy()
+    expect(screen.getByText(en.hero.video.caption)).toBeTruthy()
     expect(youtubeIframe()).toBeNull()
 
     const number = sourceNumber(hostPlantVideoHref)
@@ -119,9 +131,10 @@ describe('plant video facade', () => {
       }),
     ).toHaveProperty('href', hostPlantVideoHref)
 
-    await user.click(screen.getByRole('button', { name: en.generation.video.playAria }))
+    await user.click(play)
 
-    const iframe = screen.getByTitle(en.generation.video.iframeTitle)
+    const iframe = screen.getByTitle(en.hero.video.iframeTitle)
+    expect(heroSection().contains(iframe)).toBe(true)
     expect(iframe.getAttribute('src')).toBe(hostPlantVideoEmbedSrc)
     expect(iframe.getAttribute('referrerpolicy')).toBe('strict-origin-when-cross-origin')
   })
