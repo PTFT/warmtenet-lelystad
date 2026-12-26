@@ -221,6 +221,15 @@ export const sources = [
     title: 'AD.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro (dec 2026)',
     href: 'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
   },
+  {
+    title: 'ACM – Rendementsmonitor warmteleveranciers 2024 (PDF)',
+    href: 'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf',
+  },
+  {
+    title:
+      'ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte',
+    href: 'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte',
+  },
 ] as const
 
 export const destatisCitationHrefs = [
@@ -232,6 +241,12 @@ export const destatisCitationHrefs = [
 
 export const pblCitationHref =
   'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf'
+
+export const acmRendementCitationHref =
+  'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf'
+
+export const acmCostBasedCitationHref =
+  'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)
