@@ -230,7 +230,16 @@ export const sources = [
       'ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte',
     href: 'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte',
   },
+  {
+    title: 'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
+    href: 'https://www.youtube.com/watch?v=eL3DlglY3wo',
+  },
 ] as const
+
+export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
+
+export const hostPlantVideoEmbedSrc =
+  'https://www.youtube-nocookie.com/embed/eL3DlglY3wo?autoplay=1&rel=0'
 
 export const destatisCitationHrefs = [
   'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/',

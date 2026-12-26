@@ -1,6 +1,7 @@
 import { money } from '../figures.ts'
 import { changePercent, euroFromCents, formatPercent } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
+import { PlantVideo } from './PlantVideo.tsx'
 
 export function Hero() {
   const { locale, messages } = useLanguage()
@@ -12,8 +13,13 @@ export function Hero() {
       <div className="wrap">
         <p className="section-index">01</p>
         <p className="kicker">{messages.hero.kicker}</p>
-        <h1 id="paginatitel">{messages.hero.title}</h1>
-        <p className="deck">{messages.hero.deck}</p>
+        <div className="hero-intro">
+          <div className="hero-copy">
+            <h1 id="paginatitel">{messages.hero.title}</h1>
+            <p className="deck">{messages.hero.deck}</p>
+          </div>
+          <PlantVideo />
+        </div>
         <div className="metrics">
           <article className="metric metric-heat">
             <p className="metric-value">{euroFromCents(money.gj2027, locale)}</p>

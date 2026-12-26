@@ -40,6 +40,15 @@ export type Messages = {
     costBandNote: string
     fine: string
     cta: string
+    video: {
+      heading: string
+      invite: string
+      playAria: string
+      caption: string
+      iframeTitle: string
+      watchOnYoutube: string
+      duration: string
+    }
   }
   calc: {
     title: string
@@ -278,6 +287,16 @@ export const nl: Messages = {
     costBandNote: 'Inclusief duurdere houtsnippers in 2026.',
     fine: 'Tarieven van leveranciers zijn inclusief btw. De bandbreedte van €25–€35 is een schatting van de kostendekkende prijs, geen officieel tarief.',
     cta: 'Reken met je eigen verbruik',
+    video: {
+      heading: 'De centrale in beeld',
+      invite: 'Bekijk de centrale in beeld (0:50)',
+      playAria: 'Speel de video af: Bekijk de centrale in beeld (0:50)',
+      caption:
+        'Korte bedrijfsfilm (2019) van installatiebouwer HoSt over de Primco-warmtecentrale in Lelystad, waar snoeihout wordt omgezet in warmte voor het warmtenet.',
+      iframeTitle: 'HoSt-bedrijfsfilm: Primco-warmtecentrale Lelystad (2019)',
+      watchOnYoutube: 'Bekijk de video op YouTube',
+      duration: '0:50',
+    },
   },
   calc: {
     title: 'Wat betekent dit voor jouw rekening?',
@@ -527,6 +546,8 @@ export const nl: Messages = {
         'ACM – Rendementsmonitor warmteleveranciers 2024 (PDF)',
       'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte':
         'ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte',
+      'https://www.youtube.com/watch?v=eL3DlglY3wo':
+        'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -581,6 +602,16 @@ export const en: Messages = {
     costBandNote: 'Including more expensive wood chips in 2026.',
     fine: 'Supplier tariffs include VAT. The €25–€35 range is an estimate of the cost-covering price, not an official tariff.',
     cta: 'Calculate with your own usage',
+    video: {
+      heading: 'The plant on film',
+      invite: 'See the plant in action (0:50)',
+      playAria: 'Play the video: See the plant in action (0:50)',
+      caption:
+        'Short promotional clip (2019) by plant builder HoSt showing the Primco biomass heating plant in Lelystad, which turns local prunings into district heat.',
+      iframeTitle: 'HoSt promotional clip: Primco heating plant Lelystad (2019)',
+      watchOnYoutube: 'Watch the video on YouTube',
+      duration: '0:50',
+    },
   },
   calc: {
     title: 'What does this mean for your bill?',
@@ -830,6 +861,8 @@ export const en: Messages = {
         'ACM – Rate-of-return monitor for heat suppliers 2024 (PDF)',
       'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte':
         'ACM – Study: Potentially large tariff differences under cost-based heat tariffs',
+      'https://www.youtube.com/watch?v=eL3DlglY3wo':
+        'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },
