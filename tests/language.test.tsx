@@ -46,6 +46,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.tariffs.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.faq.title })).toBeTruthy()
+    expect(screen.getByText(nl.gas.lede('€59,31'))).toBeTruthy()
     expect(screen.getByRole('button', { name: nl.langNl }).getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByRole('button', { name: nl.langSwitchToEn }).getAttribute('aria-pressed')).toBe(
       'false',
@@ -96,6 +97,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.tariffs.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.generation.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.gas.title })).toBeTruthy()
+    expect(screen.getByText(en.gas.lede('€59.31'))).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.biomass.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.faq.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()

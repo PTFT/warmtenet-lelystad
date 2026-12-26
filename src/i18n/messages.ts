@@ -368,7 +368,7 @@ export const nl: Messages = {
   gas: {
     title: 'Aandeel aardgas per warmtenet',
     lede: (tariff) =>
-      `Ennatuurlijk rekent hetzelfde standaardtarief van ${tariff} per GJ, terwijl het aandeel aardgas per net loopt van 0–4% (zoals Lelystad Warande) tot 100% (zoals Zeewolde Polderwijk).`,
+      `Ennatuurlijk rekent één landelijk standaardtarief van ${tariff} per GJ voor al haar warmtenetten, ongeacht welke warmtecentrale of brandstof een wijk gebruikt. Daardoor betaal je in Lelystad Warande (0–4% aardgas, 96% lokale biomassa) precies hetzelfde tarief per GJ als in een gasgestookt net zoals Zeewolde Polderwijk (100% aardgas).`,
     naturalGas: 'aardgas',
     sales: (gj) => `${gj} GJ afzet`,
     weighted: 'Gewogen gemiddelde',
@@ -655,7 +655,7 @@ export const en: Messages = {
   gas: {
     title: 'Natural gas share per heat network',
     lede: (tariff) =>
-      `Ennatuurlijk charges the same standard tariff of ${tariff} per GJ, while the natural gas share per network ranges from 0–4% (such as Lelystad Warande) to 100% (such as Zeewolde Polderwijk).`,
+      `Ennatuurlijk charges one nationwide standard rate of ${tariff} per GJ across its district heating networks, regardless of which heating plant or fuel a neighbourhood uses. As a result, residents in Lelystad Warande (0–4% natural gas, 96% local biomass) pay the exact same rate per GJ as a gas-fired network like Zeewolde Polderwijk (100% natural gas).`,
     naturalGas: 'natural gas',
     sales: (gj) => `${gj} GJ sales`,
     weighted: 'Weighted average',
