@@ -1,6 +1,7 @@
 import { costStack, heat } from '../figures.ts'
 import { formatNumber } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
+import { PlantVideo } from './PlantVideo.tsx'
 import { Section } from './Section.tsx'
 
 export function Generation() {
@@ -47,6 +48,8 @@ export function Generation() {
           <p>{messages.generation.feedstockCert(formatNumber(costStack.designTons, 0, locale))}</p>
         </div>
       </div>
+
+      <PlantVideo />
 
       <h3>{messages.generation.labelTitle}</h3>
       <p className="scroll-hint">{messages.scrollHint}</p>
