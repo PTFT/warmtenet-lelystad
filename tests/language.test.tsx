@@ -7,7 +7,13 @@ import {
   readStoredLanguage,
 } from '../src/i18n/language.ts'
 import { LanguageProvider } from '../src/i18n/LanguageProvider.tsx'
-import { destatisCitationHrefs, sourceAnchorId, sourceNumber, sources } from '../src/figures.ts'
+import {
+  destatisCitationHrefs,
+  pblCitationHref,
+  sourceAnchorId,
+  sourceNumber,
+  sources,
+} from '../src/figures.ts'
 import { en, nl } from '../src/i18n/messages.ts'
 
 function renderApp() {
@@ -57,11 +63,28 @@ describe('language switcher', () => {
     expect(
       screen.getByText(nl.tariffs.fine('€18,34', '€903,54', '€903,53', '€0,01')),
     ).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: nl.footer.contactEmail }),
+    ).toHaveProperty('href', `mailto:${nl.footer.contactEmail}`)
+    expect(screen.getByText(nl.footer.contactBefore, { exact: false })).toBeTruthy()
     expect(screen.getByText(nl.biomass.destatis('24,0', '3,0'))).toBeTruthy()
+    expect(
+      screen.getByText(nl.biomass.chips('59', '6,6', '9', '83', '7,6', '11')),
+    ).toBeTruthy()
+    expect(screen.queryByText(/€65 tot €75 per ton/)).toBeNull()
+    expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
     for (const href of destatisCitationHrefs) {
       const number = sourceNumber(href)
       const cite = screen.getByRole('link', {
         name: nl.sources.cite(number, nl.sources.titles[href]),
+      })
+      expect(cite).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+      expect(document.getElementById(sourceAnchorId(number))).toBeTruthy()
+    }
+    {
+      const number = sourceNumber(pblCitationHref)
+      const cite = screen.getByRole('link', {
+        name: nl.sources.cite(number, nl.sources.titles[pblCitationHref]),
       })
       expect(cite).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
       expect(document.getElementById(sourceAnchorId(number))).toBeTruthy()
@@ -97,6 +120,14 @@ describe('language switcher', () => {
     ).toHaveProperty(
       'href',
       'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /PBL – Eindadvies basisbedragen SDE\+\+ 2026 \(Tabel 10\.2, feb 2026\).*opent in een nieuw tabblad/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf',
     )
     for (const source of sources) {
       expect(nl.sources.titles[source.href]).toBeTruthy()
@@ -147,17 +178,42 @@ describe('language switcher', () => {
       'href',
       'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html',
     )
+    expect(
+      screen.getByRole('link', {
+        name: /PBL – Final Advice SDE\+\+ 2026 Base Rates \(Table 10\.2, Feb 2026\).*opens in a new tab/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf',
+    )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: en.footer.contactEmail }),
+    ).toHaveProperty('href', `mailto:${en.footer.contactEmail}`)
+    expect(screen.getByText(en.footer.contactBefore, { exact: false })).toBeTruthy()
     expect(screen.getAllByText('€59.31').length).toBeGreaterThan(0)
     expect(
       screen.getByText(en.tariffs.fine('€18.34', '€903.54', '€903.53', '€0.01')),
     ).toBeTruthy()
     expect(screen.getByText(en.biomass.destatis('24.0', '3.0'))).toBeTruthy()
+    expect(
+      screen.getByText(en.biomass.chips('59', '6.6', '9', '83', '7.6', '11')),
+    ).toBeTruthy()
+    expect(screen.queryByText(/€65 to €75 per tonne/)).toBeNull()
+    expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
     for (const href of destatisCitationHrefs) {
       const number = sourceNumber(href)
       expect(
         screen.getByRole('link', {
           name: en.sources.cite(number, en.sources.titles[href]),
+        }),
+      ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+    }
+    {
+      const number = sourceNumber(pblCitationHref)
+      expect(
+        screen.getByRole('link', {
+          name: en.sources.cite(number, en.sources.titles[pblCitationHref]),
         }),
       ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
     }

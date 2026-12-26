@@ -179,11 +179,12 @@ export type Messages = {
     destatis: (percent: string, energiehout: string) => string
     baltpool: (percent: number, from: number, to: number, perGj: number) => string
     chips: (
-      tonLow: number,
-      tonHigh: number,
-      gjPerTon: number,
-      gjLow: number,
-      gjHigh: number,
+      pruningTon: string,
+      pruningGj: string,
+      pruningGjPerTon: string,
+      chipsTon: string,
+      chipsGj: string,
+      chipsGjPerTon: string,
     ) => string
     causes: string
     stackTitle: string
@@ -192,8 +193,8 @@ export type Messages = {
     step2: string
     step2Body: (
       biomass: number,
-      chipsLow: number,
-      chipsHigh: number,
+      chipsLow: string,
+      chipsHigh: string,
       gas: number,
       fuelLow: number,
       fuelHigh: number,
@@ -230,6 +231,8 @@ export type Messages = {
   footer: {
     updated: string
     body: string
+    contactBefore: string
+    contactEmail: string
   }
 }
 
@@ -415,8 +418,8 @@ export const nl: Messages = {
       `De Duitse producentenprijsindex van Destatis voor industriële houtsnippers stond in oktober 2026 ${percent}% hoger dan een jaar eerder (gepubliceerd op 10 december 2026). Deze index meet industriële houtsnippers, niet houtsnippers uit het bos. Destatis Energiehout stond in september 2026 ${energiehout}% hoger dan een jaar eerder.`,
     baltpool: (percent, from, to, perGj) =>
       `Op de Europese biomassabeurs Baltpool lagen de contracten voor het vierde kwartaal ongeveer ${percent}% hoger dan een jaar eerder: van €${from} naar ruim €${to} per MWh, omgerekend ongeveer €${perGj} per GJ.`,
-    chips: (tonLow, tonHigh, gjPerTon, gjLow, gjHigh) =>
-      `Nederlandse commerciële houtsnippers kostten ongeveer €${tonLow} tot €${tonHigh} per ton, exclusief transport en btw. Bij ${gjPerTon} GJ per ton is dat ongeveer €${gjLow} tot €${gjHigh} per GJ.`,
+    chips: (pruningTon, pruningGj, pruningGjPerTon, chipsTon, chipsGj, chipsGjPerTon) =>
+      `Het PBL rekent in het SDE++ 2026-advies met €${pruningTon}/ton (€${pruningGj}/GJ bij ${pruningGjPerTon} GJ/ton) voor snoei- en dunningshout bij grote centrales en €${chipsTon}/ton (€${chipsGj}/GJ bij ${chipsGjPerTon} GJ/ton) voor schone houtsnippers.`,
     causes:
       'Oorzaken: minder zaagresten door een zwakke bouw, een natte zomer, en hogere diesel- en transportkosten.',
     stackTitle: 'Doorgerekend naar 1 GJ thuis',
@@ -514,6 +517,8 @@ export const nl: Messages = {
         'Destatis GENESIS-Online – Bosbouwprijzen en energiehout (tabel 61231-0002)',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (okt 2026)',
+      'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf':
+        'PBL – Eindadvies basisbedragen SDE++ 2026 (Tabel 10.2, feb 2026)',
       'https://www.gemeentelelystad.nl/nieuweenergie':
         'Gemeente Lelystad – Op weg naar nieuwe energie',
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
@@ -524,6 +529,8 @@ export const nl: Messages = {
   footer: {
     updated: 'Laatst bijgewerkt: december 2026',
     body: 'Dit is een onafhankelijk bewonersinitiatief uit Lelystad Warande, op basis van openbare bronnen, en niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
+    contactBefore: 'Vragen of opmerkingen kunnen worden gestuurd naar',
+    contactEmail: 'info@warmtenet-lelystad.nl',
   },
 }
 
@@ -710,8 +717,8 @@ export const en: Messages = {
       `The German Destatis producer price index for industrial wood chips was ${percent}% higher in October 2026 than a year earlier (published 10 December 2026). This index measures industrial wood chips, not forest wood chips. Destatis Energiehout was ${energiehout}% higher in September 2026 than a year earlier.`,
     baltpool: (percent, from, to, perGj) =>
       `On the European biomass exchange Baltpool, fourth-quarter contracts were about ${percent}% higher than a year earlier: from €${from} to just over €${to} per MWh, equivalent to about €${perGj} per GJ.`,
-    chips: (tonLow, tonHigh, gjPerTon, gjLow, gjHigh) =>
-      `Dutch commercial wood chips cost about €${tonLow} to €${tonHigh} per tonne, excluding transport and VAT. At ${gjPerTon} GJ per tonne that is about €${gjLow} to €${gjHigh} per GJ.`,
+    chips: (pruningTon, pruningGj, pruningGjPerTon, chipsTon, chipsGj, chipsGjPerTon) =>
+      `In its SDE++ 2026 advice, PBL uses €${pruningTon}/tonne (€${pruningGj}/GJ at ${pruningGjPerTon} GJ/tonne) for pruning and thinning wood at large plants and €${chipsTon}/tonne (€${chipsGj}/GJ at ${chipsGjPerTon} GJ/tonne) for clean wood chips.`,
     causes:
       'Causes: fewer sawmill residues due to weak construction, a wet summer, and higher diesel and transport costs.',
     stackTitle: 'Calculated through to 1 GJ at home',
@@ -809,6 +816,8 @@ export const en: Messages = {
         'Destatis GENESIS-Online – Forestry prices and energy wood (table 61231-0002)',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (Oct 2026)',
+      'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf':
+        'PBL – Final Advice SDE++ 2026 Base Rates (Table 10.2, Feb 2026)',
       'https://www.gemeentelelystad.nl/nieuweenergie':
         'Municipality of Lelystad – Towards new energy',
       'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
@@ -819,6 +828,8 @@ export const en: Messages = {
   footer: {
     updated: 'Last updated: December 2026',
     body: 'This is an independent residents’ initiative from Lelystad Warande, based on public sources, and not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
+    contactBefore: 'Questions or comments can be sent to',
+    contactEmail: 'info@warmtenet-lelystad.nl',
   },
 }
 

@@ -1,8 +1,8 @@
-import { costStack, destatisCitationHrefs, market, money } from '../figures.ts'
+import { costStack, destatisCitationHrefs, market, money, pblCitationHref } from '../figures.ts'
 import { changePercent, euroFromCents, formatNumber, formatPercent } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
-import { SourceCites } from './SourceCite.tsx'
+import { SourceCite, SourceCites } from './SourceCite.tsx'
 
 export function Biomass() {
   const { locale, messages } = useLanguage()
@@ -37,13 +37,17 @@ export function Biomass() {
           )}
         </li>
         <li>
-          {messages.biomass.chips(
-            market.chipsTonLow,
-            market.chipsTonHigh,
-            market.gjPerTon,
-            market.chipsGjLow,
-            market.chipsGjHigh,
-          )}
+          <span>
+            {messages.biomass.chips(
+              formatNumber(market.pruningTon, 0, locale),
+              formatNumber(market.pruningGj, 1, locale),
+              formatNumber(market.pruningGjPerTon, 0, locale),
+              formatNumber(market.chipsTon, 0, locale),
+              formatNumber(market.chipsGj, 1, locale),
+              formatNumber(market.chipsGjPerTon, 0, locale),
+            )}
+          </span>{' '}
+          <SourceCite href={pblCitationHref} />
         </li>
         <li>{messages.biomass.causes}</li>
       </ul>
@@ -62,8 +66,8 @@ export function Biomass() {
           <span className="step-no">{messages.biomass.step2}</span>
           {messages.biomass.step2Body(
             costStack.biomassShare,
-            market.chipsGjLow,
-            market.chipsGjHigh,
+            formatNumber(market.pruningGj, 1, locale),
+            formatNumber(market.chipsGj, 1, locale),
             costStack.gasShare,
             costStack.fuelLow,
             costStack.fuelHigh,
