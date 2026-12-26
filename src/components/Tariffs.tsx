@@ -21,20 +21,20 @@ export function Tariffs() {
             <thead>
               <tr>
                 <th scope="col">{messages.tariffs.item}</th>
-                <th scope="col">2026</th>
-                <th scope="col">2027</th>
                 <th scope="col">{messages.tariffs.increase}</th>
+                <th scope="col">2027</th>
+                <th scope="col">2026</th>
               </tr>
             </thead>
             <tbody>
               {tariffRows.map((row) => (
                 <tr key={row.id} className={row.emphasize ? 'is-total' : undefined}>
                   <th scope="row">{messages.tariffs.rows[row.id]}</th>
-                  <td className="num">{euroFromCents(row.y2026, locale)}</td>
-                  <td className="num">{euroFromCents(row.y2027, locale)}</td>
                   <td className="num delta">
                     {formatPercent(changePercent(row.y2026, row.y2027), 1, locale)}
                   </td>
+                  <td className="num">{euroFromCents(row.y2027, locale)}</td>
+                  <td className="num">{euroFromCents(row.y2026, locale)}</td>
                 </tr>
               ))}
             </tbody>
