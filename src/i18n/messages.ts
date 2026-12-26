@@ -52,7 +52,13 @@ export type Messages = {
     rateLabel: string
     rateAria: string
     rateValue: (rate: string) => string
-    rateHint: (min: number, max: number, fallback: number, fixed: string) => string
+    rateHint: (
+      min: number,
+      max: number,
+      fallback: number,
+      fixed: string,
+      tariff: string,
+    ) => string
     extraKicker: string
     extraTitle: (from: string, to: string) => string
     extraDetail: (year: string, month: string, percent: string) => string
@@ -219,6 +225,7 @@ export type Messages = {
     title: string
     lede: string
     titles: Record<string, string>
+    cite: (number: number, title: string) => string
   }
   footer: {
     updated: string
@@ -278,11 +285,12 @@ export const nl: Messages = {
     usageHint: (min, max, example) =>
       `Tussen ${min} en ${max} GJ. ${example} GJ is het rekenvoorbeeld op deze pagina.`,
     presets: 'Snelkeuze verbruik',
-    rateLabel: 'Kostengebaseerd tarief',
-    rateAria: 'Kostengebaseerd tarief per gigajoule',
+    rateLabel: 'Geschat kostendekkend tarief Lelystad (2027)',
+    rateAria:
+      'Geschat kostendekkend leveringstarief warmtecentrale Lelystad in 2027 in euro per gigajoule',
     rateValue: (rate) => `${rate} euro per gigajoule`,
-    rateHint: (min, max, fallback, fixed) =>
-      `Schatting tussen €${min} en €${max} per GJ. Standaard €${fallback}. Het vastrecht blijft ${fixed}.`,
+    rateHint: (min, max, fallback, fixed, tariff) =>
+      `Schatting van de werkelijke kosten per geleverde GJ van de lokale biomassacentrale in Lelystad (€${min}–€${max}/GJ, standaard €${fallback}), in plaats van ${tariff} op basis van de gasprijs. De vaste kosten blijven ${fixed}.`,
     extraKicker: 'Extra in 2027, afgerond op hele euro’s',
     extraTitle: (from, to) => `Van ${from} naar ${to}`,
     extraDetail: (year, month, percent) =>
@@ -368,7 +376,7 @@ export const nl: Messages = {
   gas: {
     title: 'Aandeel aardgas per warmtenet',
     lede: (tariff) =>
-      `Ennatuurlijk rekent hetzelfde standaardtarief van ${tariff} per GJ, terwijl het aandeel aardgas per net loopt van 0–4% (zoals Lelystad Warande) tot 100% (zoals Zeewolde Polderwijk).`,
+      `Ennatuurlijk rekent één landelijk standaardtarief van ${tariff} per GJ voor al haar warmtenetten, ongeacht welke warmtecentrale of brandstof een wijk gebruikt. Daardoor betaal je in Lelystad Warande (0–4% aardgas, 96% lokale biomassa) precies hetzelfde tarief per GJ als in een gasgestookt net zoals Zeewolde Polderwijk (100% aardgas).`,
     naturalGas: 'aardgas',
     sales: (gj) => `${gj} GJ afzet`,
     weighted: 'Gewogen gemiddelde',
@@ -498,9 +506,20 @@ export const nl: Messages = {
         'EEF Flevoland – Primco biomassacentrale',
       'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/':
         'De Groene Kolenboer / Destatis – Prijsontwikkeling houtsnippers 2026',
+      'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html':
+        'Destatis – FAQ producentenprijzen houtpellets en houtsnippers (GP 1610 23)',
+      'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81':
+        'Destatis GENESIS-Online – Producentenprijsindex industriële houtsnippers (tabel 61241-0006)',
+      'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=':
+        'Destatis GENESIS-Online – Bosbouwprijzen en energiehout (tabel 61231-0002)',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (okt 2026)',
+      'https://www.gemeentelelystad.nl/nieuweenergie':
+        'Gemeente Lelystad – Op weg naar nieuwe energie',
+      'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
+        'AD.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro (dec 2026)',
     },
+    cite: (number, title) => `Bron ${number}: ${title}`,
   },
   footer: {
     updated: 'Laatst bijgewerkt: december 2026',
@@ -561,11 +580,12 @@ export const en: Messages = {
     usageHint: (min, max, example) =>
       `Between ${min} and ${max} GJ. ${example} GJ is the worked example on this page.`,
     presets: 'Quick usage selection',
-    rateLabel: 'Cost-based tariff',
-    rateAria: 'Cost-based tariff per gigajoule',
+    rateLabel: 'Estimated cost-covering rate Lelystad (2027)',
+    rateAria:
+      'Estimated cost-covering delivery rate for the Lelystad biomass plant in 2027 in euro per gigajoule',
     rateValue: (rate) => `${rate} euros per gigajoule`,
-    rateHint: (min, max, fallback, fixed) =>
-      `Estimate between €${min} and €${max} per GJ. Default €${fallback}. The standing charge remains ${fixed}.`,
+    rateHint: (min, max, fallback, fixed, tariff) =>
+      `Estimated actual cost per delivered GJ for the local biomass plant in Lelystad (€${min}–€${max}/GJ, default €${fallback}), instead of ${tariff} based on the gas price. Fixed costs remain ${fixed}.`,
     extraKicker: 'Extra in 2027, rounded to whole euros',
     extraTitle: (from, to) => `From ${from} to ${to}`,
     extraDetail: (year, month, percent) =>
@@ -651,7 +671,7 @@ export const en: Messages = {
   gas: {
     title: 'Natural gas share per heat network',
     lede: (tariff) =>
-      `Ennatuurlijk charges the same standard tariff of ${tariff} per GJ, while the natural gas share per network ranges from 0–4% (such as Lelystad Warande) to 100% (such as Zeewolde Polderwijk).`,
+      `Ennatuurlijk charges one nationwide standard rate of ${tariff} per GJ across its district heating networks, regardless of which heating plant or fuel a neighbourhood uses. As a result, residents in Lelystad Warande (0–4% natural gas, 96% local biomass) pay the exact same rate per GJ as a gas-fired network like Zeewolde Polderwijk (100% natural gas).`,
     naturalGas: 'natural gas',
     sales: (gj) => `${gj} GJ sales`,
     weighted: 'Weighted average',
@@ -781,9 +801,20 @@ export const en: Messages = {
         'EEF Flevoland – Primco biomass plant',
       'https://groenekolenboer.nl/houtsnippers/prijsontwikkeling/':
         'De Groene Kolenboer / Destatis – Wood-chip price trend 2026',
+      'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/FAQ/holzpellets.html':
+        'Destatis – FAQ producer prices for wood pellets and wood chips (GP 1610 23)',
+      'https://www-genesis.destatis.de/datenbank/online/url/a1b89a81':
+        'Destatis GENESIS-Online – Producer price index industrial wood chips (table 61241-0006)',
+      'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=':
+        'Destatis GENESIS-Online – Forestry prices and energy wood (table 61231-0002)',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (Oct 2026)',
+      'https://www.gemeentelelystad.nl/nieuweenergie':
+        'Municipality of Lelystad – Towards new energy',
+      'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
+        'AD.nl – Average district-heating household will pay nearly 2400 euros (Dec 2026)',
     },
+    cite: (number, title) => `Source ${number}: ${title}`,
   },
   footer: {
     updated: 'Last updated: December 2026',

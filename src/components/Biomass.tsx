@@ -1,7 +1,8 @@
-import { costStack, market, money } from '../figures.ts'
+import { costStack, destatisCitationHrefs, market, money } from '../figures.ts'
 import { changePercent, euroFromCents, formatNumber, formatPercent } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
+import { SourceCites } from './SourceCite.tsx'
 
 export function Biomass() {
   const { locale, messages } = useLanguage()
@@ -19,10 +20,13 @@ export function Biomass() {
       <h3>{messages.biomass.priceTitle}</h3>
       <ul className="plain-list">
         <li>
-          {messages.biomass.destatis(
-            formatNumber(market.destatisPercent, 1, locale),
-            formatNumber(market.destatisEnergiehoutPercent, 1, locale),
-          )}
+          <span>
+            {messages.biomass.destatis(
+              formatNumber(market.destatisPercent, 1, locale),
+              formatNumber(market.destatisEnergiehoutPercent, 1, locale),
+            )}
+          </span>{' '}
+          <SourceCites hrefs={destatisCitationHrefs} />
         </li>
         <li>
           {messages.biomass.baltpool(

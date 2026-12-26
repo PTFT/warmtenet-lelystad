@@ -1,0 +1,25 @@
+import { sourceAnchorId, sourceNumber } from '../figures.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
+
+export function SourceCite({ href }: { href: string }) {
+  const { messages } = useLanguage()
+  const number = sourceNumber(href)
+  const title = messages.sources.titles[href]
+  const label = messages.sources.cite(number, title)
+
+  return (
+    <a className="cite" href={`#${sourceAnchorId(number)}`} title={label} aria-label={label}>
+      [{number}]
+    </a>
+  )
+}
+
+export function SourceCites({ hrefs }: { hrefs: readonly string[] }) {
+  return (
+    <span className="cites">
+      {hrefs.map((href) => (
+        <SourceCite key={href} href={href} />
+      ))}
+    </span>
+  )
+}

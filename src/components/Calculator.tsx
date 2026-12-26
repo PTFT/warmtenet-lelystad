@@ -165,6 +165,7 @@ export function Calculator() {
                   costBounds.max,
                   costBounds.defaultEuro,
                   euroFromCents(money.fixed2027, locale),
+                  euroFromCents(money.gj2027, locale),
                 )}
               </p>
             </div>
