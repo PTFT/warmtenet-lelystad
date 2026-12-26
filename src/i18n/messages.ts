@@ -7,9 +7,19 @@ export type Messages = {
   noscript: string
   mastheadKicker: string
   mastheadPlace: string
+  brandName: string
+  brandPlace: string
   independenceMark: string
   independenceRest: string
   navLabel: string
+  chapterMenu: string
+  chapterMenuClose: string
+  chapterProgress: (current: string, total: string, label: string) => string
+  nextChapter: (index: string, label: string) => string
+  showCalculation: string
+  hideCalculation: string
+  showAllSources: (total: number) => string
+  showFewerSources: string
   nav: {
     kerncijfers: string
     rekentool: string
@@ -40,6 +50,8 @@ export type Messages = {
     costBandNote: string
     fine: string
     cta: string
+    ctaPrimary: string
+    ctaSecondary: string
     video: {
       heading: string
       invite: string
@@ -254,9 +266,19 @@ export const nl: Messages = {
     'Deze uitlegpagina heeft JavaScript nodig om de tekst, tabellen en rekentool te tonen.',
   mastheadKicker: 'Bewonersuitleg',
   mastheadPlace: 'Stadsverwarming Lelystad',
+  brandName: 'WARMTENET LELYSTAD',
+  brandPlace: 'Lelystad · Warande',
   independenceMark: 'Onafhankelijk bewonersinitiatief',
   independenceRest: '— niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad',
   navLabel: 'Onderdelen van deze pagina',
+  chapterMenu: 'Hoofdstukken',
+  chapterMenuClose: 'Sluit hoofdstukken',
+  chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
+  nextChapter: (index, label) => `Volgende: ${index} ${label}`,
+  showCalculation: 'Toon berekening',
+  hideCalculation: 'Verberg berekening',
+  showAllSources: (total) => `Toon alle ${total} bronnen`,
+  showFewerSources: 'Toon minder bronnen',
   nav: {
     kerncijfers: 'Kerncijfers',
     rekentool: 'Rekentool',
@@ -287,6 +309,8 @@ export const nl: Messages = {
     costBandNote: 'Inclusief duurdere houtsnippers in 2026.',
     fine: 'Tarieven van leveranciers zijn inclusief btw. De bandbreedte van €25–€35 is een schatting van de kostendekkende prijs, geen officieel tarief.',
     cta: 'Reken met je eigen verbruik',
+    ctaPrimary: 'Bereken jouw rekening',
+    ctaSecondary: 'Bekijk tarieven',
     video: {
       heading: 'De centrale in beeld',
       invite: 'Bekijk de centrale in beeld (0:50)',
@@ -568,10 +592,20 @@ export const en: Messages = {
     'This explainer page needs JavaScript to show the text, tables and calculator.',
   mastheadKicker: 'Residents’ explainer',
   mastheadPlace: 'District heating Lelystad',
+  brandName: 'WARMTENET LELYSTAD',
+  brandPlace: 'Lelystad · Warande',
   independenceMark: 'Independent residents’ initiative',
   independenceRest:
     '— not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad',
   navLabel: 'Sections of this page',
+  chapterMenu: 'Chapters',
+  chapterMenuClose: 'Close chapters',
+  chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
+  nextChapter: (index, label) => `Next: ${index} ${label}`,
+  showCalculation: 'Show calculation',
+  hideCalculation: 'Hide calculation',
+  showAllSources: (total) => `Show all ${total} sources`,
+  showFewerSources: 'Show fewer sources',
   nav: {
     kerncijfers: 'Key figures',
     rekentool: 'Calculator',
@@ -602,6 +636,8 @@ export const en: Messages = {
     costBandNote: 'Including more expensive wood chips in 2026.',
     fine: 'Supplier tariffs include VAT. The €25–€35 range is an estimate of the cost-covering price, not an official tariff.',
     cta: 'Calculate with your own usage',
+    ctaPrimary: 'Calculate your bill',
+    ctaSecondary: 'View tariffs',
     video: {
       heading: 'The plant on film',
       invite: 'See the plant in action (0:50)',

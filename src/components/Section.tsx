@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { NextChapter } from './NextChapter.tsx'
 
 export function Section({
   id,
@@ -24,6 +25,7 @@ export function Section({
           </div>
         </div>
         {children}
+        <NextChapter fromId={id} />
       </div>
     </section>
   )

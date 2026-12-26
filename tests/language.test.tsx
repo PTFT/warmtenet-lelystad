@@ -75,6 +75,7 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(screen.queryByText(/€65 tot €75 per ton/)).toBeNull()
     expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
+    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(20) }))
     for (const href of destatisCitationHrefs) {
       const number = sourceNumber(href)
       const cite = screen.getByRole('link', {
@@ -196,6 +197,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.biomass.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.faq.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: en.showAllSources(20) }))
     expect(
       screen.getByRole('link', {
         name: /Municipality of Lelystad – Towards new energy/,

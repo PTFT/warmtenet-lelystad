@@ -55,7 +55,8 @@ export function Biomass() {
       <h3>{messages.biomass.stackTitle}</h3>
       <ol className="steps">
         <li>
-          <span className="step-no">{messages.biomass.step1}</span>
+          <span className="step-no">01</span>
+          <span className="step-label">{messages.biomass.step1}</span>
           {messages.biomass.step1Body(
             formatNumber(costStack.fuelPerDeliveredGj, 1, locale),
             costStack.boilerEfficiency,
@@ -63,7 +64,8 @@ export function Biomass() {
           )}
         </li>
         <li>
-          <span className="step-no">{messages.biomass.step2}</span>
+          <span className="step-no">02</span>
+          <span className="step-label">{messages.biomass.step2}</span>
           {messages.biomass.step2Body(
             costStack.biomassShare,
             formatNumber(market.pruningGj, 1, locale),
@@ -75,11 +77,13 @@ export function Biomass() {
           )}
         </li>
         <li>
-          <span className="step-no">{messages.biomass.step3}</span>
+          <span className="step-no">03</span>
+          <span className="step-label">{messages.biomass.step3}</span>
           {messages.biomass.step3Body(costStack.variableLow, costStack.variableHigh)}
         </li>
         <li>
-          <span className="step-no">{messages.biomass.step4}</span>
+          <span className="step-no">04</span>
+          <span className="step-label">{messages.biomass.step4}</span>
           {messages.biomass.step4Body(
             costStack.deliveredLow,
             costStack.deliveredHigh,

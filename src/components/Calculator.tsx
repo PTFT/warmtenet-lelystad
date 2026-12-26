@@ -11,6 +11,7 @@ import {
   signedEuroWholeFromCents,
 } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
+import { NextChapter } from './NextChapter.tsx'
 
 export function Calculator() {
   const { locale, messages } = useLanguage()
@@ -21,6 +22,7 @@ export function Calculator() {
   const [rate, setRate] = useState<number>(costBounds.defaultEuro)
   const [rateDraft, setRateDraft] = useState(formatInput(costBounds.defaultEuro, costBounds.step))
   const [draftLocale, setDraftLocale] = useState(locale)
+  const [showCalculation, setShowCalculation] = useState(false)
 
   const result = breakdown(gj, Math.round(rate * 100))
   const maxBar = Math.max(result.year2026, result.year2027, result.costBased)
@@ -189,33 +191,14 @@ export function Calculator() {
               </p>
             </div>
 
-            <dl className="lines">
+            <dl className="lines lines-summary">
               <div>
                 <dt>{messages.calc.year2026}</dt>
                 <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
-                <dd className="formula">
-                  {gj} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
-                </dd>
               </div>
               <div>
                 <dt>{messages.calc.year2027}</dt>
                 <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
-                <dd className="formula">
-                  {gj} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
-                </dd>
-              </div>
-              <div>
-                <dt>{messages.calc.extraYear}</dt>
-                <dd className="num">{signedEuroFromCents(result.extraYear, locale)}</dd>
-              </div>
-              <div>
-                <dt>{messages.calc.extraMonth}</dt>
-                <dd className="num">{signedEuroFromCents(result.extraMonth, locale)}</dd>
-                <dd className="formula">{messages.calc.extraMonthFormula}</dd>
-              </div>
-              <div>
-                <dt>{messages.calc.extraPercent}</dt>
-                <dd className="num">{formatPercent(result.extraPercent, 1, locale)}</dd>
               </div>
             </dl>
 
@@ -243,47 +226,96 @@ export function Calculator() {
               />
             </div>
 
-            <div className="gap">
-              <h3>{messages.calc.gapTitle}</h3>
-              <p>
-                {messages.calc.gapLead(
-                  euroFromCents(result.rateCents, locale),
-                  euroFromCents(money.fixed2027, locale),
-                  euroFromCents(result.costBased, locale),
-                )}
-              </p>
-              <p className="formula">
-                {gj} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
-              </p>
-              <p>
-                {messages.calc.gapBody(
-                  euroFromCents(result.gasGap, locale),
-                  euroFromCents(result.perGjGap, locale),
-                  gj,
-                )}
-              </p>
-            </div>
+            <p className="calc-toggle">
+              <button
+                className="btn btn-secondary"
+                type="button"
+                aria-expanded={showCalculation}
+                aria-controls="calc-breakdown"
+                onClick={() => setShowCalculation((open) => !open)}
+              >
+                {showCalculation ? messages.hideCalculation : messages.showCalculation}
+              </button>
+            </p>
 
-            <div className="supplier-live">
-              <h3>{messages.calc.suppliersTitle}</h3>
-              <ul>
-                {result.suppliers.map((supplier) => {
-                  const meta = suppliers.find((item) => item.id === supplier.id)
-                  return (
-                    <li key={supplier.id}>
-                      <span>
-                        {supplier.name}
-                        {meta ? <small>{messages.tariffs.notes[meta.id]}</small> : null}
-                      </span>
-                      <span className="num">{euroFromCents(supplier.total, locale)}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-              <p className="fine">{messages.calc.suppliersFine}</p>
+            <div
+              id="calc-breakdown"
+              className={showCalculation ? 'calc-breakdown' : 'calc-breakdown is-shut'}
+              hidden={!showCalculation}
+            >
+              <dl className="lines">
+                <div>
+                  <dt>{messages.calc.year2026}</dt>
+                  <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
+                  <dd className="formula">
+                    {gj} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{messages.calc.year2027}</dt>
+                  <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
+                  <dd className="formula">
+                    {gj} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{messages.calc.extraYear}</dt>
+                  <dd className="num">{signedEuroFromCents(result.extraYear, locale)}</dd>
+                </div>
+                <div>
+                  <dt>{messages.calc.extraMonth}</dt>
+                  <dd className="num">{signedEuroFromCents(result.extraMonth, locale)}</dd>
+                  <dd className="formula">{messages.calc.extraMonthFormula}</dd>
+                </div>
+                <div>
+                  <dt>{messages.calc.extraPercent}</dt>
+                  <dd className="num">{formatPercent(result.extraPercent, 1, locale)}</dd>
+                </div>
+              </dl>
+
+              <div className="gap">
+                <h3>{messages.calc.gapTitle}</h3>
+                <p>
+                  {messages.calc.gapLead(
+                    euroFromCents(result.rateCents, locale),
+                    euroFromCents(money.fixed2027, locale),
+                    euroFromCents(result.costBased, locale),
+                  )}
+                </p>
+                <p className="formula">
+                  {gj} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
+                </p>
+                <p>
+                  {messages.calc.gapBody(
+                    euroFromCents(result.gasGap, locale),
+                    euroFromCents(result.perGjGap, locale),
+                    gj,
+                  )}
+                </p>
+              </div>
+
+              <div className="supplier-live">
+                <h3>{messages.calc.suppliersTitle}</h3>
+                <ul>
+                  {result.suppliers.map((supplier) => {
+                    const meta = suppliers.find((item) => item.id === supplier.id)
+                    return (
+                      <li key={supplier.id}>
+                        <span>
+                          {supplier.name}
+                          {meta ? <small>{messages.tariffs.notes[meta.id]}</small> : null}
+                        </span>
+                        <span className="num">{euroFromCents(supplier.total, locale)}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+                <p className="fine">{messages.calc.suppliersFine}</p>
+              </div>
             </div>
           </div>
         </div>
+        <NextChapter fromId="rekentool" />
       </div>
     </section>
   )

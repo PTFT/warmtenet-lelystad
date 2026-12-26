@@ -21,10 +21,10 @@ test('scroll hint stays hidden by default and on desktop pointers', () => {
   )
 })
 
-test('scroll hint uses editorial formatting and stays hidden in print', () => {
+test('scroll hint uses leaf-green formatting and stays hidden in print', () => {
   assert.match(css, /\.scroll-hint::before \{\s*content: "↔" \/ "";/)
-  assert.match(css, /background: var\(--pine-soft\);/)
-  assert.match(css, /border-left: 3px solid var\(--pine\);/)
+  assert.match(css, /background: var\(--leaf-soft\);/)
+  assert.match(css, /border-left: 3px solid var\(--leaf-dark\);/)
   assert.match(css, /@media print \{[\s\S]*\.scroll-hint \{\s*display: none;/)
   assert.match(css, /@media \(forced-colors: active\) \{[\s\S]*\.scroll-hint,/)
 })
