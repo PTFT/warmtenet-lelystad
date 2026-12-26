@@ -196,4 +196,12 @@ export const sources = [
     title: 'Baltpool – What is driving biomass prices higher (okt 2026)',
     href: 'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/',
   },
+  {
+    title: 'Gemeente Lelystad – Op weg naar nieuwe energie',
+    href: 'https://www.gemeentelelystad.nl/nieuweenergie',
+  },
+  {
+    title: 'AD.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro (dec 2026)',
+    href: 'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
+  },
 ] as const

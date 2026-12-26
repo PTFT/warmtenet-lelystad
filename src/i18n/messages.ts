@@ -500,6 +500,10 @@ export const nl: Messages = {
         'De Groene Kolenboer / Destatis – Prijsontwikkeling houtsnippers 2026',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (okt 2026)',
+      'https://www.gemeentelelystad.nl/nieuweenergie':
+        'Gemeente Lelystad – Op weg naar nieuwe energie',
+      'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
+        'AD.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro (dec 2026)',
     },
   },
   footer: {
@@ -783,6 +787,10 @@ export const en: Messages = {
         'De Groene Kolenboer / Destatis – Wood-chip price trend 2026',
       'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
         'Baltpool – What is driving biomass prices higher (Oct 2026)',
+      'https://www.gemeentelelystad.nl/nieuweenergie':
+        'Municipality of Lelystad – Towards new energy',
+      'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/':
+        'AD.nl – Average district-heating household will pay nearly 2400 euros (Dec 2026)',
     },
   },
   footer: {

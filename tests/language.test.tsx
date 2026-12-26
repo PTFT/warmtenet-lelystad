@@ -7,6 +7,7 @@ import {
   readStoredLanguage,
 } from '../src/i18n/language.ts'
 import { LanguageProvider } from '../src/i18n/LanguageProvider.tsx'
+import { sources } from '../src/figures.ts'
 import { en, nl } from '../src/i18n/messages.ts'
 
 function renderApp() {
@@ -61,6 +62,23 @@ describe('language switcher', () => {
       'href',
       'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in',
     )
+    expect(
+      screen.getByRole('link', {
+        name: /Gemeente Lelystad – Op weg naar nieuwe energie/,
+      }),
+    ).toHaveProperty('href', 'https://www.gemeentelelystad.nl/nieuweenergie')
+    expect(
+      screen.getByRole('link', {
+        name: /AD\.nl – Gemiddeld huishouden met stadsverwarming betaalt bijna 2400 euro \(dec 2026\)/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
+    )
+    for (const source of sources) {
+      expect(nl.sources.titles[source.href]).toBeTruthy()
+      expect(en.sources.titles[source.href]).toBeTruthy()
+    }
   })
 
   it('switches to English from the top-right control and back to Dutch', async () => {
@@ -81,6 +99,19 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.biomass.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.faq.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()
+    expect(
+      screen.getByRole('link', {
+        name: /Municipality of Lelystad – Towards new energy/,
+      }),
+    ).toHaveProperty('href', 'https://www.gemeentelelystad.nl/nieuweenergie')
+    expect(
+      screen.getByRole('link', {
+        name: /AD\.nl – Average district-heating household will pay nearly 2400 euros \(Dec 2026\)/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://www.ad.nl/binnenland/gemiddeld-huishouden-met-stadsverwarming-betaalt-straks-bijna-2400-euro-per-jaar-na-forse-tariefstijging~a78276d1/',
+    )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(screen.getAllByText('€59.31').length).toBeGreaterThan(0)
     expect(
