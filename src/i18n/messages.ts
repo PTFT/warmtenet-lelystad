@@ -258,7 +258,7 @@ export type Messages = {
 }
 
 export const nl: Messages = {
-  title: 'Stadsverwarming in Lelystad (Warande): waar betaal je in 2027 voor?',
+  title: 'Warmtenet Lelystad: waar betaal je in 2027 voor?',
   description:
     'Ennatuurlijk rekent in 2027 het ACM-maximum voor stadsverwarming. In Lelystad Warande komt 96% van de warmte uit lokale biomassa. Tarieven, uitleg en een rekentool.',
   skip: 'Naar de inhoud',
@@ -266,8 +266,8 @@ export const nl: Messages = {
     'Deze uitlegpagina heeft JavaScript nodig om de tekst, tabellen en rekentool te tonen.',
   mastheadKicker: 'Bewonersuitleg',
   mastheadPlace: 'Stadsverwarming Lelystad',
-  brandName: 'WARMTENET LELYSTAD',
-  brandPlace: 'Lelystad · Warande',
+  brandName: 'Warmtenet Lelystad',
+  brandPlace: 'Lelystad',
   independenceMark: 'Onafhankelijk bewonersinitiatief',
   independenceRest: '— niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad',
   navLabel: 'Onderdelen van deze pagina',
@@ -298,8 +298,8 @@ export const nl: Messages = {
   opensNewTab: ' (opent in een nieuw tabblad)',
   hero: {
     kicker: 'Kerncijfers',
-    title: 'Stadsverwarming in Lelystad (Warande): waar betaal je in 2027 voor?',
-    deck: 'Ennatuurlijk zet het tarief voor 2027 op het volle maximum van de ACM. In Warande komt de warmte voor 96% uit lokale biomassa van de Primco-centrale. De stijging volgt de gasprijs. De duurdere houtsnippers van 2026 verklaren maar een beperkt deel.',
+    title: 'Warmtenet Lelystad: waar betaal je in 2027 voor?',
+    deck: 'Het rekenvoorbeeld op deze pagina gebruikt het ACM-maximumtarief van Ennatuurlijk voor 2027 in Warande. Daar komt 96% van de warmte uit lokale biomassa van de Primco-centrale, die ook warmte levert aan het warmtenet van Vattenfall in zuidelijk Lelystad. De stijging volgt de gasprijs. De hogere houtsnipperprijzen van 2026 verklaren maar een beperkt deel.',
     perGj2027: 'per GJ in 2027',
     vs2026: (change, previous) => `${change} t.o.v. ${previous} in 2026`,
     fixedPerYear: 'vaste kosten per jaar',
@@ -584,7 +584,7 @@ export const nl: Messages = {
 }
 
 export const en: Messages = {
-  title: 'District heating in Lelystad (Warande): what are you paying for in 2027?',
+  title: 'Lelystad district heating: what are you paying for in 2027?',
   description:
     'Ennatuurlijk charges the ACM maximum for district heating in 2027. In Lelystad Warande, 96% of the heat comes from local biomass. Tariffs, explanation and a calculator.',
   skip: 'Skip to content',
@@ -592,8 +592,8 @@ export const en: Messages = {
     'This explainer page needs JavaScript to show the text, tables and calculator.',
   mastheadKicker: 'Residents’ explainer',
   mastheadPlace: 'District heating Lelystad',
-  brandName: 'WARMTENET LELYSTAD',
-  brandPlace: 'Lelystad · Warande',
+  brandName: 'Lelystad district heating',
+  brandPlace: 'Lelystad',
   independenceMark: 'Independent residents’ initiative',
   independenceRest:
     '— not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad',
@@ -625,8 +625,8 @@ export const en: Messages = {
   opensNewTab: ' (opens in a new tab)',
   hero: {
     kicker: 'Key figures',
-    title: 'District heating in Lelystad (Warande): what are you paying for in 2027?',
-    deck: 'Ennatuurlijk is setting the 2027 tariff at the full ACM maximum. In Warande, 96% of the heat comes from local biomass from the Primco plant. The increase follows the gas price. The more expensive wood chips of 2026 explain only a limited part.',
+    title: 'Lelystad district heating: what are you paying for in 2027?',
+    deck: 'The calculation example on this page uses Ennatuurlijk’s 2027 ACM-maximum tariff in Warande. There, 96% of the heat comes from local biomass from the Primco plant, which also supplies heat to Vattenfall’s heat network in southern Lelystad. The increase follows the gas price. Higher 2026 wood-chip prices explain only a limited part.',
     perGj2027: 'per GJ in 2027',
     vs2026: (change, previous) => `${change} compared with ${previous} in 2026`,
     fixedPerYear: 'fixed costs per year',
