@@ -1,4 +1,4 @@
-# Stadsverwarming in Lelystad (Warande)
+# Warmtenet Lelystad
 
 Statische uitlegpagina over de warmtetarieven van 2027 voor bewoners van Warande. De rekentool draait in de browser. Er is geen backend. De pagina is standaard Nederlands; rechtsboven in de kop kun je naar Engels schakelen. De gekozen taal blijft bewaard in de browser.
 

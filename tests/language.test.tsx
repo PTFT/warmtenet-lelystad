@@ -48,8 +48,12 @@ describe('language switcher', () => {
     renderApp()
 
     expect(document.documentElement.lang).toBe('nl')
-    expect(document.title).toBe(nl.title)
+    expect(document.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
+    expect(nl.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
+    expect(nl.hero.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
+    expect(screen.getByText(nl.hero.deck)).toBeTruthy()
+    expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
     expect(screen.getByText(nl.calc.rateLabel)).toBeTruthy()
@@ -75,6 +79,7 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(screen.queryByText(/€65 tot €75 per ton/)).toBeNull()
     expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
+    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(20) }))
     for (const href of destatisCitationHrefs) {
       const number = sourceNumber(href)
       const cite = screen.getByRole('link', {
@@ -181,9 +186,13 @@ describe('language switcher', () => {
     await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
 
     expect(document.documentElement.lang).toBe('en')
-    expect(document.title).toBe(en.title)
+    expect(document.title).toBe('Lelystad district heating: what are you paying for in 2027?')
+    expect(en.title).toBe('Lelystad district heating: what are you paying for in 2027?')
+    expect(en.hero.title).toBe('Lelystad district heating: what are you paying for in 2027?')
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
+    expect(screen.getByText(en.hero.deck)).toBeTruthy()
+    expect(screen.getByText(en.brandName)).toBeTruthy()
     expect(screen.getByText(en.independenceMark)).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.calc.title })).toBeTruthy()
     expect(screen.getByText(en.calc.rateLabel)).toBeTruthy()
@@ -196,6 +205,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.biomass.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.faq.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: en.showAllSources(20) }))
     expect(
       screen.getByRole('link', {
         name: /Municipality of Lelystad – Towards new energy/,

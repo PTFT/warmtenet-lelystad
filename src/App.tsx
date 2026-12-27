@@ -9,12 +9,13 @@ import { Hero } from './components/Hero.tsx'
 import { Sources } from './components/Sources.tsx'
 import { Tariffs } from './components/Tariffs.tsx'
 import { useLanguage } from './i18n/languageContext.ts'
+import { SourcesDisclosureProvider } from './sourcesDisclosure.tsx'
 
 export function App() {
   const { messages } = useLanguage()
 
   return (
-    <>
+    <SourcesDisclosureProvider>
       <a className="skip" href="#inhoud">
         {messages.skip}
       </a>
@@ -30,6 +31,6 @@ export function App() {
         <Sources />
       </main>
       <Footer />
-    </>
+    </SourcesDisclosureProvider>
   )
 }
