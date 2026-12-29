@@ -19,9 +19,11 @@ export function Sources() {
   return (
     <Section
       id="bronnen"
-      index="08"
+      index="09"
       title={messages.sources.title}
+      summary={messages.sources.summary}
       lede={messages.sources.lede}
+      collapsible
     >
       <ol className={expanded ? 'sources is-expanded' : 'sources'}>
         {sources.map((source, index) => {

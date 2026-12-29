@@ -39,9 +39,11 @@ export function Faq() {
   return (
     <Section
       id="vragen"
-      index="07"
+      index="08"
       title={messages.faq.title}
+      summary={messages.faq.summary}
       lede={messages.faq.lede}
+      collapsible
     >
       <div className="faq">
         {messages.faq.items.map((item) => {

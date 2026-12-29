@@ -13,14 +13,16 @@ export function Header() {
   const menuRef = useRef<HTMLDivElement>(null)
 
   const labels = {
-    kerncijfers: messages.nav.kerncijfers,
+    waarom: messages.nav.waarom,
     rekentool: messages.nav.rekentool,
+    prijsvraag: messages.nav.prijsvraag,
     tarieven: messages.nav.tarieven,
     opwekking: messages.nav.opwekking,
     'gas-per-warmtenet': messages.nav.gas,
     biomassa: messages.nav.biomassa,
     vragen: messages.nav.vragen,
     bronnen: messages.nav.bronnen,
+    doen: messages.nav.doen,
   } as const
 
   const currentChapter = chapters.find((chapter) => chapter.id === current) ?? chapters[0]
@@ -93,7 +95,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="brand" href="#kerncijfers">
+        <a className="brand" href="#waarom">
           <span className="brand-name">{messages.brandName}</span>
           <span className="brand-place">{messages.brandPlace}</span>
         </a>

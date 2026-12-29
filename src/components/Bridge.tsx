@@ -1,0 +1,29 @@
+import { heat } from '../figures.ts'
+import { useLanguage } from '../i18n/languageContext.ts'
+import { NextChapter } from './NextChapter.tsx'
+
+export function Bridge() {
+  const { messages } = useLanguage()
+
+  return (
+    <section className="section" id="prijsvraag" aria-labelledby="prijsvraag-title">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="section-index">03</p>
+          <div>
+            <h2 id="prijsvraag-title">{messages.bridge.title(heat.y2025.biomass)}</h2>
+          </div>
+        </div>
+        <ol className="bridge-answers">
+          {messages.bridge.answers.map((answer) => (
+            <li key={answer.href}>
+              <p>{answer.text}</p>
+              <a href={answer.href}>{messages.bridge.readMore}</a>
+            </li>
+          ))}
+        </ol>
+        <NextChapter fromId="prijsvraag" />
+      </div>
+    </section>
+  )
+}

@@ -9,9 +9,11 @@ export function Tariffs() {
   return (
     <Section
       id="tarieven"
-      index="03"
+      index="04"
       title={messages.tariffs.title}
+      summary={messages.tariffs.summary}
       lede={messages.tariffs.lede}
+      collapsible
     >
       <div className="table-block">
         <p className="scroll-hint">{messages.scrollHint}</p>

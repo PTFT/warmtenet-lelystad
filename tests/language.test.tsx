@@ -50,12 +50,20 @@ describe('language switcher', () => {
     expect(document.documentElement.lang).toBe('nl')
     expect(document.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
     expect(nl.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
-    expect(nl.hero.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
+    expect(nl.hero.title).toBe('Je warmterekening stijgt in 2027 fors. Is dat terecht?')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
-    expect(screen.getByText(nl.hero.deck)).toBeTruthy()
+    expect(
+      screen.getByText(
+        nl.hero.deck('€40,97', '€59,31', '+45%', 30, '€626', '€2.057', '€2.683'),
+      ),
+    ).toBeTruthy()
     expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+    await userEvent.setup().click(screen.getByRole('button', { name: nl.showCalculation }))
     expect(screen.getByText(nl.calc.rateLabel)).toBeTruthy()
     expect(screen.getByRole('slider', { name: nl.calc.rateAria })).toBeTruthy()
     expect(screen.getByText(nl.calc.rateHint(25, 35, 30, '€903,54', '€59,31'))).toBeTruthy()
@@ -70,7 +78,7 @@ describe('language switcher', () => {
       screen.getByText(nl.tariffs.fine('€18,34', '€903,54', '€903,53', '€0,01')),
     ).toBeTruthy()
     expect(
-      screen.getByRole('link', { name: nl.footer.contactEmail }),
+      screen.getAllByRole('link', { name: nl.footer.contactEmail })[0],
     ).toHaveProperty('href', `mailto:${nl.footer.contactEmail}`)
     expect(screen.getByText(nl.footer.contactBefore, { exact: false })).toBeTruthy()
     expect(screen.getByText(nl.biomass.destatis('24,0', '3,0'))).toBeTruthy()
@@ -188,13 +196,18 @@ describe('language switcher', () => {
     expect(document.documentElement.lang).toBe('en')
     expect(document.title).toBe('Lelystad district heating: what are you paying for in 2027?')
     expect(en.title).toBe('Lelystad district heating: what are you paying for in 2027?')
-    expect(en.hero.title).toBe('Lelystad district heating: what are you paying for in 2027?')
+    expect(en.hero.title).toBe('Your heating bill rises sharply in 2027. Is that fair?')
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
-    expect(screen.getByText(en.hero.deck)).toBeTruthy()
+    expect(
+      screen.getByText(
+        en.hero.deck('€40.97', '€59.31', '+45%', 30, '€626', '€2,057', '€2,683'),
+      ),
+    ).toBeTruthy()
     expect(screen.getByText(en.brandName)).toBeTruthy()
     expect(screen.getByText(en.independenceMark)).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.calc.title })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: en.showCalculation }))
     expect(screen.getByText(en.calc.rateLabel)).toBeTruthy()
     expect(screen.getByRole('slider', { name: en.calc.rateAria })).toBeTruthy()
     expect(screen.getByText(en.calc.rateHint(25, 35, 30, '€903.54', '€59.31'))).toBeTruthy()
@@ -253,7 +266,7 @@ describe('language switcher', () => {
     )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(
-      screen.getByRole('link', { name: en.footer.contactEmail }),
+      screen.getAllByRole('link', { name: en.footer.contactEmail })[0],
     ).toHaveProperty('href', `mailto:${en.footer.contactEmail}`)
     expect(screen.getByText(en.footer.contactBefore, { exact: false })).toBeTruthy()
     expect(screen.getAllByText('€59.31').length).toBeGreaterThan(0)

@@ -84,7 +84,7 @@ export const usageBounds = {
   min: 5,
   max: 50,
   step: 1,
-  defaultGj: 22,
+  defaultGj: 30,
 } as const
 
 export const costBounds = {
