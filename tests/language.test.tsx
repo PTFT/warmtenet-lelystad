@@ -87,7 +87,7 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(screen.queryByText(/€65 tot €75 per ton/)).toBeNull()
     expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
-    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(20) }))
+    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(sources.length) }))
     for (const href of destatisCitationHrefs) {
       const number = sourceNumber(href)
       const cite = screen.getByRole('link', {
@@ -181,6 +181,22 @@ describe('language switcher', () => {
       'href',
       'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte',
     )
+    expect(
+      screen.getByRole('link', {
+        name: /Radio Lelystad – PVV wil verder nadenken over stadsverwarming nu de tarieven stijgen \(4 dec 2026\).*opent in een nieuw tabblad/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming \(29 dec 2026\).*opent in een nieuw tabblad/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming',
+    )
     for (const source of sources) {
       expect(nl.sources.titles[source.href]).toBeTruthy()
       expect(en.sources.titles[source.href]).toBeTruthy()
@@ -218,7 +234,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.biomass.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.faq.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: en.showAllSources(20) }))
+    await user.click(screen.getByRole('button', { name: en.showAllSources(sources.length) }))
     expect(
       screen.getByRole('link', {
         name: /Municipality of Lelystad – Towards new energy/,
@@ -263,6 +279,22 @@ describe('language switcher', () => {
     ).toHaveProperty(
       'href',
       'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /Radio Lelystad – PVV wants further reflection on district heating now that tariffs are rising \(4 Dec 2026\).*opens in a new tab/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen',
+    )
+    expect(
+      screen.getByRole('link', {
+        name: /Radio Lelystad – Warande residents ask critical questions about the district-heating obligation \(29 Dec 2026\).*opens in a new tab/,
+      }),
+    ).toHaveProperty(
+      'href',
+      'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming',
     )
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(

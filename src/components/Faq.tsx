@@ -3,6 +3,8 @@ import {
   acmCostBasedCitationHref,
   acmRendementCitationHref,
   money,
+  radioLelystadPvvCitationHref,
+  radioLelystadWarandeCitationHref,
 } from '../figures.ts'
 import { euroFromCents } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
@@ -18,6 +20,12 @@ function faqCitationHref(paragraph: string): string | null {
     paragraph.includes('cost-based tariffs')
   ) {
     return acmCostBasedCitationHref
+  }
+  if (paragraph.includes('PVV')) {
+    return radioLelystadPvvCitationHref
+  }
+  if (paragraph.includes('Centrada')) {
+    return radioLelystadWarandeCitationHref
   }
   return null
 }

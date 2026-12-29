@@ -141,7 +141,7 @@ describe('sequential reading and progressive disclosure', () => {
     ).toHaveProperty('hash', '#rekentool')
     expect(screen.getByRole('button', { name: en.chapterMenu })).toBeTruthy()
     expect(screen.getByRole('button', { name: en.showCalculation })).toBeTruthy()
-    expect(screen.getByRole('button', { name: en.showAllSources(20) })).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.showAllSources(22) })).toBeTruthy()
     expect(screen.getByRole('link', { name: en.hero.ctaPrimary })).toHaveProperty(
       'hash',
       '#rekentool',

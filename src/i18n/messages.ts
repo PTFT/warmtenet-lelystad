@@ -581,6 +581,7 @@ export const nl: Messages = {
         paragraphs: [
           'Ja. De tarieven van de ACM zijn een maximum, geen plicht om dat maximum te rekenen. Voor sommige projecten gelden afwijkende afspraken. Zonder zo’n aparte afspraak hanteert Ennatuurlijk één landelijk standaardtarief.',
           'Je eigen tarief staat vanaf 1 januari in Mijn Warmte.',
+          'Radio Lelystad meldde op 4 december 2026 dat de PVV-fractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
         ],
       },
       {
@@ -596,13 +597,14 @@ export const nl: Messages = {
         paragraphs: [
           'In veel nieuwbouwcontracten in Warande staat een aansluitplicht met een kettingbeding. De aansluiting moet fysiek blijven zitten, en het vastrecht blijf je betalen.',
           'plicht-vastrecht',
+          'Radio Lelystad meldde op 29 december 2026 dat een bewoner van Warande de gemeenteraad en het college kritische vragen stelde over de verplichting, het vastrecht en de gevolgen voor huurders van Centrada.',
         ],
       },
     ],
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 20 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 22 openbare publicaties.',
     lede: 'De cijfers op deze pagina komen uit de onderstaande openbare publicaties.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -645,6 +647,10 @@ export const nl: Messages = {
         'ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte',
       'https://www.youtube.com/watch?v=eL3DlglY3wo':
         'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
+      'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen':
+        'Radio Lelystad – PVV wil verder nadenken over stadsverwarming nu de tarieven stijgen (4 dec 2026)',
+      'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming':
+        'Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming (29 dec 2026)',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -948,6 +954,7 @@ export const en: Messages = {
         paragraphs: [
           'Yes. The ACM tariffs are a maximum, not an obligation to charge that maximum. Some projects have different agreements. Without such a separate agreement, Ennatuurlijk uses one national standard tariff.',
           'Your own tariff is listed in Mijn Warmte from 1 January.',
+          'On 4 December 2026 Radio Lelystad reported that the PVV council group asked written questions about affordability, municipal influence on prices and firm cost agreements.',
         ],
       },
       {
@@ -963,13 +970,14 @@ export const en: Messages = {
         paragraphs: [
           'Many new-build contracts in Warande include a connection obligation with a chain clause. The connection must physically remain in place, and you continue to pay the standing charge.',
           'plicht-vastrecht',
+          'On 29 December 2026 Radio Lelystad reported that a Warande resident asked the council and the municipal executive critical questions about the obligation, the standing charge and the effect on Centrada tenants.',
         ],
       },
     ],
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 20 public publications.',
+    summary: 'The figures on this page come from 22 public publications.',
     lede: 'The figures on this page come from the public publications below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1012,6 +1020,10 @@ export const en: Messages = {
         'ACM – Study: Potentially large tariff differences under cost-based heat tariffs',
       'https://www.youtube.com/watch?v=eL3DlglY3wo':
         'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
+      'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen':
+        'Radio Lelystad – PVV wants further reflection on district heating now that tariffs are rising (4 Dec 2026)',
+      'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming':
+        'Radio Lelystad – Warande residents ask critical questions about the district-heating obligation (29 Dec 2026)',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },
