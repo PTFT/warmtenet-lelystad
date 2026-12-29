@@ -1,8 +1,10 @@
 import { createContext, useContext } from 'react'
 
 export type ChapterDisclosureValue = {
-  expanded: boolean
-  expandAll: () => void
+  isOpen: (id: string) => boolean
+  openChapter: (id: string) => void
+  closeChapter: (id: string) => void
+  toggleChapter: (id: string) => void
 }
 
 export const ChapterDisclosureContext = createContext<ChapterDisclosureValue | null>(

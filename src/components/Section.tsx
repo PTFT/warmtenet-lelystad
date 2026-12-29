@@ -35,10 +35,9 @@ export function Section({
   children: ReactNode
 }) {
   const { messages } = useLanguage()
-  const { expanded } = useChapterDisclosure()
+  const { isOpen, toggleChapter } = useChapterDisclosure()
   const narrow = useNarrowScreen()
-  const [open, setOpen] = useState(false)
-  const detailsOpen = !collapsible || !narrow || expanded || open
+  const detailsOpen = !collapsible || !narrow || isOpen(id)
 
   return (
     <section className="section" id={id} aria-labelledby={`${id}-title`}>
@@ -58,7 +57,7 @@ export function Section({
               type="button"
               aria-expanded={detailsOpen}
               aria-controls={`${id}-details`}
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => toggleChapter(id)}
             >
               {detailsOpen ? messages.hideDetails : messages.showDetails}
             </button>

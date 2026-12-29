@@ -17,6 +17,14 @@ export type ChapterNavKey = (typeof chapters)[number]['navKey']
 export const CHAPTER_COUNT = chapters.length
 export const SOURCES_PREVIEW_COUNT = 6
 export const EXAMPLE_GJ = 30
+export const collapsibleChapterIds = [
+  'tarieven',
+  'opwekking',
+  'gas-per-warmtenet',
+  'biomassa',
+  'vragen',
+  'bronnen',
+] as const
 
 export function chapterById(id: string) {
   return chapters.find((chapter) => chapter.id === id)

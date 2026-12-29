@@ -7,7 +7,7 @@ import { useSourcesDisclosure } from '../sourcesDisclosureContext.ts'
 export function SourceCite({ href }: { href: string }) {
   const { messages } = useLanguage()
   const { expand } = useSourcesDisclosure()
-  const { expandAll } = useChapterDisclosure()
+  const { openChapter } = useChapterDisclosure()
   const number = sourceNumber(href)
   const title = messages.sources.titles[href]
   const label = messages.sources.cite(number, title)
@@ -20,7 +20,7 @@ export function SourceCite({ href }: { href: string }) {
       title={label}
       aria-label={label}
       onClick={(event) => {
-        expandAll()
+        openChapter('bronnen')
         if (number > SOURCES_PREVIEW_COUNT) {
           event.preventDefault()
           expand()
