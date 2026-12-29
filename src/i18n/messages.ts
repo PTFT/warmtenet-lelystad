@@ -349,7 +349,7 @@ export const nl: Messages = {
     kicker: 'Waarom',
     title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
-      `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door een bewoner van Warande om buren te laten zien waar het geld naartoe gaat, zodat ze zelf kunnen beoordelen of de stijging redelijk is.`,
+      `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
     chipGj: (change) => `${change} per GJ`,
     chipBiomass: (share) => `${share}% lokale biomassa`,
     chipSameRate: 'Zelfde tarief als een gasgestookt net',
@@ -682,7 +682,7 @@ export const nl: Messages = {
   },
   footer: {
     updated: 'Laatst bijgewerkt: december 2026',
-    body: 'Dit is een onafhankelijk bewonersinitiatief uit Lelystad Warande, op basis van openbare bronnen, en niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
+    body: 'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
     contactBefore: 'Vragen of opmerkingen kunnen worden gestuurd naar',
     contactEmail: 'info@warmtenet-lelystad.nl',
   },
@@ -736,7 +736,7 @@ export const en: Messages = {
     kicker: 'Why',
     title: 'Your heating bill rises sharply in 2027. Is that fair?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
-      `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by a Warande resident to show neighbours where the money goes, so they can judge for themselves whether the increase is reasonable.`,
+      `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
     chipGj: (change) => `${change} per GJ`,
     chipBiomass: (share) => `${share}% local biomass`,
     chipSameRate: 'Same rate as a gas-fired network',
@@ -1069,7 +1069,7 @@ export const en: Messages = {
   },
   footer: {
     updated: 'Last updated: December 2026',
-    body: 'This is an independent residents’ initiative from Lelystad Warande, based on public sources, and not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
+    body: 'This site was made by residents of Warande to provide independent information and context on the heat network price increase. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
     contactBefore: 'Questions or comments can be sent to',
     contactEmail: 'info@warmtenet-lelystad.nl',
   },

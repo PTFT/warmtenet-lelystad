@@ -59,6 +59,18 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
+    expect(
+      screen.getAllByText(
+        'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
+        { exact: false },
+      ),
+    ).toHaveLength(2)
+    expect(screen.getByText(nl.footer.body)).toBeTruthy()
+    expect(
+      nl.footer.body.startsWith(
+        'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
+      ),
+    ).toBe(true)
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
     expect(screen.getByRole('slider', { name: nl.calc.usageAria })).toHaveProperty('value', '30')
     expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
@@ -222,6 +234,18 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(screen.getByText(en.brandName)).toBeTruthy()
     expect(screen.getByText(en.independenceMark)).toBeTruthy()
+    expect(
+      screen.getAllByText(
+        'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
+        { exact: false },
+      ),
+    ).toHaveLength(2)
+    expect(screen.getByText(en.footer.body)).toBeTruthy()
+    expect(
+      en.footer.body.startsWith(
+        'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
+      ),
+    ).toBe(true)
     expect(screen.getByRole('heading', { name: en.calc.title })).toBeTruthy()
     await user.click(screen.getByRole('button', { name: en.showCalculation }))
     expect(screen.getByText(en.calc.rateLabel)).toBeTruthy()
