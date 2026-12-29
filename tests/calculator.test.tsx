@@ -64,6 +64,15 @@ describe('calculator house-type cards', () => {
       Node.DOCUMENT_POSITION_FOLLOWING,
     )
     expect(document.querySelectorAll('.house-picker')).toHaveLength(1)
+    expect(
+      [...document.querySelectorAll('.house-card .house-card-name')].map((node) => node.textContent),
+    ).toEqual([
+      nl.calc.houses.flat,
+      nl.calc.houses.terrace,
+      nl.calc.houses.corner,
+      nl.calc.houses.semi,
+      nl.calc.houses.detached,
+    ])
   })
 
   it('sets GJ from a house card and recalculates the bill', async () => {
