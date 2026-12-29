@@ -209,7 +209,8 @@ export function Calculator() {
                   })}
                 </div>
                 <p className="hint house-picker-hint">
-                  {messages.calc.housePickerHint} <SourceCite href={keuzeCitationHref} />
+                  {messages.calc.houseWarandeNote} {messages.calc.housePickerHint}{' '}
+                  <SourceCite href={keuzeCitationHref} />
                 </p>
               </div>
             </div>

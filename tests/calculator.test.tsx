@@ -136,7 +136,8 @@ describe('calculator house-type cards', () => {
 
     const number = sourceNumber(keuzeCitationHref)
     expect(number).toBe(7)
-    expect(screen.getByText(nl.calc.housePickerHint)).toBeTruthy()
+    expect(screen.getByText(nl.calc.houseWarandeNote, { exact: false })).toBeTruthy()
+    expect(screen.getByText(nl.calc.housePickerHint, { exact: false })).toBeTruthy()
     expect(
       screen.getByRole('link', {
         name: nl.sources.cite(number, nl.sources.titles[keuzeCitationHref]),
@@ -147,7 +148,8 @@ describe('calculator house-type cards', () => {
 
     expect(screen.getByText(en.calc.housePicker)).toBeTruthy()
     expect(screen.getByText(en.calc.customUsage)).toBeTruthy()
-    expect(screen.getByText(en.calc.housePickerHint)).toBeTruthy()
+    expect(screen.getByText(en.calc.houseWarandeNote, { exact: false })).toBeTruthy()
+    expect(screen.getByText(en.calc.housePickerHint, { exact: false })).toBeTruthy()
     const englishUsage = en.calc.houseUsage(formatInput(30.5, usageBounds.step, 'en'))
     expect(
       screen.getByRole('button', {

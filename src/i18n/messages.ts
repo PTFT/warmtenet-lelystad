@@ -86,6 +86,7 @@ export type Messages = {
     usageHint: (min: number, max: number, example: number) => string
     housePicker: string
     housePickerHint: string
+    houseWarandeNote: string
     houseUsage: (gj: string) => string
     houseCardAria: (name: string, gj: string) => string
     customUsage: string
@@ -383,8 +384,9 @@ export const nl: Messages = {
     usageHint: (min, max, example) =>
       `Tussen ${min} en ${max} GJ. ${example} GJ is het rekenvoorbeeld op deze pagina.`,
     housePicker: 'Kies een woningtype',
-    housePickerHint:
-      'Gemiddeld jaarverbruik volgens Keuze.nl, gemiddelden van Eneco en Vattenfall, bijgewerkt op 4 december 2026.',
+    housePickerHint: 'Gemiddelden volgens Keuze.nl',
+    houseWarandeNote:
+      'Warande is energiezuinig gebouwd, dus je verbruik ligt waarschijnlijk lager.',
     houseUsage: (gj) => `${gj} GJ`,
     houseCardAria: (name, gj) => `${name}, gemiddeld ${gj} per jaar`,
     customUsage: 'Eigen verbruik',
@@ -768,8 +770,9 @@ export const en: Messages = {
     usageHint: (min, max, example) =>
       `Between ${min} and ${max} GJ. ${example} GJ is the worked example on this page.`,
     housePicker: 'Choose a house type',
-    housePickerHint:
-      'Average yearly usage according to Keuze.nl, averages of Eneco and Vattenfall, last updated 4 December 2026.',
+    housePickerHint: 'Averages according to Keuze.nl',
+    houseWarandeNote:
+      'Warande homes are built to be energy-efficient, so your usage is likely lower.',
     houseUsage: (gj) => `${gj} GJ`,
     houseCardAria: (name, gj) => `${name}, average ${gj} per year`,
     customUsage: 'Custom usage',

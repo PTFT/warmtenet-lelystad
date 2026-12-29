@@ -650,7 +650,9 @@ h3 {
 }
 
 .house-picker-hint {
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 .calc-controls {
