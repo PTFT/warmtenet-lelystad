@@ -75,9 +75,11 @@ export function GasChart() {
   return (
     <Section
       id="gas-per-warmtenet"
-      index="05"
+      index="06"
       title={messages.gas.title}
+      summary={messages.gas.summary}
       lede={messages.gas.lede(euroFromCents(money.gj2027, locale))}
+      collapsible
     >
       <div className="gas-summary">
         <article className="gas-stat is-highlight">

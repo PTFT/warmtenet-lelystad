@@ -12,9 +12,11 @@ export function Generation() {
   return (
     <Section
       id="opwekking"
-      index="04"
+      index="05"
       title={messages.generation.title}
+      summary={messages.generation.summaryLine}
       lede={messages.generation.lede}
+      collapsible
     >
       <dl className="facts">
         <div>

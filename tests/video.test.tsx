@@ -24,7 +24,7 @@ function youtubeIframe() {
 }
 
 function heroSection() {
-  const hero = document.getElementById('kerncijfers')
+  const hero = document.getElementById('waarom')
   if (!hero) throw new Error('Hero section missing')
   return hero
 }
@@ -57,7 +57,7 @@ describe('plant video facade', () => {
     expect(youtubeIframe()).toBeNull()
     expect(document.querySelector('iframe')).toBeNull()
 
-    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(20) }))
+    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(22) }))
     const number = sourceNumber(hostPlantVideoHref)
     expect(number).toBe(20)
     const cite = screen.getByRole('link', {
@@ -97,7 +97,7 @@ describe('plant video facade', () => {
     expect(iframe.hasAttribute('allowfullscreen')).toBe(true)
     expect(screen.queryByRole('button', { name: nl.hero.video.playAria })).toBeNull()
     expect(screen.getByText(nl.hero.video.caption)).toBeTruthy()
-    expect(window.location.hash === '' || window.location.hash === '#kerncijfers').toBe(true)
+    expect(window.location.hash === '' || window.location.hash === '#waarom').toBe(true)
   })
 
   it('shows the English poster, citation and inline embed after switching language', async () => {
@@ -114,7 +114,7 @@ describe('plant video facade', () => {
     expect(screen.getByText(en.hero.video.caption)).toBeTruthy()
     expect(youtubeIframe()).toBeNull()
 
-    await user.click(screen.getByRole('button', { name: en.showAllSources(20) }))
+    await user.click(screen.getByRole('button', { name: en.showAllSources(22) }))
     const number = sourceNumber(hostPlantVideoHref)
     expect(number).toBe(20)
     expect(

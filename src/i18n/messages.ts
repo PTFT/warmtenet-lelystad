@@ -18,17 +18,21 @@ export type Messages = {
   nextChapter: (index: string, label: string) => string
   showCalculation: string
   hideCalculation: string
+  showDetails: string
+  hideDetails: string
   showAllSources: (total: number) => string
   showFewerSources: string
   nav: {
-    kerncijfers: string
+    waarom: string
     rekentool: string
+    prijsvraag: string
     tarieven: string
     opwekking: string
     gas: string
     biomassa: string
     vragen: string
     bronnen: string
+    doen: string
   }
   langGroup: string
   langNl: string
@@ -40,7 +44,18 @@ export type Messages = {
   hero: {
     kicker: string
     title: string
-    deck: string
+    deck: (
+      from: string,
+      to: string,
+      change: string,
+      gj: number,
+      extra: string,
+      year2026: string,
+      year2027: string,
+    ) => string
+    chipGj: (change: string) => string
+    chipBiomass: (share: number) => string
+    chipSameRate: string
     perGj2027: string
     vs2026: (change: string, previous: string) => string
     fixedPerYear: string
@@ -96,8 +111,21 @@ export type Messages = {
     suppliersTitle: string
     suppliersFine: string
   }
+  bridge: {
+    title: (biomass: number) => string
+    readMore: string
+    answers: { text: string; href: string }[]
+  }
+  closing: {
+    title: string
+    body: string
+    share: string
+    copied: string
+    shareText: string
+  }
   tariffs: {
     title: string
+    summary: string
     lede: string
     caption: string
     item: string
@@ -123,6 +151,7 @@ export type Messages = {
   }
   generation: {
     title: string
+    summaryLine: string
     lede: string
     operator: string
     operatorValue: string
@@ -158,6 +187,7 @@ export type Messages = {
   }
   gas: {
     title: string
+    summary: string
     lede: (tariff: string) => string
     naturalGas: string
     sales: (gj: string) => string
@@ -195,6 +225,7 @@ export type Messages = {
   }
   biomass: {
     title: string
+    summary: string
     lede: string
     priceTitle: string
     destatis: (percent: string, energiehout: string) => string
@@ -235,6 +266,7 @@ export type Messages = {
   }
   faq: {
     title: string
+    summary: string
     lede: string
     items: {
       id: string
@@ -245,6 +277,7 @@ export type Messages = {
   }
   sources: {
     title: string
+    summary: string
     lede: string
     titles: Record<string, string>
     cite: (number: number, title: string) => string
@@ -275,19 +308,23 @@ export const nl: Messages = {
   chapterMenuClose: 'Sluit hoofdstukken',
   chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
   nextChapter: (index, label) => `Volgende: ${index} ${label}`,
-  showCalculation: 'Toon berekening',
+  showCalculation: 'Hoe is dit berekend?',
   hideCalculation: 'Verberg berekening',
+  showDetails: 'Toon details',
+  hideDetails: 'Verberg details',
   showAllSources: (total) => `Toon alle ${total} bronnen`,
   showFewerSources: 'Toon minder bronnen',
   nav: {
-    kerncijfers: 'Kerncijfers',
+    waarom: 'Waarom',
     rekentool: 'Rekentool',
+    prijsvraag: 'Prijsvraag',
     tarieven: 'Tarieven',
     opwekking: 'Opwekking',
     gas: 'Gas per warmtenet',
     biomassa: 'Biomassa',
     vragen: 'Vragen',
     bronnen: 'Bronnen',
+    doen: 'Wat kun je doen?',
   },
   langGroup: 'Taal',
   langNl: 'Nederlands',
@@ -297,9 +334,13 @@ export const nl: Messages = {
   scrollHint: 'Op een smal scherm veeg je de tabel opzij.',
   opensNewTab: ' (opent in een nieuw tabblad)',
   hero: {
-    kicker: 'Kerncijfers',
-    title: 'Warmtenet Lelystad: waar betaal je in 2027 voor?',
-    deck: 'Het rekenvoorbeeld op deze pagina gebruikt het ACM-maximumtarief van Ennatuurlijk voor 2027 in Warande. Daar komt 96% van de warmte uit lokale biomassa van de Primco-centrale, die ook warmte levert aan het warmtenet van Vattenfall in zuidelijk Lelystad. De stijging volgt de gasprijs. De hogere houtsnipperprijzen van 2026 verklaren maar een beperkt deel.',
+    kicker: 'Waarom',
+    title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
+    deck: (from, to, change, gj, extra, year2026, year2027) =>
+      `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door een bewoner van Warande om buren te laten zien waar het geld naartoe gaat, zodat ze zelf kunnen beoordelen of de stijging redelijk is.`,
+    chipGj: (change) => `${change} per GJ`,
+    chipBiomass: (share) => `${share}% lokale biomassa`,
+    chipSameRate: 'Zelfde tarief als een gasgestookt net',
     perGj2027: 'per GJ in 2027',
     vs2026: (change, previous) => `${change} t.o.v. ${previous} in 2026`,
     fixedPerYear: 'vaste kosten per jaar',
@@ -309,7 +350,7 @@ export const nl: Messages = {
     costBandNote: 'Inclusief duurdere houtsnippers in 2026.',
     fine: 'Tarieven van leveranciers zijn inclusief btw. De bandbreedte van €25–€35 is een schatting van de kostendekkende prijs, geen officieel tarief.',
     cta: 'Reken met je eigen verbruik',
-    ctaPrimary: 'Bereken jouw rekening',
+    ctaPrimary: 'Reken het zelf uit',
     ctaSecondary: 'Bekijk tarieven',
     video: {
       heading: 'De centrale in beeld',
@@ -357,8 +398,35 @@ export const nl: Messages = {
     suppliersFine:
       'Dit zijn de landelijke standaardtarieven, inclusief btw. Op het warmtenet in Warande levert Ennatuurlijk. Overstappen naar Eneco of Vattenfall op hetzelfde net kan niet.',
   },
+  bridge: {
+    title: (biomass) =>
+      `Onze warmte komt voor ${biomass}% uit lokaal snoeihout, niet uit gas. Waarom stijgt de prijs dan mee met de gasprijs?`,
+    readMore: 'Lees meer',
+    answers: [
+      {
+        text: 'Het ACM-maximumtarief is gekoppeld aan de gasprijs.',
+        href: '#vragen',
+      },
+      {
+        text: 'Ennatuurlijk rekent één landelijk tarief, ongeacht de brandstof van het net.',
+        href: '#gas-per-warmtenet',
+      },
+      {
+        text: 'De hogere houtsnipperprijzen verklaren maar een beperkt deel van de stijging.',
+        href: '#biomassa',
+      },
+    ],
+  },
+  closing: {
+    title: 'Wat kun je doen?',
+    body: 'Deel deze site met je buren, zodat zij zelf kunnen zien waar de stijging vandaan komt. Vragen of opmerkingen kun je mailen.',
+    share: 'Deel deze site',
+    copied: 'Link gekopieerd',
+    shareText: 'Uitleg over de warmtetarieven van 2027 in Lelystad.',
+  },
   tariffs: {
     title: 'Tarieven 2026 en 2027',
+    summary: 'Ennatuurlijk rekent in 2027 het volle ACM-maximum, inclusief btw.',
     lede: 'Het standaardtarief van Ennatuurlijk is inclusief btw en gelijk aan het maximum van de ACM. Daaronder staan de drie grote leveranciers naast elkaar.',
     caption: 'Ennatuurlijk standaardtarief, inclusief btw, gelijk aan het ACM-maximum',
     item: 'Onderdeel',
@@ -386,6 +454,7 @@ export const nl: Messages = {
   },
   generation: {
     title: 'Hoe wordt de warmte in Warande opgewekt?',
+    summaryLine: 'De warmte komt uit de Primco-biomassacentrale; gas is alleen back-up.',
     lede: 'De warmte voor Warande komt uit de biomassacentrale van Primco in Lelystad. Gas is de back-up, niet de basis.',
     operator: 'Exploitant',
     operatorValue: 'Primco BMC Lelystad B.V.\nPerpetual Next',
@@ -421,6 +490,7 @@ export const nl: Messages = {
   },
   gas: {
     title: 'Aandeel aardgas per warmtenet',
+    summary: 'Warande gebruikt weinig gas, maar betaalt hetzelfde GJ-tarief als een gasgestookt net.',
     lede: (tariff) =>
       `Ennatuurlijk rekent één landelijk standaardtarief van ${tariff} per GJ voor al haar warmtenetten, ongeacht welke warmtecentrale of brandstof een wijk gebruikt. Daardoor betaal je in Lelystad Warande (0–4% aardgas, 96% lokale biomassa) precies hetzelfde tarief per GJ als in een gasgestookt net zoals Zeewolde Polderwijk (100% aardgas).`,
     naturalGas: 'aardgas',
@@ -455,6 +525,7 @@ export const nl: Messages = {
   },
   biomass: {
     title: 'Biomassaprijzen en een gerechtvaardigde prijs',
+    summary: 'Duurdere houtsnippers verklaren maar een beperkt deel van de tariefstijging.',
     lede: 'Houtsnippers werden in 2026 duurder. Hieronder staat wat dat doet met de prijs van 1 GJ thuis, en welk deel van de tariefstijging daarmee te verklaren is.',
     priceTitle: 'Wat er in 2026 met de houtsnipperprijs gebeurde',
     destatis: (percent, energiehout) =>
@@ -491,6 +562,7 @@ export const nl: Messages = {
   },
   faq: {
     title: 'Veelgestelde vragen',
+    summary: 'Korte antwoorden over het maximumtarief, lokale afspraken, de gaskoppeling en de aansluitplicht.',
     lede: 'Vier vragen over het maximumtarief, lokale afspraken, de gasprijskoppeling en de aansluitplicht.',
     standingCharge: (amount) =>
       `Een plicht om ook gigajoules af te nemen staat er meestal niet in. Verwarmen met bijvoorbeeld airco’s mag dus wel. Het vastrecht van ${amount} per jaar loopt dan wel door.`,
@@ -509,6 +581,7 @@ export const nl: Messages = {
         paragraphs: [
           'Ja. De tarieven van de ACM zijn een maximum, geen plicht om dat maximum te rekenen. Voor sommige projecten gelden afwijkende afspraken. Zonder zo’n aparte afspraak hanteert Ennatuurlijk één landelijk standaardtarief.',
           'Je eigen tarief staat vanaf 1 januari in Mijn Warmte.',
+          'Radio Lelystad meldde op 4 december 2026 dat de PVV-fractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
         ],
       },
       {
@@ -524,12 +597,14 @@ export const nl: Messages = {
         paragraphs: [
           'In veel nieuwbouwcontracten in Warande staat een aansluitplicht met een kettingbeding. De aansluiting moet fysiek blijven zitten, en het vastrecht blijf je betalen.',
           'plicht-vastrecht',
+          'Radio Lelystad meldde op 29 december 2026 dat een bewoner van Warande de gemeenteraad en het college kritische vragen stelde over de verplichting, het vastrecht en de gevolgen voor huurders van Centrada.',
         ],
       },
     ],
   },
   sources: {
     title: 'Bronnen',
+    summary: 'De cijfers op deze pagina komen uit 22 openbare publicaties.',
     lede: 'De cijfers op deze pagina komen uit de onderstaande openbare publicaties.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -572,6 +647,10 @@ export const nl: Messages = {
         'ACM – Onderzoek: Mogelijk grote tariefverschillen bij kostengebaseerde tarieven voor warmte',
       'https://www.youtube.com/watch?v=eL3DlglY3wo':
         'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
+      'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen':
+        'Radio Lelystad – PVV wil verder nadenken over stadsverwarming nu de tarieven stijgen (4 dec 2026)',
+      'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming':
+        'Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming (29 dec 2026)',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -602,19 +681,23 @@ export const en: Messages = {
   chapterMenuClose: 'Close chapters',
   chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
   nextChapter: (index, label) => `Next: ${index} ${label}`,
-  showCalculation: 'Show calculation',
+  showCalculation: 'How is this calculated?',
   hideCalculation: 'Hide calculation',
+  showDetails: 'Show details',
+  hideDetails: 'Hide details',
   showAllSources: (total) => `Show all ${total} sources`,
   showFewerSources: 'Show fewer sources',
   nav: {
-    kerncijfers: 'Key figures',
+    waarom: 'Why',
     rekentool: 'Calculator',
+    prijsvraag: 'Price question',
     tarieven: 'Tariffs',
     opwekking: 'Generation',
     gas: 'Gas per heat network',
     biomassa: 'Biomass',
     vragen: 'Questions',
     bronnen: 'Sources',
+    doen: 'What can you do?',
   },
   langGroup: 'Language',
   langNl: 'Nederlands',
@@ -624,9 +707,13 @@ export const en: Messages = {
   scrollHint: 'On a narrow screen, swipe the table sideways.',
   opensNewTab: ' (opens in a new tab)',
   hero: {
-    kicker: 'Key figures',
-    title: 'Lelystad district heating: what are you paying for in 2027?',
-    deck: 'The calculation example on this page uses Ennatuurlijk’s 2027 ACM-maximum tariff in Warande. There, 96% of the heat comes from local biomass from the Primco plant, which also supplies heat to Vattenfall’s heat network in southern Lelystad. The increase follows the gas price. Higher 2026 wood-chip prices explain only a limited part.',
+    kicker: 'Why',
+    title: 'Your heating bill rises sharply in 2027. Is that fair?',
+    deck: (from, to, change, gj, extra, year2026, year2027) =>
+      `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by a Warande resident to show neighbours where the money goes, so they can judge for themselves whether the increase is reasonable.`,
+    chipGj: (change) => `${change} per GJ`,
+    chipBiomass: (share) => `${share}% local biomass`,
+    chipSameRate: 'Same rate as a gas-fired network',
     perGj2027: 'per GJ in 2027',
     vs2026: (change, previous) => `${change} compared with ${previous} in 2026`,
     fixedPerYear: 'fixed costs per year',
@@ -636,7 +723,7 @@ export const en: Messages = {
     costBandNote: 'Including more expensive wood chips in 2026.',
     fine: 'Supplier tariffs include VAT. The €25–€35 range is an estimate of the cost-covering price, not an official tariff.',
     cta: 'Calculate with your own usage',
-    ctaPrimary: 'Calculate your bill',
+    ctaPrimary: 'Work it out yourself',
     ctaSecondary: 'View tariffs',
     video: {
       heading: 'The plant on film',
@@ -684,8 +771,35 @@ export const en: Messages = {
     suppliersFine:
       'These are the national standard tariffs, including VAT. Ennatuurlijk supplies the heat network in Warande. Switching to Eneco or Vattenfall on the same network is not possible.',
   },
+  bridge: {
+    title: (biomass) =>
+      `Our heat comes ${biomass}% from local prunings, not from gas. Why does the price still rise with the gas price?`,
+    readMore: 'Read more',
+    answers: [
+      {
+        text: 'The ACM maximum tariff is linked to the gas price.',
+        href: '#vragen',
+      },
+      {
+        text: 'Ennatuurlijk charges one national rate, regardless of the network’s fuel.',
+        href: '#gas-per-warmtenet',
+      },
+      {
+        text: 'Higher wood-chip prices explain only a limited part of the increase.',
+        href: '#biomassa',
+      },
+    ],
+  },
+  closing: {
+    title: 'What can you do?',
+    body: 'Share this site with your neighbours so they can see for themselves where the increase comes from. Questions or comments can be sent by email.',
+    share: 'Share this site',
+    copied: 'Link copied',
+    shareText: 'Explanation of the 2027 heat tariffs in Lelystad.',
+  },
   tariffs: {
     title: 'Tariffs 2026 and 2027',
+    summary: 'In 2027 Ennatuurlijk charges the full ACM maximum, including VAT.',
     lede: 'Ennatuurlijk’s standard tariff includes VAT and equals the ACM maximum. Below, the three large suppliers are shown side by side.',
     caption: 'Ennatuurlijk standard tariff, including VAT, equal to the ACM maximum',
     item: 'Item',
@@ -713,6 +827,7 @@ export const en: Messages = {
   },
   generation: {
     title: 'How is heat generated in Warande?',
+    summaryLine: 'Heat comes from the Primco biomass plant; gas is backup only.',
     lede: 'Heat for Warande comes from Primco’s biomass plant in Lelystad. Gas is the backup, not the base supply.',
     operator: 'Operator',
     operatorValue: 'Primco BMC Lelystad B.V.\nPerpetual Next',
@@ -748,6 +863,7 @@ export const en: Messages = {
   },
   gas: {
     title: 'Natural gas share per heat network',
+    summary: 'Warande uses little gas, but pays the same GJ rate as a gas-fired network.',
     lede: (tariff) =>
       `Ennatuurlijk charges one nationwide standard rate of ${tariff} per GJ across its district heating networks, regardless of which heating plant or fuel a neighbourhood uses. As a result, residents in Lelystad Warande (0–4% natural gas, 96% local biomass) pay the exact same rate per GJ as a gas-fired network like Zeewolde Polderwijk (100% natural gas).`,
     naturalGas: 'natural gas',
@@ -782,6 +898,7 @@ export const en: Messages = {
   },
   biomass: {
     title: 'Biomass prices and a justified price',
+    summary: 'More expensive wood chips explain only a limited part of the tariff increase.',
     lede: 'Wood chips became more expensive in 2026. Below is what that does to the price of 1 GJ at home, and which part of the tariff increase can be explained by it.',
     priceTitle: 'What happened to the wood-chip price in 2026',
     destatis: (percent, energiehout) =>
@@ -818,6 +935,7 @@ export const en: Messages = {
   },
   faq: {
     title: 'Frequently asked questions',
+    summary: 'Short answers on the maximum tariff, local agreements, the gas link and the connection obligation.',
     lede: 'Four questions about the maximum tariff, local agreements, the gas-price link and the connection obligation.',
     standingCharge: (amount) =>
       `An obligation to also take gigajoules is usually not included. Heating with air conditioners, for example, is therefore allowed. The standing charge of ${amount} per year does continue.`,
@@ -836,6 +954,7 @@ export const en: Messages = {
         paragraphs: [
           'Yes. The ACM tariffs are a maximum, not an obligation to charge that maximum. Some projects have different agreements. Without such a separate agreement, Ennatuurlijk uses one national standard tariff.',
           'Your own tariff is listed in Mijn Warmte from 1 January.',
+          'On 4 December 2026 Radio Lelystad reported that the PVV council group asked written questions about affordability, municipal influence on prices and firm cost agreements.',
         ],
       },
       {
@@ -851,12 +970,14 @@ export const en: Messages = {
         paragraphs: [
           'Many new-build contracts in Warande include a connection obligation with a chain clause. The connection must physically remain in place, and you continue to pay the standing charge.',
           'plicht-vastrecht',
+          'On 29 December 2026 Radio Lelystad reported that a Warande resident asked the council and the municipal executive critical questions about the obligation, the standing charge and the effect on Centrada tenants.',
         ],
       },
     ],
   },
   sources: {
     title: 'Sources',
+    summary: 'The figures on this page come from 22 public publications.',
     lede: 'The figures on this page come from the public publications below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -899,6 +1020,10 @@ export const en: Messages = {
         'ACM – Study: Potentially large tariff differences under cost-based heat tariffs',
       'https://www.youtube.com/watch?v=eL3DlglY3wo':
         'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
+      'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen':
+        'Radio Lelystad – PVV wants further reflection on district heating now that tariffs are rising (4 Dec 2026)',
+      'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming':
+        'Radio Lelystad – Warande residents ask critical questions about the district-heating obligation (29 Dec 2026)',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },

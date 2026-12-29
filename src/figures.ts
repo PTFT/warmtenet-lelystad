@@ -84,7 +84,7 @@ export const usageBounds = {
   min: 5,
   max: 50,
   step: 1,
-  defaultGj: 22,
+  defaultGj: 30,
 } as const
 
 export const costBounds = {
@@ -234,6 +234,16 @@ export const sources = [
     title: 'HoSt Group – Lelystad Heating Plant: Renewable Heat from Prunings (YouTube, 2019)',
     href: 'https://www.youtube.com/watch?v=eL3DlglY3wo',
   },
+  {
+    title:
+      'Radio Lelystad – PVV wil verder nadenken over stadsverwarming nu de tarieven stijgen (4 dec 2026)',
+    href: 'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen',
+  },
+  {
+    title:
+      'Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming (29 dec 2026)',
+    href: 'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -256,6 +266,12 @@ export const acmRendementCitationHref =
 
 export const acmCostBasedCitationHref =
   'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte'
+
+export const radioLelystadPvvCitationHref =
+  'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen'
+
+export const radioLelystadWarandeCitationHref =
+  'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)

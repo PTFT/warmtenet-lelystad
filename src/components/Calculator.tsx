@@ -76,10 +76,49 @@ export function Calculator() {
         </div>
 
         <div className="calc">
-          <form
-            className="calc-controls"
-            onSubmit={(event) => event.preventDefault()}
-          >
+          <div className="calc-results">
+            <div className="callout" aria-live="polite">
+              <p className="callout-kicker">{messages.calc.extraKicker}</p>
+              <p className="callout-title">
+                {messages.calc.extraTitle(
+                  euroWholeFromCents(result.year2026, locale),
+                  euroWholeFromCents(result.year2027, locale),
+                )}
+              </p>
+              <p className="callout-detail">
+                {messages.calc.extraDetail(
+                  signedEuroWholeFromCents(result.extraYear, locale),
+                  signedEuroWholeFromCents(result.extraMonth, locale),
+                  formatPercent(result.extraPercent, 1, locale),
+                )}
+              </p>
+            </div>
+
+            <dl className="lines lines-summary">
+              <div>
+                <dt>{messages.calc.year2026}</dt>
+                <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
+              </div>
+              <div>
+                <dt>{messages.calc.year2027}</dt>
+                <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
+              </div>
+            </dl>
+
+            <div className="bars" aria-hidden="true">
+              <Bar label="2026" cents={result.year2026} max={maxBar} tone="ink" locale={locale} />
+              <Bar label="2027" cents={result.year2027} max={maxBar} tone="heat" locale={locale} />
+              <Bar
+                label={messages.calc.barCosts}
+                cents={result.costBased}
+                max={maxBar}
+                tone="pine"
+                locale={locale}
+              />
+            </div>
+          </div>
+
+          <form className="calc-controls" onSubmit={(event) => event.preventDefault()}>
             <div className="field">
               <div className="field-top">
                 <label htmlFor={usageId}>{messages.calc.usageLabel}</label>
@@ -128,191 +167,137 @@ export function Calculator() {
                 ))}
               </div>
             </div>
-
-            <div className="field">
-              <div className="field-top">
-                <label htmlFor={rateId}>{messages.calc.rateLabel}</label>
-                <div className="unit-input">
-                  <input
-                    id={rateId}
-                    inputMode="decimal"
-                    autoComplete="off"
-                    value={rateDraft}
-                    aria-describedby={`${rateId}-hint`}
-                    onChange={(event) => commitRate(event.target.value, false)}
-                    onBlur={() => commitRate(rateDraft, true)}
-                    onWheel={(event) => event.currentTarget.blur()}
-                  />
-                  <span>€/GJ</span>
-                </div>
-              </div>
-              <input
-                className="slider"
-                type="range"
-                min={costBounds.min}
-                max={costBounds.max}
-                step={costBounds.step}
-                value={rate}
-                aria-label={messages.calc.rateAria}
-                aria-valuetext={messages.calc.rateValue(formatInput(rate, costBounds.step, locale))}
-                onChange={(event) => setCost(Number(event.target.value))}
-              />
-              <div className="range-scale">
-                <span>€{costBounds.min}</span>
-                <span>€{costBounds.max}</span>
-              </div>
-              <p className="hint" id={`${rateId}-hint`}>
-                {messages.calc.rateHint(
-                  costBounds.min,
-                  costBounds.max,
-                  costBounds.defaultEuro,
-                  euroFromCents(money.fixed2027, locale),
-                  euroFromCents(money.gj2027, locale),
-                )}
-              </p>
-            </div>
           </form>
+        </div>
 
-          <div className="calc-results">
-            <div className="callout" aria-live="polite">
-              <p className="callout-kicker">{messages.calc.extraKicker}</p>
-              <p className="callout-title">
-                {messages.calc.extraTitle(
-                  euroWholeFromCents(result.year2026, locale),
-                  euroWholeFromCents(result.year2027, locale),
-                )}
-              </p>
-              <p className="callout-detail">
-                {messages.calc.extraDetail(
-                  signedEuroWholeFromCents(result.extraYear, locale),
-                  signedEuroWholeFromCents(result.extraMonth, locale),
-                  formatPercent(result.extraPercent, 1, locale),
-                )}
-              </p>
-            </div>
+        <p className="calc-toggle">
+          <button
+            className="btn btn-secondary"
+            type="button"
+            aria-expanded={showCalculation}
+            aria-controls="calc-breakdown"
+            onClick={() => setShowCalculation((open) => !open)}
+          >
+            {showCalculation ? messages.hideCalculation : messages.showCalculation}
+          </button>
+        </p>
 
-            <dl className="lines lines-summary">
-              <div>
-                <dt>{messages.calc.year2026}</dt>
-                <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
+        <div
+          id="calc-breakdown"
+          className={showCalculation ? 'calc-breakdown' : 'calc-breakdown is-shut'}
+          hidden={!showCalculation}
+        >
+          <div className="field calc-rate-field">
+            <div className="field-top">
+              <label htmlFor={rateId}>{messages.calc.rateLabel}</label>
+              <div className="unit-input">
+                <input
+                  id={rateId}
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={rateDraft}
+                  aria-describedby={`${rateId}-hint`}
+                  onChange={(event) => commitRate(event.target.value, false)}
+                  onBlur={() => commitRate(rateDraft, true)}
+                  onWheel={(event) => event.currentTarget.blur()}
+                />
+                <span>€/GJ</span>
               </div>
-              <div>
-                <dt>{messages.calc.year2027}</dt>
-                <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
-              </div>
-            </dl>
-
-            <div className="bars" aria-hidden="true">
-              <Bar
-                label="2026"
-                cents={result.year2026}
-                max={maxBar}
-                tone="ink"
-                locale={locale}
-              />
-              <Bar
-                label="2027"
-                cents={result.year2027}
-                max={maxBar}
-                tone="heat"
-                locale={locale}
-              />
-              <Bar
-                label={messages.calc.barCosts}
-                cents={result.costBased}
-                max={maxBar}
-                tone="pine"
-                locale={locale}
-              />
             </div>
-
-            <p className="calc-toggle">
-              <button
-                className="btn btn-secondary"
-                type="button"
-                aria-expanded={showCalculation}
-                aria-controls="calc-breakdown"
-                onClick={() => setShowCalculation((open) => !open)}
-              >
-                {showCalculation ? messages.hideCalculation : messages.showCalculation}
-              </button>
+            <input
+              className="slider"
+              type="range"
+              min={costBounds.min}
+              max={costBounds.max}
+              step={costBounds.step}
+              value={rate}
+              aria-label={messages.calc.rateAria}
+              aria-valuetext={messages.calc.rateValue(formatInput(rate, costBounds.step, locale))}
+              onChange={(event) => setCost(Number(event.target.value))}
+            />
+            <div className="range-scale">
+              <span>€{costBounds.min}</span>
+              <span>€{costBounds.max}</span>
+            </div>
+            <p className="hint" id={`${rateId}-hint`}>
+              {messages.calc.rateHint(
+                costBounds.min,
+                costBounds.max,
+                costBounds.defaultEuro,
+                euroFromCents(money.fixed2027, locale),
+                euroFromCents(money.gj2027, locale),
+              )}
             </p>
+          </div>
 
-            <div
-              id="calc-breakdown"
-              className={showCalculation ? 'calc-breakdown' : 'calc-breakdown is-shut'}
-              hidden={!showCalculation}
-            >
-              <dl className="lines">
-                <div>
-                  <dt>{messages.calc.year2026}</dt>
-                  <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
-                  <dd className="formula">
-                    {gj} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{messages.calc.year2027}</dt>
-                  <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
-                  <dd className="formula">
-                    {gj} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{messages.calc.extraYear}</dt>
-                  <dd className="num">{signedEuroFromCents(result.extraYear, locale)}</dd>
-                </div>
-                <div>
-                  <dt>{messages.calc.extraMonth}</dt>
-                  <dd className="num">{signedEuroFromCents(result.extraMonth, locale)}</dd>
-                  <dd className="formula">{messages.calc.extraMonthFormula}</dd>
-                </div>
-                <div>
-                  <dt>{messages.calc.extraPercent}</dt>
-                  <dd className="num">{formatPercent(result.extraPercent, 1, locale)}</dd>
-                </div>
-              </dl>
-
-              <div className="gap">
-                <h3>{messages.calc.gapTitle}</h3>
-                <p>
-                  {messages.calc.gapLead(
-                    euroFromCents(result.rateCents, locale),
-                    euroFromCents(money.fixed2027, locale),
-                    euroFromCents(result.costBased, locale),
-                  )}
-                </p>
-                <p className="formula">
-                  {gj} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
-                </p>
-                <p>
-                  {messages.calc.gapBody(
-                    euroFromCents(result.gasGap, locale),
-                    euroFromCents(result.perGjGap, locale),
-                    gj,
-                  )}
-                </p>
-              </div>
-
-              <div className="supplier-live">
-                <h3>{messages.calc.suppliersTitle}</h3>
-                <ul>
-                  {result.suppliers.map((supplier) => {
-                    const meta = suppliers.find((item) => item.id === supplier.id)
-                    return (
-                      <li key={supplier.id}>
-                        <span>
-                          {supplier.name}
-                          {meta ? <small>{messages.tariffs.notes[meta.id]}</small> : null}
-                        </span>
-                        <span className="num">{euroFromCents(supplier.total, locale)}</span>
-                      </li>
-                    )
-                  })}
-                </ul>
-                <p className="fine">{messages.calc.suppliersFine}</p>
-              </div>
+          <dl className="lines">
+            <div>
+              <dt>{messages.calc.year2026}</dt>
+              <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
+              <dd className="formula">
+                {gj} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
+              </dd>
             </div>
+            <div>
+              <dt>{messages.calc.year2027}</dt>
+              <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
+              <dd className="formula">
+                {gj} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
+              </dd>
+            </div>
+            <div>
+              <dt>{messages.calc.extraYear}</dt>
+              <dd className="num">{signedEuroFromCents(result.extraYear, locale)}</dd>
+            </div>
+            <div>
+              <dt>{messages.calc.extraMonth}</dt>
+              <dd className="num">{signedEuroFromCents(result.extraMonth, locale)}</dd>
+              <dd className="formula">{messages.calc.extraMonthFormula}</dd>
+            </div>
+            <div>
+              <dt>{messages.calc.extraPercent}</dt>
+              <dd className="num">{formatPercent(result.extraPercent, 1, locale)}</dd>
+            </div>
+          </dl>
+
+          <div className="gap">
+            <h3>{messages.calc.gapTitle}</h3>
+            <p>
+              {messages.calc.gapLead(
+                euroFromCents(result.rateCents, locale),
+                euroFromCents(money.fixed2027, locale),
+                euroFromCents(result.costBased, locale),
+              )}
+            </p>
+            <p className="formula">
+              {gj} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
+            </p>
+            <p>
+              {messages.calc.gapBody(
+                euroFromCents(result.gasGap, locale),
+                euroFromCents(result.perGjGap, locale),
+                gj,
+              )}
+            </p>
+          </div>
+
+          <div className="supplier-live">
+            <h3>{messages.calc.suppliersTitle}</h3>
+            <ul>
+              {result.suppliers.map((supplier) => {
+                const meta = suppliers.find((item) => item.id === supplier.id)
+                return (
+                  <li key={supplier.id}>
+                    <span>
+                      {supplier.name}
+                      {meta ? <small>{messages.tariffs.notes[meta.id]}</small> : null}
+                    </span>
+                    <span className="num">{euroFromCents(supplier.total, locale)}</span>
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="fine">{messages.calc.suppliersFine}</p>
           </div>
         </div>
         <NextChapter fromId="rekentool" />

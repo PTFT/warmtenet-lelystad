@@ -41,7 +41,7 @@ describe('sequential reading and progressive disclosure', () => {
     }
 
     expect(
-      screen.queryByRole('link', { name: /Volgende: 09/ }),
+      screen.queryByRole('link', { name: /Volgende: 11/ }),
     ).toBeNull()
   })
 
@@ -49,7 +49,7 @@ describe('sequential reading and progressive disclosure', () => {
     const user = userEvent.setup()
     renderApp()
 
-    expect(screen.getByText(nl.chapterProgress('01', '08', nl.nav.kerncijfers))).toBeTruthy()
+    expect(screen.getByText(nl.chapterProgress('01', '10', nl.nav.waarom))).toBeTruthy()
     await user.click(screen.getByRole('button', { name: nl.chapterMenu }))
 
     const menu = screen.getByRole('navigation', { name: nl.navLabel })
@@ -141,7 +141,7 @@ describe('sequential reading and progressive disclosure', () => {
     ).toHaveProperty('hash', '#rekentool')
     expect(screen.getByRole('button', { name: en.chapterMenu })).toBeTruthy()
     expect(screen.getByRole('button', { name: en.showCalculation })).toBeTruthy()
-    expect(screen.getByRole('button', { name: en.showAllSources(20) })).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.showAllSources(22) })).toBeTruthy()
     expect(screen.getByRole('link', { name: en.hero.ctaPrimary })).toHaveProperty(
       'hash',
       '#rekentool',

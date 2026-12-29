@@ -13,9 +13,11 @@ export function Biomass() {
   return (
     <Section
       id="biomassa"
-      index="06"
+      index="07"
       title={messages.biomass.title}
+      summary={messages.biomass.summary}
       lede={messages.biomass.lede}
+      collapsible
     >
       <h3>{messages.biomass.priceTitle}</h3>
       <ul className="plain-list">

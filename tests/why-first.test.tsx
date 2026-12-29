@@ -1,0 +1,105 @@
+import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { App } from '../src/App.tsx'
+import { chapters } from '../src/chapters.ts'
+import {
+  radioLelystadPvvCitationHref,
+  radioLelystadWarandeCitationHref,
+  sourceAnchorId,
+  sourceNumber,
+  sources,
+} from '../src/figures.ts'
+import { LanguageProvider } from '../src/i18n/LanguageProvider.tsx'
+import { en, nl } from '../src/i18n/messages.ts'
+
+function renderApp() {
+  return render(
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>,
+  )
+}
+
+describe('why-first page structure', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    document.documentElement.lang = 'nl'
+    document.title = nl.title
+  })
+
+  afterEach(() => {
+    cleanup()
+    localStorage.clear()
+  })
+
+  it('opens with the why hero, calculator, bridge and closing card', () => {
+    renderApp()
+
+    const main = document.getElementById('inhoud')
+    const ids = Array.from(main?.querySelectorAll(':scope > section') ?? []).map(
+      (section) => section.id,
+    )
+    expect(ids).toEqual(chapters.map((chapter) => chapter.id))
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
+    expect(screen.getByRole('link', { name: nl.hero.ctaPrimary })).toHaveProperty(
+      'hash',
+      '#rekentool',
+    )
+    expect(screen.getByText(nl.hero.chipGj('+45%'))).toBeTruthy()
+    expect(screen.getByText(nl.hero.chipBiomass(96))).toBeTruthy()
+    expect(screen.getByText(nl.hero.chipSameRate)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: nl.bridge.title(96) })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: nl.closing.title })).toBeTruthy()
+    expect(screen.getByRole('button', { name: nl.closing.share })).toBeTruthy()
+    expect(document.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
+  })
+
+  it('keeps the English why-first headings after switching language', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
+
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
+    expect(screen.getByRole('link', { name: en.hero.ctaPrimary })).toHaveProperty(
+      'hash',
+      '#rekentool',
+    )
+    expect(screen.getByRole('heading', { name: en.bridge.title(96) })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: en.closing.title })).toBeTruthy()
+    expect(screen.getByText(en.tariffs.summary)).toBeTruthy()
+  })
+
+  it('cites the two Radio Lelystad articles in the FAQ and source list', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    expect(sources).toHaveLength(22)
+    await user.click(
+      screen.getByRole('button', {
+        name: nl.faq.items.find((item) => item.id === 'locatie')!.question,
+      }),
+    )
+    const pvv = sourceNumber(radioLelystadPvvCitationHref)
+    expect(pvv).toBe(21)
+    expect(
+      screen.getByRole('link', {
+        name: nl.sources.cite(pvv, nl.sources.titles[radioLelystadPvvCitationHref]),
+      }),
+    ).toHaveProperty('hash', `#${sourceAnchorId(pvv)}`)
+
+    await user.click(
+      screen.getByRole('button', {
+        name: nl.faq.items.find((item) => item.id === 'plicht')!.question,
+      }),
+    )
+    const warande = sourceNumber(radioLelystadWarandeCitationHref)
+    expect(warande).toBe(22)
+    expect(
+      screen.getByRole('link', {
+        name: nl.sources.cite(warande, nl.sources.titles[radioLelystadWarandeCitationHref]),
+      }),
+    ).toHaveProperty('hash', `#${sourceAnchorId(warande)}`)
+  })
+})
