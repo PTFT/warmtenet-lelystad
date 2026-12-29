@@ -101,8 +101,25 @@ main:focus {
 }
 
 .section {
-  padding: 5.5rem 0 1rem;
+  --section-pad-top: 3.25rem;
+  position: relative;
+  padding: var(--section-pad-top) 0 1rem;
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+.section + .section {
+  --section-pad-top: 14rem;
+}
+
+.section + .section::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--section-pad-top) / 2);
+  left: 50%;
+  width: 40%;
+  height: 1px;
+  background: #a5d6a7;
+  transform: translate(-50%, -50%);
 }
 
 .section:nth-of-type(even) {
@@ -229,8 +246,10 @@ h3 {
   border: 0;
   background: transparent;
   color: var(--leaf-dark);
-  padding-inline: 0;
+  padding: 0;
   min-height: auto;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .btn-next:hover {
@@ -864,6 +883,10 @@ h3 {
 .sources-toggle,
 .next-chapter {
   margin: 1.35rem 0 0;
+}
+
+.next-chapter {
+  margin-top: 0.75rem;
 }
 
 .calc-breakdown.is-shut,
@@ -1781,7 +1804,12 @@ tbody th {
 
 @media (min-width: 1040px) {
   .section {
-    padding: 7.5rem 0 1.25rem;
+    --section-pad-top: 4rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .section + .section {
+    --section-pad-top: 18.75rem;
   }
 
   .metrics {
