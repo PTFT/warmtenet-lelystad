@@ -101,7 +101,7 @@ main:focus {
 }
 
 .section {
-  padding: 4rem 0;
+  padding: 7rem 0;
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
@@ -123,8 +123,12 @@ main:focus {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.35rem 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   max-width: 42rem;
+}
+
+.section-head h2 {
+  margin-bottom: 0.32rem;
 }
 
 .section-head .section-index {
@@ -259,13 +263,13 @@ h3 {
 }
 
 .chapter-summary {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.28rem;
   font-weight: 700;
   max-width: 62ch;
 }
 
 .chapter-art {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.45rem;
   max-width: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -281,7 +285,7 @@ h3 {
 }
 
 .chapter-details-toggle {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
 }
 
 .chapter-details.is-shut,
@@ -1696,7 +1700,7 @@ tbody th {
 
 @media (max-width: 480px) {
   .chapter-art {
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.35rem;
     border-radius: 8px;
   }
 
@@ -1777,7 +1781,7 @@ tbody th {
 
 @media (min-width: 1040px) {
   .section {
-    padding: 5.5rem 0;
+    padding: 9.5rem 0;
   }
 
   .metrics {
