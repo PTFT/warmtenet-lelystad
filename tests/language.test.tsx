@@ -71,6 +71,9 @@ describe('language switcher', () => {
         'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
       ),
     ).toBe(true)
+    expect(nl.footer.body).toContain(
+      'Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad.',
+    )
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
     expect(screen.getByRole('slider', { name: nl.calc.usageAria })).toHaveProperty('value', '30')
     expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
@@ -246,6 +249,9 @@ describe('language switcher', () => {
         'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
       ),
     ).toBe(true)
+    expect(en.footer.body).toContain(
+      'Based on public sources; not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad.',
+    )
     expect(screen.getByRole('heading', { name: en.calc.title })).toBeTruthy()
     await user.click(screen.getByRole('button', { name: en.showCalculation }))
     expect(screen.getByText(en.calc.rateLabel)).toBeTruthy()
