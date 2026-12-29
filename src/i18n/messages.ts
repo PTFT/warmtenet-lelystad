@@ -126,7 +126,7 @@ export type Messages = {
   bridge: {
     title: (biomass: number) => string
     readMore: string
-    answers: { text: string; href: string }[]
+    answers: { text: string; href: string; cite?: string }[]
   }
   closing: {
     title: string
@@ -429,8 +429,9 @@ export const nl: Messages = {
     readMore: 'Lees meer',
     answers: [
       {
-        text: 'Het ACM-maximumtarief is gekoppeld aan de gasprijs.',
+        text: 'Het ACM-maximumtarief is gekoppeld aan de gasprijs, maar de verhoging is een keuze, met een maximum. Ennatuurlijk kiest ervoor het maximum te rekenen.',
         href: '#vragen',
+        cite: 'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast',
       },
       {
         text: 'Ennatuurlijk rekent één landelijk tarief, ongeacht de brandstof van het net.',
@@ -596,7 +597,7 @@ export const nl: Messages = {
         id: 'maximum',
         question: 'Waarom kiest Ennatuurlijk voor het maximumtarief?',
         paragraphs: [
-          'Het warmtetarief is via het NMDA-principe gekoppeld aan de gasprijs: niet meer dan anders. Door het conflict in het Midden-Oosten is gas duur, en het maximum van de ACM stijgt mee.',
+          'Het ACM-maximumtarief is gekoppeld aan de gasprijs, maar de verhoging is een keuze, met een maximum. De ACM stelt een plafond vast, geen verplichte prijs; Ennatuurlijk kiest ervoor €59,31 per GJ te rekenen, Vattenfall €56,50.',
           'Een hogere gasprijs zorgt er ook voor dat de SDE-subsidie automatisch lager uitvalt. Ennatuurlijk hanteert één tarief voor al zijn netten in het land. Op een warmtenet is er geen concurrentie tussen leveranciers. De ACM toetst het rendement niet vooraf, maar achteraf via de rendementstoets.',
         ],
       },
@@ -815,8 +816,9 @@ export const en: Messages = {
     readMore: 'Read more',
     answers: [
       {
-        text: 'The ACM maximum tariff is linked to the gas price.',
+        text: 'The ACM maximum tariff is linked to the gas price, but the increase is a choice, up to that maximum. Ennatuurlijk chooses to charge the maximum.',
         href: '#vragen',
+        cite: 'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast',
       },
       {
         text: 'Ennatuurlijk charges one national rate, regardless of the network’s fuel.',
@@ -982,7 +984,7 @@ export const en: Messages = {
         id: 'maximum',
         question: 'Why does Ennatuurlijk choose the maximum tariff?',
         paragraphs: [
-          'The heat tariff is linked to the gas price via the NMDA principle: no more than otherwise. Because of the conflict in the Middle East, gas is expensive, and the ACM maximum rises with it.',
+          'The ACM maximum tariff is linked to the gas price, but the increase is a choice, up to that maximum. The ACM sets a ceiling, not a mandatory price; Ennatuurlijk chooses to charge €59.31 per GJ, Vattenfall €56.50.',
           'A higher gas price also means that the SDE subsidy automatically turns out lower. Ennatuurlijk uses one tariff for all its networks in the country. On a heat network there is no competition between suppliers. The ACM does not test the return in advance, but afterwards via the return test.',
         ],
       },

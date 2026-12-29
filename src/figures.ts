@@ -272,6 +272,9 @@ export const destatisCitationHrefs = [
 export const pblCitationHref =
   'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf'
 
+export const acmMaximumCitationHref =
+  'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast'
+
 export const acmRendementCitationHref =
   'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf'
 

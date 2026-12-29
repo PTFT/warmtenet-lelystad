@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   acmCostBasedCitationHref,
+  acmMaximumCitationHref,
   acmRendementCitationHref,
   money,
   radioLelystadPvvCitationHref,
@@ -14,6 +15,9 @@ import { SourceCite } from './SourceCite.tsx'
 function faqCitationHref(paragraph: string): string | null {
   if (paragraph.includes('rendementstoets') || paragraph.includes('return test')) {
     return acmRendementCitationHref
+  }
+  if (paragraph.includes('plafond') || paragraph.includes('ceiling')) {
+    return acmMaximumCitationHref
   }
   if (
     paragraph.includes('kostengebaseerde tarieven') ||
