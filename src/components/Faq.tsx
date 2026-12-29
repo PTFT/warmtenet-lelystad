@@ -16,7 +16,7 @@ function faqCitationHref(paragraph: string): string | null {
   if (paragraph.includes('rendementstoets') || paragraph.includes('return test')) {
     return acmRendementCitationHref
   }
-  if (paragraph.includes('plafond') || paragraph.includes('ceiling')) {
+  if (paragraph.includes('bovengrens') || paragraph.includes('ceiling')) {
     return acmMaximumCitationHref
   }
   if (
