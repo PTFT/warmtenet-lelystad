@@ -53,9 +53,17 @@ describe('calculator house-type cards', () => {
         ),
       ).toBe('false')
     }
-    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
-      'true',
+    expect(screen.queryByRole('button', { name: '10 GJ' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '22 GJ' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '30 GJ' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '40 GJ' })).toBeNull()
+    const slider = usageSlider()
+    const picker = document.querySelector('.house-picker')
+    expect(picker).toBeTruthy()
+    expect(slider.compareDocumentPosition(picker as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
     )
+    expect(document.querySelectorAll('.house-picker')).toHaveLength(1)
   })
 
   it('sets GJ from a house card and recalculates the bill', async () => {
@@ -83,9 +91,6 @@ describe('calculator house-type cards', () => {
     expect(screen.getAllByText(nl.calc.houses.flat).length).toBeGreaterThan(0)
     expect(screen.getAllByText(euroFromCents(result.year2026, 'nl')).length).toBeGreaterThan(0)
     expect(screen.getAllByText(euroFromCents(result.year2027, 'nl')).length).toBeGreaterThan(0)
-    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
-      'false',
-    )
   })
 
   it('deselects the house card when the slider moves', async () => {

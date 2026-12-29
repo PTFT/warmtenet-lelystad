@@ -557,8 +557,14 @@ h3 {
   min-width: 0;
 }
 
+.calc > * {
+  min-width: 0;
+}
+
 .house-picker {
   min-width: 0;
+  max-width: 100%;
+  margin-top: 0.85rem;
 }
 
 .house-picker-head {
@@ -587,6 +593,7 @@ h3 {
 .house-cards {
   display: flex;
   gap: 0.55rem;
+  max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
@@ -651,6 +658,13 @@ h3 {
 .calc-controls {
   display: grid;
   gap: 1.5rem;
+  min-width: 0;
+}
+
+.calc-controls > *,
+.calc-controls .field {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .calc-results {
@@ -724,33 +738,11 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.75rem;
-}
-
-.presets button,
 .faq button,
 .gas-sort button,
 .gas-view {
   font: inherit;
   cursor: pointer;
-}
-
-.presets button {
-  border: 1px solid var(--line);
-  background: var(--canvas);
-  color: var(--ink);
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-}
-
-.presets button[aria-pressed="true"] {
-  background: var(--leaf-soft);
-  border-color: var(--leaf-light);
-  color: var(--leaf-dark);
 }
 
 .callout {
@@ -1756,36 +1748,13 @@ tbody th {
 
   .calc {
     grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-    grid-template-areas:
-      "picker picker"
-      "controls results";
     align-items: start;
     gap: 2.25rem;
   }
 
-  .house-picker {
-    grid-area: picker;
-  }
-
   .calc-controls {
-    grid-area: controls;
     position: sticky;
     top: calc(var(--header-h) + 1.1rem);
-  }
-
-  .calc-results {
-    grid-area: results;
-  }
-
-  .house-cards {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    overflow: visible;
-    padding-bottom: 0.15rem;
-  }
-
-  .house-card {
-    flex: unset;
   }
 
   .facts {
@@ -1900,7 +1869,6 @@ tbody th {
   .hero-cta,
   .slider,
   .house-picker,
-  .presets,
   .next-chapter,
   .calc-toggle,
   .sources-toggle {

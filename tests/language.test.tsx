@@ -60,9 +60,9 @@ describe('language switcher', () => {
     expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
-    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
-      'true',
-    )
+    expect(screen.getByRole('slider', { name: nl.calc.usageAria })).toHaveProperty('value', '30')
+    expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: '30 GJ' })).toBeNull()
     await userEvent.setup().click(screen.getByRole('button', { name: nl.showCalculation }))
     expect(screen.getByText(nl.calc.rateLabel)).toBeTruthy()
     expect(screen.getByRole('slider', { name: nl.calc.rateAria })).toBeTruthy()

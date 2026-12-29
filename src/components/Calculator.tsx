@@ -95,46 +95,6 @@ export function Calculator() {
         </div>
 
         <div className="calc">
-          <div className="house-picker">
-            <div className="house-picker-head">
-              <p className="house-picker-title" id={`${usageId}-houses`}>
-                {messages.calc.housePicker}
-              </p>
-              <p className="house-picker-status">
-                {selectedHouse
-                  ? messages.calc.houses[selectedHouse]
-                  : messages.calc.customUsage}
-              </p>
-            </div>
-            <div
-              className="house-cards"
-              role="group"
-              aria-labelledby={`${usageId}-houses`}
-            >
-              {houseTypes.map((house) => {
-                const name = messages.calc.houses[house.id]
-                const usage = messages.calc.houseUsage(formatGj(house.gj, locale))
-                return (
-                  <button
-                    key={house.id}
-                    className="house-card"
-                    type="button"
-                    aria-pressed={selectedHouse === house.id}
-                    aria-label={messages.calc.houseCardAria(name, usage)}
-                    onClick={() => setUsage(house.gj, house.id)}
-                  >
-                    <HouseIcon type={house.id} />
-                    <span className="house-card-name">{name}</span>
-                    <span className="house-card-gj">{usage}</span>
-                  </button>
-                )
-              })}
-            </div>
-            <p className="hint house-picker-hint">
-              {messages.calc.housePickerHint} <SourceCite href={keuzeCitationHref} />
-            </p>
-          </div>
-
           <div className="calc-results">
             <div className="callout" aria-live="polite">
               <p className="callout-kicker">{messages.calc.extraKicker}</p>
@@ -213,17 +173,44 @@ export function Calculator() {
               <p className="hint" id={`${usageId}-hint`}>
                 {messages.calc.usageHint(usageBounds.min, usageBounds.max, usageBounds.defaultGj)}
               </p>
-              <div className="presets" role="group" aria-label={messages.calc.presets}>
-                {[10, 22, 30, 40].map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    aria-pressed={selectedHouse === null && gj === preset}
-                    onClick={() => setUsage(preset)}
-                  >
-                    {preset} GJ
-                  </button>
-                ))}
+              <div className="house-picker">
+                <div className="house-picker-head">
+                  <p className="house-picker-title" id={`${usageId}-houses`}>
+                    {messages.calc.housePicker}
+                  </p>
+                  <p className="house-picker-status">
+                    {selectedHouse
+                      ? messages.calc.houses[selectedHouse]
+                      : messages.calc.customUsage}
+                  </p>
+                </div>
+                <div
+                  className="house-cards"
+                  role="group"
+                  aria-labelledby={`${usageId}-houses`}
+                >
+                  {houseTypes.map((house) => {
+                    const name = messages.calc.houses[house.id]
+                    const usage = messages.calc.houseUsage(formatGj(house.gj, locale))
+                    return (
+                      <button
+                        key={house.id}
+                        className="house-card"
+                        type="button"
+                        aria-pressed={selectedHouse === house.id}
+                        aria-label={messages.calc.houseCardAria(name, usage)}
+                        onClick={() => setUsage(house.gj, house.id)}
+                      >
+                        <HouseIcon type={house.id} />
+                        <span className="house-card-name">{name}</span>
+                        <span className="house-card-gj">{usage}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+                <p className="hint house-picker-hint">
+                  {messages.calc.housePickerHint} <SourceCite href={keuzeCitationHref} />
+                </p>
               </div>
             </div>
           </form>

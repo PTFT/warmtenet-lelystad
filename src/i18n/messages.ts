@@ -84,7 +84,6 @@ export type Messages = {
     usageAria: string
     usageValue: (gj: string) => string
     usageHint: (min: number, max: number, example: number) => string
-    presets: string
     housePicker: string
     housePickerHint: string
     houseUsage: (gj: string) => string
@@ -383,7 +382,6 @@ export const nl: Messages = {
     usageValue: (gj) => `${gj} gigajoule`,
     usageHint: (min, max, example) =>
       `Tussen ${min} en ${max} GJ. ${example} GJ is het rekenvoorbeeld op deze pagina.`,
-    presets: 'Snelkeuze verbruik',
     housePicker: 'Kies een woningtype',
     housePickerHint:
       'Gemiddeld jaarverbruik volgens Keuze.nl, gemiddelden van Eneco en Vattenfall, bijgewerkt op 4 december 2026.',
@@ -769,7 +767,6 @@ export const en: Messages = {
     usageValue: (gj) => `${gj} gigajoules`,
     usageHint: (min, max, example) =>
       `Between ${min} and ${max} GJ. ${example} GJ is the worked example on this page.`,
-    presets: 'Quick usage selection',
     housePicker: 'Choose a house type',
     housePickerHint:
       'Average yearly usage according to Keuze.nl, averages of Eneco and Vattenfall, last updated 4 December 2026.',
