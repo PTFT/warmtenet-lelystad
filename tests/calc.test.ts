@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { breakdown, snapToStep } from '../src/calc.ts'
-import { costBounds, money, tariffRows, usageBounds } from '../src/figures.ts'
+import { costBounds, houseTypes, money, tariffRows, usageBounds } from '../src/figures.ts'
 import {
   changePercent,
   euroFromCents,
@@ -107,4 +107,23 @@ test('dutch parsing and step snapping', () => {
   assert.equal(snapToStep(90, 5, 50, 1), 50)
   assert.equal(snapToStep(30.24, 25, 35, 0.5), 30)
   assert.equal(snapToStep(30.26, 25, 35, 0.5), 30.5)
+})
+
+test('usage slider keeps Keuze.nl house averages exact', () => {
+  assert.equal(usageBounds.defaultGj, 30)
+  assert.equal(usageBounds.step, 0.1)
+  assert.ok(usageBounds.max >= 51)
+  assert.deepEqual(
+    houseTypes.map((house) => house.gj),
+    [24.5, 30.5, 36.5, 40.9, 51],
+  )
+  for (const house of houseTypes) {
+    assert.equal(
+      snapToStep(house.gj, usageBounds.min, usageBounds.max, usageBounds.step),
+      house.gj,
+    )
+    const result = breakdown(house.gj, costBounds.defaultCents)
+    assert.equal(result.gj, house.gj)
+    assert.ok(result.year2027 > result.year2026)
+  }
 })

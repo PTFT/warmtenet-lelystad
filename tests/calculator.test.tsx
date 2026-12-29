@@ -1,0 +1,149 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { App } from '../src/App.tsx'
+import { breakdown } from '../src/calc.ts'
+import {
+  costBounds,
+  houseTypes,
+  keuzeCitationHref,
+  sourceAnchorId,
+  sourceNumber,
+  usageBounds,
+} from '../src/figures.ts'
+import { euroFromCents, formatInput } from '../src/format.ts'
+import { LanguageProvider } from '../src/i18n/LanguageProvider.tsx'
+import { en, nl } from '../src/i18n/messages.ts'
+
+function renderApp() {
+  return render(
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>,
+  )
+}
+
+function usageSlider() {
+  return screen.getByRole('slider', { name: nl.calc.usageAria })
+}
+
+describe('calculator house-type cards', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    document.documentElement.lang = 'nl'
+    document.title = nl.title
+  })
+
+  afterEach(() => {
+    cleanup()
+    localStorage.clear()
+  })
+
+  it('starts at 30 GJ with no house card selected', () => {
+    renderApp()
+
+    expect(usageSlider()).toHaveProperty('value', String(usageBounds.defaultGj))
+    expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
+    for (const house of houseTypes) {
+      const name = nl.calc.houses[house.id]
+      const usage = nl.calc.houseUsage(formatInput(house.gj, usageBounds.step, 'nl'))
+      expect(
+        screen.getByRole('button', { name: nl.calc.houseCardAria(name, usage) }).getAttribute(
+          'aria-pressed',
+        ),
+      ).toBe('false')
+    }
+    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+  })
+
+  it('sets GJ from a house card and recalculates the bill', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const apartment = houseTypes[0]
+    const usage = nl.calc.houseUsage(formatInput(apartment.gj, usageBounds.step, 'nl'))
+    await user.click(
+      screen.getByRole('button', {
+        name: nl.calc.houseCardAria(nl.calc.houses.flat, usage),
+      }),
+    )
+
+    const result = breakdown(apartment.gj, costBounds.defaultCents)
+    expect(usageSlider()).toHaveProperty('value', '24.5')
+    expect(screen.getByLabelText(nl.calc.usageLabel)).toHaveProperty('value', '24,5')
+    expect(
+      screen
+        .getByRole('button', {
+          name: nl.calc.houseCardAria(nl.calc.houses.flat, usage),
+        })
+        .getAttribute('aria-pressed'),
+    ).toBe('true')
+    expect(screen.getAllByText(nl.calc.houses.flat).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(euroFromCents(result.year2026, 'nl')).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(euroFromCents(result.year2027, 'nl')).length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
+      'false',
+    )
+  })
+
+  it('deselects the house card when the slider moves', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const detached = houseTypes[4]
+    const usage = nl.calc.houseUsage(formatInput(detached.gj, usageBounds.step, 'nl'))
+    await user.click(
+      screen.getByRole('button', {
+        name: nl.calc.houseCardAria(nl.calc.houses.detached, usage),
+      }),
+    )
+    expect(usageSlider()).toHaveProperty('value', '51')
+
+    fireEvent.change(usageSlider(), { target: { value: '32.4' } })
+
+    expect(usageSlider()).toHaveProperty('value', '32.4')
+    expect(
+      screen
+        .getByRole('button', {
+          name: nl.calc.houseCardAria(nl.calc.houses.detached, usage),
+        })
+        .getAttribute('aria-pressed'),
+    ).toBe('false')
+    expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
+    const custom = breakdown(32.4, costBounds.defaultCents)
+    expect(screen.getAllByText(euroFromCents(custom.year2027, 'nl')).length).toBeGreaterThan(0)
+  })
+
+  it('cites Keuze.nl at the picker and lists the source in Dutch and English', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const number = sourceNumber(keuzeCitationHref)
+    expect(number).toBe(7)
+    expect(screen.getByText(nl.calc.housePickerHint)).toBeTruthy()
+    expect(
+      screen.getByRole('link', {
+        name: nl.sources.cite(number, nl.sources.titles[keuzeCitationHref]),
+      }),
+    ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
+
+    await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
+
+    expect(screen.getByText(en.calc.housePicker)).toBeTruthy()
+    expect(screen.getByText(en.calc.customUsage)).toBeTruthy()
+    expect(screen.getByText(en.calc.housePickerHint)).toBeTruthy()
+    const englishUsage = en.calc.houseUsage(formatInput(30.5, usageBounds.step, 'en'))
+    expect(
+      screen.getByRole('button', {
+        name: en.calc.houseCardAria(en.calc.houses.terrace, englishUsage),
+      }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole('link', {
+        name: en.sources.cite(number, en.sources.titles[keuzeCitationHref]),
+      }),
+    ).toBeTruthy()
+  })
+})

@@ -82,9 +82,21 @@ export type Messages = {
     lede: string
     usageLabel: string
     usageAria: string
-    usageValue: (gj: number) => string
+    usageValue: (gj: string) => string
     usageHint: (min: number, max: number, example: number) => string
     presets: string
+    housePicker: string
+    housePickerHint: string
+    houseUsage: (gj: string) => string
+    houseCardAria: (name: string, gj: string) => string
+    customUsage: string
+    houses: {
+      flat: string
+      terrace: string
+      corner: string
+      semi: string
+      detached: string
+    }
     rateLabel: string
     rateAria: string
     rateValue: (rate: string) => string
@@ -107,7 +119,7 @@ export type Messages = {
     barCosts: string
     gapTitle: string
     gapLead: (rate: string, fixed: string, total: string) => string
-    gapBody: (gap: string, perGj: string, gj: number) => string
+    gapBody: (gap: string, perGj: string, gj: string) => string
     suppliersTitle: string
     suppliersFine: string
   }
@@ -372,6 +384,19 @@ export const nl: Messages = {
     usageHint: (min, max, example) =>
       `Tussen ${min} en ${max} GJ. ${example} GJ is het rekenvoorbeeld op deze pagina.`,
     presets: 'Snelkeuze verbruik',
+    housePicker: 'Kies een woningtype',
+    housePickerHint:
+      'Gemiddeld jaarverbruik volgens Keuze.nl, gemiddelden van Eneco en Vattenfall, bijgewerkt op 4 december 2026.',
+    houseUsage: (gj) => `${gj} GJ`,
+    houseCardAria: (name, gj) => `${name}, gemiddeld ${gj} per jaar`,
+    customUsage: 'Eigen verbruik',
+    houses: {
+      flat: 'Flat / appartement',
+      terrace: 'Tussenwoning / rijwoning',
+      corner: 'Hoekwoning',
+      semi: 'Twee-onder-een-kap',
+      detached: 'Vrijstaand',
+    },
     rateLabel: 'Geschat kostendekkend tarief Lelystad (2027)',
     rateAria:
       'Geschat kostendekkend leveringstarief warmtecentrale Lelystad in 2027 in euro per gigajoule',
@@ -620,7 +645,7 @@ export const nl: Messages = {
       'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in':
         'NOS – Gebruik warmtenet wordt fors duurder (dec 2026)',
       'https://www.keuze.nl/energie/stadsverwarming-kosten':
-        'Keuze.nl – Stadsverwarming kosten 2027',
+        'Keuze.nl – Stadsverwarming kosten 2027 en gemiddeld verbruik per woningtype',
       'https://perpetualnext.com/divisies/locaties/lelystad/':
         'Perpetual Next – Warmtecentrale Lelystad (Primco)',
       'https://www.eef-flevoland.nl/biomassacentrale-primco-lelystad-draait-goed-eerste-jaar/':
@@ -745,6 +770,19 @@ export const en: Messages = {
     usageHint: (min, max, example) =>
       `Between ${min} and ${max} GJ. ${example} GJ is the worked example on this page.`,
     presets: 'Quick usage selection',
+    housePicker: 'Choose a house type',
+    housePickerHint:
+      'Average yearly usage according to Keuze.nl, averages of Eneco and Vattenfall, last updated 4 December 2026.',
+    houseUsage: (gj) => `${gj} GJ`,
+    houseCardAria: (name, gj) => `${name}, average ${gj} per year`,
+    customUsage: 'Custom usage',
+    houses: {
+      flat: 'Apartment',
+      terrace: 'Terraced house',
+      corner: 'End-of-terrace house',
+      semi: 'Semi-detached house',
+      detached: 'Detached house',
+    },
     rateLabel: 'Estimated cost-covering rate Lelystad (2027)',
     rateAria:
       'Estimated cost-covering delivery rate for the Lelystad biomass plant in 2027 in euro per gigajoule',
@@ -993,7 +1031,7 @@ export const en: Messages = {
       'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in':
         'NOS – Heat network use becomes much more expensive (Dec 2026)',
       'https://www.keuze.nl/energie/stadsverwarming-kosten':
-        'Keuze.nl – District heating costs 2027',
+        'Keuze.nl – District heating costs 2027 and average usage by house type',
       'https://perpetualnext.com/divisies/locaties/lelystad/':
         'Perpetual Next – Heat plant Lelystad (Primco)',
       'https://www.eef-flevoland.nl/biomassacentrale-primco-lelystad-draait-goed-eerste-jaar/':
