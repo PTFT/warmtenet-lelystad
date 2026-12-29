@@ -1,3 +1,4 @@
+import type { ChapterPhotoId } from '../chapterPhotos.ts'
 import type { Locale } from './language.ts'
 
 export type Messages = {
@@ -293,6 +294,14 @@ export type Messages = {
     lede: string
     titles: Record<string, string>
     cite: (number: number, title: string) => string
+  }
+  photos: {
+    creditsTitle: string
+    creditsLede: string
+    photoBy: (author: string) => string
+    cropped: string
+    shareAlike: string
+    items: Record<ChapterPhotoId, { alt: string; caption: string }>
   }
   footer: {
     updated: string
@@ -680,6 +689,40 @@ export const nl: Messages = {
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
+  photos: {
+    creditsTitle: 'Afbeeldingen',
+    creditsLede:
+      'De foto’s bij de hoofdstukken komen van Wikimedia Commons. Geen van deze beelden is de Primco-centrale in Lelystad.',
+    photoBy: (author) => `Foto: ${author}`,
+    cropped: 'bijgesneden',
+    shareAlike: 'bewerkte versie onder dezelfde licentie',
+    items: {
+      prijsvraag: {
+        alt: 'Geïsoleerde buizen voor een warmtenet, klaar om de grond in te gaan',
+        caption: 'Geïsoleerde buizen voor een warmtenet.',
+      },
+      tarieven: {
+        alt: 'Radiator van een centrale verwarming tegen een betegelde muur',
+        caption: 'Radiator van een centrale verwarming.',
+      },
+      opwekking: {
+        alt: 'Biomassawarmtecentrale in Purmerend, met schoorsteen. Dit is niet de Primco-centrale in Lelystad',
+        caption: 'Biomassawarmtecentrale in Purmerend, niet de Primco-centrale in Lelystad.',
+      },
+      'gas-per-warmtenet': {
+        alt: 'Blauwe gasvlam op een fornuisbrander',
+        caption: 'Gasvlam op een fornuis.',
+      },
+      biomassa: {
+        alt: 'Hopen houtsnippers op een opslagterrein',
+        caption: 'Hopen houtsnippers.',
+      },
+      vragen: {
+        alt: 'Stadhuis van Lelystad, gezien vanaf het Stadhuisplein',
+        caption: 'Stadhuis van Lelystad.',
+      },
+    },
+  },
   footer: {
     updated: 'Laatst bijgewerkt: december 2026',
     body: 'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet. Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
@@ -1066,6 +1109,40 @@ export const en: Messages = {
         'Radio Lelystad – Warande residents ask critical questions about the district-heating obligation (29 Dec 2026)',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
+  },
+  photos: {
+    creditsTitle: 'Image credits',
+    creditsLede:
+      'The chapter photos come from Wikimedia Commons. None of these pictures is the Primco plant in Lelystad.',
+    photoBy: (author) => `Photo: ${author}`,
+    cropped: 'cropped',
+    shareAlike: 'edited version under the same licence',
+    items: {
+      prijsvraag: {
+        alt: 'Insulated district-heating pipes ready to be laid in the ground',
+        caption: 'Insulated pipes for a heat network.',
+      },
+      tarieven: {
+        alt: 'Central-heating radiator on a tiled wall',
+        caption: 'Central-heating radiator.',
+      },
+      opwekking: {
+        alt: 'Biomass heat plant in Purmerend, with a chimney. This is not the Primco plant in Lelystad',
+        caption: 'Biomass heat plant in Purmerend, not the Primco plant in Lelystad.',
+      },
+      'gas-per-warmtenet': {
+        alt: 'Blue gas flame on a stove burner',
+        caption: 'Gas flame on a stove.',
+      },
+      biomassa: {
+        alt: 'Piles of wood chips on a storage yard',
+        caption: 'Piles of wood chips.',
+      },
+      vragen: {
+        alt: 'Lelystad city hall, seen from Stadhuisplein',
+        caption: 'Lelystad city hall.',
+      },
+    },
   },
   footer: {
     updated: 'Last updated: December 2026',

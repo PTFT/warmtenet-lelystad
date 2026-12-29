@@ -18,6 +18,7 @@ export function Biomass() {
       summary={messages.biomass.summary}
       lede={messages.biomass.lede}
       collapsible
+      photo="biomassa"
     >
       <h3>{messages.biomass.priceTitle}</h3>
       <ul className="plain-list">
