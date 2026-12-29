@@ -17,7 +17,7 @@ export function Generation() {
       summary={messages.generation.summaryLine}
       lede={messages.generation.lede}
       collapsible
-      photo="opwekking"
+      art="opwekking"
     >
       <dl className="facts">
         <div>

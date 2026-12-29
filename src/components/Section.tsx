@@ -1,8 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useChapterDisclosure } from '../chapterDisclosureContext.ts'
-import type { ChapterPhotoId } from '../chapterPhotos.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
-import { ChapterPhoto } from './ChapterPhoto.tsx'
+import { ChapterArt, type ChapterArtId } from './ChapterArt.tsx'
 import { NextChapter } from './NextChapter.tsx'
 
 function useNarrowScreen() {
@@ -26,7 +25,7 @@ export function Section({
   lede,
   summary,
   collapsible = false,
-  photo,
+  art,
   children,
 }: {
   id: string
@@ -35,7 +34,7 @@ export function Section({
   lede?: ReactNode
   summary?: string
   collapsible?: boolean
-  photo?: ChapterPhotoId
+  art?: ChapterArtId
   children: ReactNode
 }) {
   const { messages } = useLanguage()
@@ -46,7 +45,7 @@ export function Section({
   return (
     <section className="section" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        {photo ? <ChapterPhoto id={photo} /> : null}
+        {art ? <ChapterArt id={art} /> : null}
         <div className="section-head">
           <p className="section-index">{index}</p>
           <div>

@@ -1,6 +1,6 @@
 import { heat } from '../figures.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
-import { ChapterPhoto } from './ChapterPhoto.tsx'
+import { ChapterArt } from './ChapterArt.tsx'
 import { NextChapter } from './NextChapter.tsx'
 import { SourceCite } from './SourceCite.tsx'
 
@@ -10,7 +10,7 @@ export function Bridge() {
   return (
     <section className="section" id="prijsvraag" aria-labelledby="prijsvraag-title">
       <div className="wrap">
-        <ChapterPhoto id="prijsvraag" />
+        <ChapterArt id="prijsvraag" />
         <div className="section-head">
           <p className="section-index">03</p>
           <div>

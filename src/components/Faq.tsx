@@ -56,7 +56,7 @@ export function Faq() {
       summary={messages.faq.summary}
       lede={messages.faq.lede}
       collapsible
-      photo="vragen"
+      art="vragen"
     >
       <div className="faq">
         {messages.faq.items.map((item) => {

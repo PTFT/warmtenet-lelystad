@@ -14,7 +14,7 @@ export function Tariffs() {
       summary={messages.tariffs.summary}
       lede={messages.tariffs.lede}
       collapsible
-      photo="tarieven"
+      art="tarieven"
     >
       <div className="table-block">
         <p className="scroll-hint">{messages.scrollHint}</p>

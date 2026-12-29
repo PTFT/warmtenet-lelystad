@@ -80,7 +80,7 @@ export function GasChart() {
       summary={messages.gas.summary}
       lede={messages.gas.lede(euroFromCents(money.gj2027, locale))}
       collapsible
-      photo="gas-per-warmtenet"
+      art="gas-per-warmtenet"
     >
       <div className="gas-summary">
         <article className="gas-stat is-highlight">

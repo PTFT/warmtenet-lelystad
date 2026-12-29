@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { SOURCES_PREVIEW_COUNT, scrollToSource } from '../chapters.ts'
-import { chapterPhotoIds, chapterPhotos } from '../chapterPhotos.ts'
 import { sourceAnchorId, sources } from '../figures.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { useSourcesDisclosure } from '../sourcesDisclosureContext.ts'
@@ -54,35 +53,6 @@ export function Sources() {
             : messages.showAllSources(sources.length)}
         </button>
       </p>
-      <div className="image-credits">
-        <h3>{messages.photos.creditsTitle}</h3>
-        <p>{messages.photos.creditsLede}</p>
-        <ul>
-          {chapterPhotoIds.map((id) => {
-            const photo = chapterPhotos[id]
-            return (
-              <li key={id}>
-                {messages.photos.items[id].caption}{' '}
-                <a className="ext" href={photo.href} target="_blank" rel="noopener noreferrer">
-                  {messages.photos.photoBy(photo.author)}
-                  <span className="sr-only">{messages.opensNewTab}</span>
-                </a>
-                {' · '}
-                {photo.licenseHref ? (
-                  <a href={photo.licenseHref} target="_blank" rel="noopener noreferrer">
-                    {photo.license}
-                    <span className="sr-only">{messages.opensNewTab}</span>
-                  </a>
-                ) : (
-                  photo.license
-                )}
-                {photo.shareAlike ? ` · ${messages.photos.shareAlike}` : null}
-                {` · ${messages.photos.cropped}`}
-              </li>
-            )
-          })}
-        </ul>
-      </div>
     </Section>
   )
 }
