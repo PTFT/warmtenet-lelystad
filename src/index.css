@@ -247,6 +247,39 @@ h3 {
   margin: 1.5rem 0 0;
 }
 
+.hero-points {
+  display: grid;
+  gap: 0.32rem;
+  max-width: 62ch;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-points li {
+  position: relative;
+  padding-left: 0.95rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.hero-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.52em;
+  left: 0;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+
+.hero-points strong {
+  color: var(--leaf-dark);
+  font-weight: 700;
+}
+
 .hero-chips {
   display: flex;
   flex-wrap: wrap;

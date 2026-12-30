@@ -53,6 +53,7 @@ export type Messages = {
       year2026: string,
       year2027: string,
     ) => string
+    points: (vat: number) => { lead: string; text: string; cite?: string }[]
     chipGj: (change: string) => string
     chipBiomass: (share: number) => string
     chipSameRate: string
@@ -350,6 +351,29 @@ export const nl: Messages = {
     title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
+    points: (vat) => [
+      {
+        lead: 'Monopolie:',
+        text: 'bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.',
+      },
+      {
+        lead: 'Efficiënt:',
+        text: 'collectief verwarmen is efficiënter dan elke woning apart verwarmen.',
+      },
+      {
+        lead: 'Minder netcongestie:',
+        text: 'dankzij de biomassacentrale hebben woningen geen stroomvretende warmtepomp nodig.',
+      },
+      {
+        lead: 'Tegenstrijdig:',
+        text: 'de overheid ontmoedigt gas, maar baseert het maximumtarief voor duurzame warmte wel op de gasprijs.',
+        cite: 'acm',
+      },
+      {
+        lead: 'Btw:',
+        text: `over dat hogere tarief rekent de overheid ook nog ${vat}% btw, dus de schatkist verdient mee.`,
+      },
+    ],
     chipGj: (change) => `${change} per GJ`,
     chipBiomass: (share) => `${share}% lokale biomassa`,
     chipSameRate: 'Zelfde tarief als een gasgestookt net',
@@ -737,6 +761,29 @@ export const en: Messages = {
     title: 'Your heating bill rises sharply in 2027. Is that fair?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
+    points: (vat) => [
+      {
+        lead: 'Monopoly:',
+        text: 'residents are required to be connected and cannot switch to another supplier.',
+      },
+      {
+        lead: 'Efficient:',
+        text: 'collective heating is more efficient than heating each home separately.',
+      },
+      {
+        lead: 'Less grid congestion:',
+        text: "thanks to the biomass plant, homes don't need an electricity-hungry heat pump.",
+      },
+      {
+        lead: 'Contradictory:',
+        text: 'the government discourages gas, yet bases the maximum tariff for sustainable heat on the gas price.',
+        cite: 'acm',
+      },
+      {
+        lead: 'VAT:',
+        text: `the government also charges ${vat}% VAT on that higher tariff, so the treasury earns along.`,
+      },
+    ],
     chipGj: (change) => `${change} per GJ`,
     chipBiomass: (share) => `${share}% local biomass`,
     chipSameRate: 'Same rate as a gas-fired network',

@@ -1,6 +1,6 @@
 import { breakdown } from '../calc.ts'
 import { EXAMPLE_GJ } from '../chapters.ts'
-import { costBounds, heat, money } from '../figures.ts'
+import { acmMaximumCitationHref, costBounds, costStack, heat, money } from '../figures.ts'
 import {
   changePercent,
   euroFromCents,
@@ -10,6 +10,7 @@ import {
 import { useLanguage } from '../i18n/languageContext.ts'
 import { NextChapter } from './NextChapter.tsx'
 import { PlantVideo } from './PlantVideo.tsx'
+import { SourceCite } from './SourceCite.tsx'
 
 export function Hero() {
   const { locale, messages } = useLanguage()
@@ -41,6 +42,19 @@ export function Hero() {
             euroWholeFromCents(example.year2027, locale),
           )}
         </p>
+        <ul className="hero-points">
+          {messages.hero.points(costStack.vat).map((point) => (
+            <li key={point.lead}>
+              <strong>{point.lead}</strong> {point.text}
+              {point.cite === 'acm' ? (
+                <>
+                  {' '}
+                  <SourceCite href={acmMaximumCitationHref} />
+                </>
+              ) : null}
+            </li>
+          ))}
+        </ul>
         <div className="hero-cta">
           <a className="btn btn-primary" href="#rekentool">
             {messages.hero.ctaPrimary}

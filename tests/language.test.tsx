@@ -65,6 +65,14 @@ describe('language switcher', () => {
         { exact: false },
       ),
     ).toHaveLength(2)
+    expect(screen.getByText('Monopolie:')).toBeTruthy()
+    expect(
+      screen.getByText('bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
+    ).toBeTruthy()
+    expect(nl.footer.body).not.toContain('Monopolie:')
     expect(screen.getByText(nl.footer.body)).toBeTruthy()
     expect(
       nl.footer.body.startsWith(
@@ -243,6 +251,14 @@ describe('language switcher', () => {
         { exact: false },
       ),
     ).toHaveLength(2)
+    expect(screen.getByText('Monopoly:')).toBeTruthy()
+    expect(
+      screen.getByText('residents are required to be connected and cannot switch to another supplier.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),
+    ).toBeTruthy()
+    expect(en.footer.body).not.toContain('Monopoly:')
     expect(screen.getByText(en.footer.body)).toBeTruthy()
     expect(
       en.footer.body.startsWith(
