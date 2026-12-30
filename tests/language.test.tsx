@@ -65,6 +65,7 @@ describe('language switcher', () => {
         { exact: false },
       ),
     ).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'Wat je moet weten' })).toBeTruthy()
     expect(screen.getByText('Monopolie:')).toBeTruthy()
     expect(
       screen.getByText('bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.'),
@@ -251,6 +252,7 @@ describe('language switcher', () => {
         { exact: false },
       ),
     ).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'What you need to know' })).toBeTruthy()
     expect(screen.getByText('Monopoly:')).toBeTruthy()
     expect(
       screen.getByText('residents are required to be connected and cannot switch to another supplier.'),
