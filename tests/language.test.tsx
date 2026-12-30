@@ -76,13 +76,13 @@ describe('language switcher', () => {
     expect(screen.getByText('Ongelijk:')).toBeTruthy()
     expect(
       screen.getByText(
-        'woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van €903,53 per jaar.',
+        'woningen in Warande zonder aansluiting op het warmtenet betalen vanaf 2027 geen vastrecht van €903,53.',
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Hun warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
+    expect(screen.getByText('Warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
     expect(
       screen.getByText(
-        'Op koude, donkere winterdagen gebruiken elektriciteitscentrales extra gas om de stroomproductie op peil te houden.',
+        'en op koude winterdagen gebruiken centrales extra gas voor de stroom die onder andere warmtepompen nodig hebben.',
         { exact: false },
       ),
     ).toBeTruthy()
@@ -276,15 +276,15 @@ describe('language switcher', () => {
     expect(screen.getByText('Unequal:')).toBeTruthy()
     expect(
       screen.getByText(
-        'homes in Warande that are not connected to the heat network from 2027 pay no €903.53 yearly fixed charge.',
+        'homes in Warande without a heat-network connection pay no €903.53 fixed charge from 2027.',
       ),
     ).toBeTruthy()
     expect(
-      screen.getByText('Their heat pumps do raise the chance of grid congestion', { exact: false }),
+      screen.getByText('Heat pumps do raise the risk of grid congestion', { exact: false }),
     ).toBeTruthy()
     expect(
       screen.getByText(
-        'On cold, dark winter days, power plants use extra gas to keep electricity production up.',
+        'and on cold winter days power plants use extra gas for the electricity that heat pumps, among others, need.',
         { exact: false },
       ),
     ).toBeTruthy()

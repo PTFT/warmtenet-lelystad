@@ -387,15 +387,15 @@ export const nl: Messages = {
         lead: 'Ongelijk:',
         segments: [
           {
-            text: `woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van ${fixedCharge} per jaar.`,
+            text: `woningen in Warande zonder aansluiting op het warmtenet betalen vanaf 2027 geen vastrecht van ${fixedCharge}.`,
             cite: 'acm',
           },
           {
-            text: ' Hun warmtepompen verhogen wel de kans op netcongestie',
+            text: ' Warmtepompen verhogen wel de kans op netcongestie',
             cite: 'netbeheer',
           },
           {
-            text: '. Op koude, donkere winterdagen gebruiken elektriciteitscentrales extra gas om de stroomproductie op peil te houden.',
+            text: ', en op koude winterdagen gebruiken centrales extra gas voor de stroom die onder andere warmtepompen nodig hebben.',
             cite: 'gasunie',
           },
         ],
@@ -819,15 +819,15 @@ export const en: Messages = {
         lead: 'Unequal:',
         segments: [
           {
-            text: `homes in Warande that are not connected to the heat network from 2027 pay no ${fixedCharge} yearly fixed charge.`,
+            text: `homes in Warande without a heat-network connection pay no ${fixedCharge} fixed charge from 2027.`,
             cite: 'acm',
           },
           {
-            text: ' Their heat pumps do raise the chance of grid congestion',
+            text: ' Heat pumps do raise the risk of grid congestion',
             cite: 'netbeheer',
           },
           {
-            text: '. On cold, dark winter days, power plants use extra gas to keep electricity production up.',
+            text: ', and on cold winter days power plants use extra gas for the electricity that heat pumps, among others, need.',
             cite: 'gasunie',
           },
         ],
