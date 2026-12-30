@@ -544,7 +544,7 @@ export const nl: Messages = {
     title: 'Aandeel aardgas per warmtenet',
     summary: 'Warande gebruikt weinig gas, maar betaalt hetzelfde GJ-tarief als een gasgestookt net.',
     lede: (tariff) =>
-      `Eén landelijk tarief van ${tariff} per GJ, ongeacht centrale of brandstof. Warande (0–4% aardgas, 96% lokale biomassa) betaalt daardoor hetzelfde per GJ als Zeewolde Polderwijk (100% aardgas).`,
+      `Eén landelijk tarief van ${tariff} per GJ, ongeacht centrale of brandstof. Warande (0–4% aardgas, 96% lokale biomassa) betaalt daardoor hetzelfde per GJ als een warmtenet dat 100% op aardgas draait, zoals Zeewolde Polderwijk.`,
     naturalGas: 'aardgas',
     sales: (gj) => `${gj} GJ afzet`,
     weighted: 'Gewogen gemiddelde',
@@ -955,7 +955,7 @@ export const en: Messages = {
     title: 'Natural gas share per heat network',
     summary: 'Warande uses little gas, but pays the same GJ rate as a gas-fired network.',
     lede: (tariff) =>
-      `One national rate of ${tariff} per GJ, regardless of plant or fuel. Warande (0–4% natural gas, 96% local biomass) therefore pays the same per GJ as Zeewolde Polderwijk (100% natural gas).`,
+      `One national rate of ${tariff} per GJ, regardless of plant or fuel. Warande (0–4% natural gas, 96% local biomass) therefore pays the same per GJ as a heat network running 100% on natural gas, such as Zeewolde Polderwijk.`,
     naturalGas: 'natural gas',
     sales: (gj) => `${gj} GJ sales`,
     weighted: 'Weighted average',
