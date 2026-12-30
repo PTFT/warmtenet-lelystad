@@ -82,7 +82,7 @@ describe('language switcher', () => {
     expect(screen.getByText('Warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
     expect(
       screen.getByText(
-        'en op koude winterdagen gebruiken centrales extra gas voor de stroom die onder andere warmtepompen nodig hebben.',
+        'en op koude winterdagen gebruiken centrales extra gas, ook voor de stroom van warmtepompen.',
         { exact: false },
       ),
     ).toBeTruthy()
@@ -284,7 +284,7 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(
       screen.getByText(
-        'and on cold winter days power plants use extra gas for the electricity that heat pumps, among others, need.',
+        'and on cold winter days power plants use extra gas, including for the electricity heat pumps need.',
         { exact: false },
       ),
     ).toBeTruthy()

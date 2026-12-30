@@ -395,7 +395,7 @@ export const nl: Messages = {
             cite: 'netbeheer',
           },
           {
-            text: ', en op koude winterdagen gebruiken centrales extra gas voor de stroom die onder andere warmtepompen nodig hebben.',
+            text: ', en op koude winterdagen gebruiken centrales extra gas, ook voor de stroom van warmtepompen.',
             cite: 'gasunie',
           },
         ],
@@ -827,7 +827,7 @@ export const en: Messages = {
             cite: 'netbeheer',
           },
           {
-            text: ', and on cold winter days power plants use extra gas for the electricity that heat pumps, among others, need.',
+            text: ', and on cold winter days power plants use extra gas, including for the electricity heat pumps need.',
             cite: 'gasunie',
           },
         ],
