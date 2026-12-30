@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { ennatuurlijkNetworks2025 } from '../src/data/ennatuurlijkNetworks2025.ts'
 import {
+  networksOnGasBoilerOnly,
   networksWithGasAtLeast,
   networksWithGasAtMost,
   weightedAverageGasPct,
@@ -84,5 +85,28 @@ describe('warmte-etiketten 2025', () => {
     assert.equal(formatNl(weightedAverageGasPct(ennatuurlijkNetworks2025), 1), '44,1')
     assert.equal(networksWithGasAtLeast(ennatuurlijkNetworks2025, 50), 46)
     assert.equal(networksWithGasAtMost(ennatuurlijkNetworks2025, 10), 11)
+  })
+
+  it('noemt de 14 netten met 100% aardgasketel, grootste afzet eerst', () => {
+    const boilerOnly = networksOnGasBoilerOnly(ennatuurlijkNetworks2025)
+    assert.deepEqual(
+      boilerOnly.map((row) => [row.naam, row.afzetGj, row.aardgasketelPct, row.aardgasWkkPct]),
+      [
+        ['Zeewolde Polderwijk', 51758, 100, 0],
+        ['Leeuwarden Zuidlanden', 20037, 100, 0],
+        ['Heerlen Parc Imstenrade', 6806, 100, 0],
+        ['Deventer Boreel Kazerne', 5930, 100, 0],
+        ['Boxtel Centrum', 3386, 100, 0],
+        ['Hoek van Holland Waterwegcentrum', 3066, 100, 0],
+        ['Hengelo Groothuis', 1770, 100, 0],
+        ['Deventer Ieder1', 1742, 100, 0],
+        ['Hengelo Slangenbeek', 1520, 100, 0],
+        ['Hengelo Thiemsland', 1462, 100, 0],
+        ['Emmen Landschapslaan', 1291, 100, 0],
+        ['Zwolle Smienthof', 850, 100, 0],
+        ['Enschede Helios', 596, 100, 0],
+        ['Deventer Bastion', 429, 100, 0],
+      ],
+    )
   })
 })

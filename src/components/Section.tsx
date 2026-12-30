@@ -51,7 +51,7 @@ export function Section({
           <div>
             <h2 id={`${id}-title`}>{title}</h2>
             {summary ? <p className="chapter-summary">{summary}</p> : null}
-            {lede ? <p className="lede">{lede}</p> : null}
+            {typeof lede === 'string' ? <p className="lede">{lede}</p> : lede}
           </div>
         </div>
         {collapsible && narrow ? (
