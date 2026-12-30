@@ -39,7 +39,7 @@ describe('calculator house-type cards', () => {
     localStorage.clear()
   })
 
-  it('starts at 30 GJ with no house card selected', () => {
+  it('starts at 35 GJ with no house card selected', () => {
     renderApp()
 
     expect(usageSlider()).toHaveProperty('value', String(usageBounds.defaultGj))

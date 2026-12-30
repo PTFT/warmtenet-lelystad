@@ -84,7 +84,7 @@ export const usageBounds = {
   min: 5,
   max: 55,
   step: 0.1,
-  defaultGj: 30,
+  defaultGj: 35,
 } as const
 
 /** Average yearly district-heat use by house type. Keuze.nl, 4 December 2026. */

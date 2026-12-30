@@ -54,7 +54,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
     expect(
       screen.getByText(
-        nl.hero.deck('€40,97', '€59,31', '+45%', 30, '€626', '€2.057', '€2.683'),
+        nl.hero.deck('€40,97', '€59,31', '+45%', 35, '€718', '€2.262', '€2.979'),
       ),
     ).toBeTruthy()
     expect(screen.getByText(nl.brandName)).toBeTruthy()
@@ -75,7 +75,7 @@ describe('language switcher', () => {
       'Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad.',
     )
     expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
-    expect(screen.getByRole('slider', { name: nl.calc.usageAria })).toHaveProperty('value', '30')
+    expect(screen.getByRole('slider', { name: nl.calc.usageAria })).toHaveProperty('value', '35')
     expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
     expect(screen.queryByRole('button', { name: '30 GJ' })).toBeNull()
     await userEvent.setup().click(screen.getByRole('button', { name: nl.showCalculation }))
@@ -232,7 +232,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
     expect(
       screen.getByText(
-        en.hero.deck('€40.97', '€59.31', '+45%', 30, '€626', '€2,057', '€2,683'),
+        en.hero.deck('€40.97', '€59.31', '+45%', 35, '€718', '€2,262', '€2,979'),
       ),
     ).toBeTruthy()
     expect(screen.getByText(en.brandName)).toBeTruthy()
