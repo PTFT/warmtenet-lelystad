@@ -364,7 +364,7 @@ export const nl: Messages = {
       },
       {
         lead: 'Minder netcongestie:',
-        text: 'dankzij de biomassacentrale hebben woningen geen stroomvretende warmtepomp nodig.',
+        text: 'dankzij de biomassacentrale hebben woningen geen stroomvretende warmtepompen nodig.',
       },
       {
         lead: 'Tegenstrijdig:',
@@ -775,7 +775,7 @@ export const en: Messages = {
       },
       {
         lead: 'Less grid congestion:',
-        text: "thanks to the biomass plant, homes don't need an electricity-hungry heat pump.",
+        text: "thanks to the biomass plant, homes don't need electricity-hungry heat pumps.",
       },
       {
         lead: 'Contradictory:',
