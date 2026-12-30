@@ -101,25 +101,11 @@ main:focus {
 }
 
 .section {
-  --section-pad-top: 3.25rem;
+  --section-pad-top: 1.5rem;
+  --section-pad-bottom: 12.5rem;
   position: relative;
-  padding: var(--section-pad-top) 0 1rem;
+  padding: var(--section-pad-top) 0 var(--section-pad-bottom);
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
-}
-
-.section + .section {
-  --section-pad-top: 14rem;
-}
-
-.section + .section::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--section-pad-top) / 2);
-  left: 50%;
-  width: 40%;
-  height: 1px;
-  background: #a5d6a7;
-  transform: translate(-50%, -50%);
 }
 
 .section:nth-of-type(even) {
@@ -1733,6 +1719,10 @@ tbody th {
 }
 
 @media (max-width: 799px) {
+  .section {
+    scroll-margin-top: 7.5rem;
+  }
+
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1804,12 +1794,8 @@ tbody th {
 
 @media (min-width: 1040px) {
   .section {
-    --section-pad-top: 4rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .section + .section {
-    --section-pad-top: 18.75rem;
+    --section-pad-top: 2.5rem;
+    --section-pad-bottom: 16.25rem;
   }
 
   .metrics {

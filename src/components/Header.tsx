@@ -30,7 +30,8 @@ export function Header() {
 
   useEffect(() => {
     const updateCurrent = () => {
-      const marker = 96
+      const header = document.querySelector('.site-header')
+      const marker = (header?.getBoundingClientRect().bottom ?? 96) + 16
       let active: string = chapters[0].id
       let sawLayout = false
       for (const chapter of chapters) {
