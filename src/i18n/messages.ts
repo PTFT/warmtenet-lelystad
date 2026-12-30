@@ -53,6 +53,7 @@ export type Messages = {
       year2026: string,
       year2027: string,
     ) => string
+    pointsHeading: string
     points: (vat: number) => { lead: string; text: string; cite?: string }[]
     chipGj: (change: string) => string
     chipBiomass: (share: number) => string
@@ -351,6 +352,7 @@ export const nl: Messages = {
     title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
+    pointsHeading: 'Wat je moet weten',
     points: (vat) => [
       {
         lead: 'Monopolie:',
@@ -362,7 +364,7 @@ export const nl: Messages = {
       },
       {
         lead: 'Minder netcongestie:',
-        text: 'dankzij de biomassacentrale hebben woningen geen stroomvretende warmtepomp nodig.',
+        text: 'dankzij de biomassacentrale hebben woningen geen stroomvretende warmtepompen nodig.',
       },
       {
         lead: 'Tegenstrijdig:',
@@ -542,7 +544,7 @@ export const nl: Messages = {
     title: 'Aandeel aardgas per warmtenet',
     summary: 'Warande gebruikt weinig gas, maar betaalt hetzelfde GJ-tarief als een gasgestookt net.',
     lede: (tariff) =>
-      `Eén landelijk tarief van ${tariff} per GJ, ongeacht centrale of brandstof. Warande (0–4% aardgas, 96% lokale biomassa) betaalt daardoor hetzelfde per GJ als Zeewolde Polderwijk (100% aardgas).`,
+      `Eén landelijk tarief van ${tariff} per GJ, ongeacht centrale of brandstof. Warande (0–4% aardgas, 96% lokale biomassa) betaalt daardoor hetzelfde per GJ als een warmtenet op aardgas. 40 van de 69 warmtenetten van Ennatuurlijk draaien nu voor 100% op aardgas, zoals Zeewolde Polderwijk.`,
     naturalGas: 'aardgas',
     sales: (gj) => `${gj} GJ afzet`,
     weighted: 'Gewogen gemiddelde',
@@ -761,6 +763,7 @@ export const en: Messages = {
     title: 'Your heating bill rises sharply in 2027. Is that fair?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
+    pointsHeading: 'What you need to know',
     points: (vat) => [
       {
         lead: 'Monopoly:',
@@ -772,7 +775,7 @@ export const en: Messages = {
       },
       {
         lead: 'Less grid congestion:',
-        text: "thanks to the biomass plant, homes don't need an electricity-hungry heat pump.",
+        text: "thanks to the biomass plant, homes don't need electricity-hungry heat pumps.",
       },
       {
         lead: 'Contradictory:',
@@ -952,7 +955,7 @@ export const en: Messages = {
     title: 'Natural gas share per heat network',
     summary: 'Warande uses little gas, but pays the same GJ rate as a gas-fired network.',
     lede: (tariff) =>
-      `One national rate of ${tariff} per GJ, regardless of plant or fuel. Warande (0–4% natural gas, 96% local biomass) therefore pays the same per GJ as Zeewolde Polderwijk (100% natural gas).`,
+      `One national rate of ${tariff} per GJ, regardless of plant or fuel. Warande (0–4% natural gas, 96% local biomass) therefore pays the same per GJ as a heat network on natural gas. 40 of Ennatuurlijk's 69 heat networks now run 100% on natural gas, such as Zeewolde Polderwijk.`,
     naturalGas: 'natural gas',
     sales: (gj) => `${gj} GJ sales`,
     weighted: 'Weighted average',

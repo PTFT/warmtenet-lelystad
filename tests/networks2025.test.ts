@@ -85,4 +85,17 @@ describe('warmte-etiketten 2025', () => {
     assert.equal(networksWithGasAtLeast(ennatuurlijkNetworks2025, 50), 46)
     assert.equal(networksWithGasAtMost(ennatuurlijkNetworks2025, 10), 11)
   })
+
+  it('telt 40 van de 69 netten met aardgasketel plus aardgas-wkk op 100%', () => {
+    const fullGas = ennatuurlijkNetworks2025.filter(
+      (row) => row.aardgasketelPct + row.aardgasWkkPct === 100,
+    )
+    assert.equal(ennatuurlijkNetworks2025.length, 69)
+    assert.equal(fullGas.length, 40)
+    assert.equal(fullGas.every((row) => row.totaalGasPct === 100), true)
+    assert.equal(
+      fullGas.some((row) => row.naam === 'Zeewolde Polderwijk'),
+      true,
+    )
+  })
 })

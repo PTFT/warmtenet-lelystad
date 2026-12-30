@@ -247,11 +247,16 @@ h3 {
   margin: 1.5rem 0 0;
 }
 
+.hero-points-heading {
+  margin: 0.7rem 0 0.28rem;
+  font-size: 1.05rem;
+}
+
 .hero-points {
   display: grid;
   gap: 0.32rem;
   max-width: 62ch;
-  margin: 0.7rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

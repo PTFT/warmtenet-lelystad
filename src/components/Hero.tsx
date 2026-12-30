@@ -42,6 +42,7 @@ export function Hero() {
             euroWholeFromCents(example.year2027, locale),
           )}
         </p>
+        <h2 className="hero-points-heading">{messages.hero.pointsHeading}</h2>
         <ul className="hero-points">
           {messages.hero.points(costStack.vat).map((point) => (
             <li key={point.lead}>

@@ -10,6 +10,7 @@ import { money, sources } from '../figures.ts'
 import { euroFromCents, formatNumber } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
+import { SourceCite } from './SourceCite.tsx'
 
 type SortMode = 'gas-desc' | 'gas-asc' | 'afzet-desc'
 type ViewMode = 'compact' | 'all'
@@ -78,7 +79,17 @@ export function GasChart() {
       index="06"
       title={messages.gas.title}
       summary={messages.gas.summary}
-      lede={messages.gas.lede(euroFromCents(money.gj2027, locale))}
+      lede={
+        <p className="lede">
+          {messages.gas.lede(euroFromCents(money.gj2027, locale))}
+          {etiket ? (
+            <>
+              {' '}
+              <SourceCite href={etiket.href} />
+            </>
+          ) : null}
+        </p>
+      }
       collapsible
       art="gas-per-warmtenet"
     >
