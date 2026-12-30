@@ -101,10 +101,8 @@ main:focus {
 }
 
 .section {
-  --section-pad-top: 1.5rem;
-  --section-pad-bottom: 12.5rem;
   position: relative;
-  padding: var(--section-pad-top) 0 var(--section-pad-bottom);
+  padding: 0;
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
@@ -873,6 +871,7 @@ h3 {
 
 .next-chapter {
   margin-top: 0.75rem;
+  margin-bottom: 0;
 }
 
 .calc-breakdown.is-shut,
@@ -1793,11 +1792,6 @@ tbody th {
 }
 
 @media (min-width: 1040px) {
-  .section {
-    --section-pad-top: 2.5rem;
-    --section-pad-bottom: 16.25rem;
-  }
-
   .metrics {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
