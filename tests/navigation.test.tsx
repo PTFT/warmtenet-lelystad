@@ -89,20 +89,13 @@ describe('sequential reading and progressive disclosure', () => {
 
     expect(document.getElementById(sourceAnchorId(6))).toBeTruthy()
     expect(document.getElementById(sourceAnchorId(7))?.hidden).toBe(true)
-    expect(
-      screen.queryByRole('link', {
-        name: /Keuze\.nl – Stadsverwarming kosten 2027/,
-      }),
-    ).toBeNull()
 
     await user.click(screen.getByRole('button', { name: nl.showAllSources(sources.length) }))
 
     expect(document.getElementById(sourceAnchorId(7))?.hidden).toBe(false)
     expect(
-      screen.getByRole('link', {
-        name: /Keuze\.nl – Stadsverwarming kosten 2027/,
-      }),
-    ).toBeTruthy()
+      document.querySelector(`#${sourceAnchorId(7)} a.ext`)?.textContent,
+    ).toMatch(/Keuze\.nl – Stadsverwarming kosten 2027/)
     expect(screen.getByRole('button', { name: nl.showFewerSources })).toBeTruthy()
   })
 

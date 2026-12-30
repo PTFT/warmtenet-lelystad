@@ -1,6 +1,14 @@
 import { useId, useState } from 'react'
 import { breakdown, snapToStep } from '../calc.ts'
-import { costBounds, money, suppliers, usageBounds } from '../figures.ts'
+import {
+  costBounds,
+  houseTypes,
+  keuzeCitationHref,
+  money,
+  suppliers,
+  usageBounds,
+  type HouseTypeId,
+} from '../figures.ts'
 import {
   euroFromCents,
   euroWholeFromCents,
@@ -11,36 +19,45 @@ import {
   signedEuroWholeFromCents,
 } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
+import { HouseIcon } from './HouseIcons.tsx'
 import { NextChapter } from './NextChapter.tsx'
+import { SourceCite } from './SourceCite.tsx'
 
 export function Calculator() {
   const { locale, messages } = useLanguage()
   const usageId = useId()
   const rateId = useId()
   const [gj, setGj] = useState<number>(usageBounds.defaultGj)
-  const [gjDraft, setGjDraft] = useState(String(usageBounds.defaultGj))
+  const [gjDraft, setGjDraft] = useState(formatGj(usageBounds.defaultGj, locale))
   const [rate, setRate] = useState<number>(costBounds.defaultEuro)
   const [rateDraft, setRateDraft] = useState(formatInput(costBounds.defaultEuro, costBounds.step))
   const [draftLocale, setDraftLocale] = useState(locale)
   const [showCalculation, setShowCalculation] = useState(false)
+  const [selectedHouse, setSelectedHouse] = useState<HouseTypeId | null>(null)
 
   const result = breakdown(gj, Math.round(rate * 100))
   const maxBar = Math.max(result.year2026, result.year2027, result.costBased)
+  const gjLabel = formatGj(gj, locale)
 
   if (draftLocale !== locale) {
     setDraftLocale(locale)
+    setGjDraft(formatGj(gj, locale))
     setRateDraft(formatInput(rate, costBounds.step, locale))
   }
 
   function commitGj(raw: string, snapOnBlur: boolean) {
     const parsed = parseNl(raw)
     if (parsed === null || (!snapOnBlur && (parsed < usageBounds.min || parsed > usageBounds.max))) {
-      setGjDraft(snapOnBlur ? String(gj) : raw)
+      setGjDraft(snapOnBlur ? formatGj(gj, locale) : raw)
       return
     }
     const next = snapToStep(parsed, usageBounds.min, usageBounds.max, usageBounds.step)
     setGj(next)
-    setGjDraft(snapOnBlur ? String(next) : raw)
+    setSelectedHouse((current) => {
+      const house = houseTypes.find((item) => item.id === current)
+      return house && house.gj === next ? current : null
+    })
+    setGjDraft(snapOnBlur ? formatGj(next, locale) : raw)
   }
 
   function commitRate(raw: string, snapOnBlur: boolean) {
@@ -54,9 +71,11 @@ export function Calculator() {
     setRateDraft(snapOnBlur ? formatInput(next, costBounds.step, locale) : raw)
   }
 
-  function setUsage(next: number) {
-    setGj(next)
-    setGjDraft(String(next))
+  function setUsage(next: number, house: HouseTypeId | null = null) {
+    const snapped = snapToStep(next, usageBounds.min, usageBounds.max, usageBounds.step)
+    setGj(snapped)
+    setGjDraft(formatGj(snapped, locale))
+    setSelectedHouse(house)
   }
 
   function setCost(next: number) {
@@ -144,7 +163,7 @@ export function Calculator() {
                 step={usageBounds.step}
                 value={gj}
                 aria-label={messages.calc.usageAria}
-                aria-valuetext={messages.calc.usageValue(gj)}
+                aria-valuetext={messages.calc.usageValue(gjLabel)}
                 onChange={(event) => setUsage(Number(event.target.value))}
               />
               <div className="range-scale">
@@ -154,17 +173,45 @@ export function Calculator() {
               <p className="hint" id={`${usageId}-hint`}>
                 {messages.calc.usageHint(usageBounds.min, usageBounds.max, usageBounds.defaultGj)}
               </p>
-              <div className="presets" role="group" aria-label={messages.calc.presets}>
-                {[10, 22, 30, 40].map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    aria-pressed={gj === preset}
-                    onClick={() => setUsage(preset)}
-                  >
-                    {preset} GJ
-                  </button>
-                ))}
+              <div className="house-picker">
+                <div className="house-picker-head">
+                  <p className="house-picker-title" id={`${usageId}-houses`}>
+                    {messages.calc.housePicker}
+                  </p>
+                  <p className="house-picker-status">
+                    {selectedHouse
+                      ? messages.calc.houses[selectedHouse]
+                      : messages.calc.customUsage}
+                  </p>
+                </div>
+                <div
+                  className="house-cards"
+                  role="group"
+                  aria-labelledby={`${usageId}-houses`}
+                >
+                  {houseTypes.map((house) => {
+                    const name = messages.calc.houses[house.id]
+                    const usage = messages.calc.houseUsage(formatGj(house.gj, locale))
+                    return (
+                      <button
+                        key={house.id}
+                        className="house-card"
+                        type="button"
+                        aria-pressed={selectedHouse === house.id}
+                        aria-label={messages.calc.houseCardAria(name, usage)}
+                        onClick={() => setUsage(house.gj, house.id)}
+                      >
+                        <HouseIcon type={house.id} />
+                        <span className="house-card-name">{name}</span>
+                        <span className="house-card-gj">{usage}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+                <p className="hint house-picker-hint">
+                  {messages.calc.houseWarandeNote} {messages.calc.housePickerHint}{' '}
+                  <SourceCite href={keuzeCitationHref} />
+                </p>
               </div>
             </div>
           </form>
@@ -235,14 +282,14 @@ export function Calculator() {
               <dt>{messages.calc.year2026}</dt>
               <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
               <dd className="formula">
-                {gj} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
+                {gjLabel} × {euroFromCents(money.gj2026, locale)} + {euroFromCents(money.fixed2026, locale)}
               </dd>
             </div>
             <div>
               <dt>{messages.calc.year2027}</dt>
               <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
               <dd className="formula">
-                {gj} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
+                {gjLabel} × {euroFromCents(money.gj2027, locale)} + {euroFromCents(money.fixed2027, locale)}
               </dd>
             </div>
             <div>
@@ -270,13 +317,13 @@ export function Calculator() {
               )}
             </p>
             <p className="formula">
-              {gj} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
+              {gjLabel} × {euroFromCents(result.rateCents, locale)} + {euroFromCents(money.fixed2027, locale)}
             </p>
             <p>
               {messages.calc.gapBody(
                 euroFromCents(result.gasGap, locale),
                 euroFromCents(result.perGjGap, locale),
-                gj,
+                gjLabel,
               )}
             </p>
           </div>
@@ -304,6 +351,10 @@ export function Calculator() {
       </div>
     </section>
   )
+}
+
+function formatGj(gj: number, locale: 'nl' | 'en'): string {
+  return formatInput(gj, usageBounds.step, locale)
 }
 
 function Bar({

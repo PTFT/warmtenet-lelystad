@@ -54,15 +54,38 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
     expect(
       screen.getByText(
-        nl.hero.deck('€40,97', '€59,31', '+45%', 30, '€626', '€2.057', '€2.683'),
+        nl.hero.deck('€40,97', '€59,31', '+45%', 35, '€718', '€2.262', '€2.979'),
       ),
     ).toBeTruthy()
     expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
-    expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
-    expect(screen.getByRole('button', { name: '30 GJ' }).getAttribute('aria-pressed')).toBe(
-      'true',
+    expect(
+      screen.getAllByText(
+        'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
+        { exact: false },
+      ),
+    ).toHaveLength(2)
+    expect(screen.getByText('Monopolie:')).toBeTruthy()
+    expect(
+      screen.getByText('bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
+    ).toBeTruthy()
+    expect(nl.footer.body).not.toContain('Monopolie:')
+    expect(screen.getByText(nl.footer.body)).toBeTruthy()
+    expect(
+      nl.footer.body.startsWith(
+        'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
+      ),
+    ).toBe(true)
+    expect(nl.footer.body).toContain(
+      'Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad.',
     )
+    expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
+    expect(screen.getByRole('slider', { name: nl.calc.usageAria })).toHaveProperty('value', '35')
+    expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: '30 GJ' })).toBeNull()
     await userEvent.setup().click(screen.getByRole('button', { name: nl.showCalculation }))
     expect(screen.getByText(nl.calc.rateLabel)).toBeTruthy()
     expect(screen.getByRole('slider', { name: nl.calc.rateAria })).toBeTruthy()
@@ -217,11 +240,34 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
     expect(
       screen.getByText(
-        en.hero.deck('€40.97', '€59.31', '+45%', 30, '€626', '€2,057', '€2,683'),
+        en.hero.deck('€40.97', '€59.31', '+45%', 35, '€718', '€2,262', '€2,979'),
       ),
     ).toBeTruthy()
     expect(screen.getByText(en.brandName)).toBeTruthy()
     expect(screen.getByText(en.independenceMark)).toBeTruthy()
+    expect(
+      screen.getAllByText(
+        'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
+        { exact: false },
+      ),
+    ).toHaveLength(2)
+    expect(screen.getByText('Monopoly:')).toBeTruthy()
+    expect(
+      screen.getByText('residents are required to be connected and cannot switch to another supplier.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),
+    ).toBeTruthy()
+    expect(en.footer.body).not.toContain('Monopoly:')
+    expect(screen.getByText(en.footer.body)).toBeTruthy()
+    expect(
+      en.footer.body.startsWith(
+        'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
+      ),
+    ).toBe(true)
+    expect(en.footer.body).toContain(
+      'Based on public sources; not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad.',
+    )
     expect(screen.getByRole('heading', { name: en.calc.title })).toBeTruthy()
     await user.click(screen.getByRole('button', { name: en.showCalculation }))
     expect(screen.getByText(en.calc.rateLabel)).toBeTruthy()

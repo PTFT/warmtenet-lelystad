@@ -30,7 +30,11 @@ export function Header() {
 
   useEffect(() => {
     const updateCurrent = () => {
-      const marker = 96
+      const header = document.querySelector('.site-header')
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 96
+      const section = document.querySelector('.section')
+      const landed = section ? Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0 : 0
+      const marker = Math.max(headerBottom + 16, landed + 8)
       let active: string = chapters[0].id
       let sawLayout = false
       for (const chapter of chapters) {

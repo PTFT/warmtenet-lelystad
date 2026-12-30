@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from '../src/App.tsx'
 import { chapters } from '../src/chapters.ts'
 import {
+  acmMaximumCitationHref,
   radioLelystadPvvCitationHref,
   radioLelystadWarandeCitationHref,
   sourceAnchorId,
@@ -50,6 +51,14 @@ describe('why-first page structure', () => {
     expect(screen.getByText(nl.hero.chipBiomass(96))).toBeTruthy()
     expect(screen.getByText(nl.hero.chipSameRate)).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.bridge.title(96) })).toBeTruthy()
+    expect(screen.getByText(nl.bridge.answers[0].text)).toBeTruthy()
+    expect(screen.getByText(nl.faq.items[0].paragraphs[0])).toBeTruthy()
+    const acm = sourceNumber(acmMaximumCitationHref)
+    expect(
+      screen.getAllByRole('link', {
+        name: nl.sources.cite(acm, nl.sources.titles[acmMaximumCitationHref]),
+      }).length,
+    ).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: nl.closing.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: nl.closing.share })).toBeTruthy()
     expect(document.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
@@ -67,6 +76,8 @@ describe('why-first page structure', () => {
       '#rekentool',
     )
     expect(screen.getByRole('heading', { name: en.bridge.title(96) })).toBeTruthy()
+    expect(screen.getByText(en.bridge.answers[0].text)).toBeTruthy()
+    expect(screen.getByText(en.faq.items[0].paragraphs[0])).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.closing.title })).toBeTruthy()
     expect(screen.getByText(en.tariffs.summary)).toBeTruthy()
   })

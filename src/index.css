@@ -101,7 +101,8 @@ main:focus {
 }
 
 .section {
-  padding: 4rem 0;
+  position: relative;
+  padding: 0;
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
@@ -123,8 +124,12 @@ main:focus {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.35rem 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   max-width: 42rem;
+}
+
+.section-head h2 {
+  margin-bottom: 0.32rem;
 }
 
 .section-head .section-index {
@@ -225,8 +230,10 @@ h3 {
   border: 0;
   background: transparent;
   color: var(--leaf-dark);
-  padding-inline: 0;
+  padding: 0;
   min-height: auto;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .btn-next:hover {
@@ -238,6 +245,39 @@ h3 {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin: 1.5rem 0 0;
+}
+
+.hero-points {
+  display: grid;
+  gap: 0.32rem;
+  max-width: 62ch;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-points li {
+  position: relative;
+  padding-left: 0.95rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.hero-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.52em;
+  left: 0;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+
+.hero-points strong {
+  color: var(--leaf-dark);
+  font-weight: 700;
 }
 
 .hero-chips {
@@ -259,13 +299,29 @@ h3 {
 }
 
 .chapter-summary {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.28rem;
   font-weight: 700;
   max-width: 62ch;
 }
 
+.chapter-art {
+  margin: 0 0 0.45rem;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7f9f7;
+}
+
+.chapter-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 5.75rem;
+}
+
 .chapter-details-toggle {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
 }
 
 .chapter-details.is-shut,
@@ -554,11 +610,117 @@ h3 {
 .calc {
   display: grid;
   gap: 1.75rem;
+  min-width: 0;
+}
+
+.calc > * {
+  min-width: 0;
+}
+
+.house-picker {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.85rem;
+}
+
+.house-picker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.house-picker-title,
+.house-picker-status {
+  margin: 0;
+}
+
+.house-picker-title {
+  font-weight: 600;
+}
+
+.house-picker-status {
+  color: var(--leaf-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.house-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-width: 100%;
+  overflow: visible;
+  padding: 0.15rem 0 0.2rem;
+}
+
+.house-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.42rem 0.28rem 0.48rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.house-card:hover {
+  border-color: var(--leaf-light);
+  background: var(--leaf-soft);
+}
+
+.house-card[aria-pressed="true"] {
+  background: var(--leaf-soft);
+  border-color: var(--leaf-dark);
+  box-shadow: inset 0 0 0 1px var(--leaf-dark);
+}
+
+.house-icon {
+  display: block;
+  width: 100%;
+  max-width: 4.4rem;
+  height: auto;
+}
+
+.house-card-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.house-card-gj {
+  color: var(--leaf-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.house-picker-hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 .calc-controls {
   display: grid;
   gap: 1.5rem;
+  min-width: 0;
+}
+
+.calc-controls > *,
+.calc-controls .field {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .calc-results {
@@ -632,33 +794,11 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.75rem;
-}
-
-.presets button,
 .faq button,
 .gas-sort button,
 .gas-view {
   font: inherit;
   cursor: pointer;
-}
-
-.presets button {
-  border: 1px solid var(--line);
-  background: var(--canvas);
-  color: var(--ink);
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-}
-
-.presets button[aria-pressed="true"] {
-  background: var(--leaf-soft);
-  border-color: var(--leaf-light);
-  color: var(--leaf-dark);
 }
 
 .callout {
@@ -760,6 +900,11 @@ h3 {
 .sources-toggle,
 .next-chapter {
   margin: 1.35rem 0 0;
+}
+
+.next-chapter {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
 }
 
 .calc-breakdown.is-shut,
@@ -1594,7 +1739,22 @@ tbody th {
   }
 }
 
+@media (max-width: 480px) {
+  .chapter-art {
+    margin-bottom: 0.35rem;
+    border-radius: 8px;
+  }
+
+  .chapter-art svg {
+    max-height: 4.75rem;
+  }
+}
+
 @media (max-width: 799px) {
+  .section {
+    scroll-margin-top: 7.5rem;
+  }
+
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1615,6 +1775,28 @@ tbody th {
 @media (min-width: 800px) {
   .gas-summary {
     grid-template-columns: 1.15fr 1fr 1fr;
+  }
+
+  .house-cards {
+    gap: 0.55rem;
+  }
+
+  .house-card {
+    gap: 0.28rem;
+    padding: 0.55rem 0.4rem 0.6rem;
+  }
+
+  .house-icon {
+    max-width: 5.6rem;
+  }
+
+  .house-card-name {
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+
+  .house-card-gj {
+    font-size: 0.82rem;
   }
 }
 
@@ -1643,10 +1825,6 @@ tbody th {
 }
 
 @media (min-width: 1040px) {
-  .section {
-    padding: 5.5rem 0;
-  }
-
   .metrics {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1743,6 +1921,7 @@ tbody th {
 @media (forced-colors: active) {
   .metric,
   .calc-results,
+  .house-card,
   .callout,
   .table-wrap,
   .steps li,
@@ -1772,7 +1951,7 @@ tbody th {
   .scroll-progress,
   .hero-cta,
   .slider,
-  .presets,
+  .house-picker,
   .next-chapter,
   .calc-toggle,
   .sources-toggle {

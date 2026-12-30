@@ -82,10 +82,21 @@ export const suppliers = [
 
 export const usageBounds = {
   min: 5,
-  max: 50,
-  step: 1,
-  defaultGj: 30,
+  max: 55,
+  step: 0.1,
+  defaultGj: 35,
 } as const
+
+/** Average yearly district-heat use by house type. Keuze.nl, 4 December 2026. */
+export const houseTypes = [
+  { id: 'flat', gj: 24.5 },
+  { id: 'terrace', gj: 30.5 },
+  { id: 'corner', gj: 36.5 },
+  { id: 'semi', gj: 40.9 },
+  { id: 'detached', gj: 51 },
+] as const
+
+export type HouseTypeId = (typeof houseTypes)[number]['id']
 
 export const costBounds = {
   min: 25,
@@ -178,7 +189,7 @@ export const sources = [
     href: 'https://nos.nl/artikel/2644048-warmtenet-fors-duurder-aantal-bedrijven-voert-maximaal-toegestane-prijs-in',
   },
   {
-    title: 'Keuze.nl – Stadsverwarming kosten 2027',
+    title: 'Keuze.nl – Stadsverwarming kosten 2027 en gemiddeld verbruik per woningtype',
     href: 'https://www.keuze.nl/energie/stadsverwarming-kosten',
   },
   {
@@ -261,11 +272,16 @@ export const destatisCitationHrefs = [
 export const pblCitationHref =
   'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf'
 
+export const acmMaximumCitationHref =
+  'https://www.acm.nl/nl/publicaties/acm-stelt-maximumtarieven-warmte-2027-vast'
+
 export const acmRendementCitationHref =
   'https://www.acm.nl/system/files/documents/rendementsmonitor-warmteleveranciers-2024.pdf'
 
 export const acmCostBasedCitationHref =
   'https://www.acm.nl/nl/publicaties/onderzoek-mogelijk-grote-tariefverschillen-bij-kostengebaseerde-tarieven-voor-warmte'
+
+export const keuzeCitationHref = 'https://www.keuze.nl/energie/stadsverwarming-kosten'
 
 export const radioLelystadPvvCitationHref =
   'https://radiolelystad.nl/pvv-wil-verder-nadenken-over-stadsverwarming-nu-de-tarieven-stijgen'

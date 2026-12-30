@@ -1,6 +1,8 @@
 import { heat } from '../figures.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
+import { ChapterArt } from './ChapterArt.tsx'
 import { NextChapter } from './NextChapter.tsx'
+import { SourceCite } from './SourceCite.tsx'
 
 export function Bridge() {
   const { messages } = useLanguage()
@@ -8,6 +10,7 @@ export function Bridge() {
   return (
     <section className="section" id="prijsvraag" aria-labelledby="prijsvraag-title">
       <div className="wrap">
+        <ChapterArt id="prijsvraag" />
         <div className="section-head">
           <p className="section-index">03</p>
           <div>
@@ -17,7 +20,15 @@ export function Bridge() {
         <ol className="bridge-answers">
           {messages.bridge.answers.map((answer) => (
             <li key={answer.href}>
-              <p>{answer.text}</p>
+              <p>
+                {answer.text}
+                {answer.cite ? (
+                  <>
+                    {' '}
+                    <SourceCite href={answer.cite} />
+                  </>
+                ) : null}
+              </p>
               <a href={answer.href}>{messages.bridge.readMore}</a>
             </li>
           ))}

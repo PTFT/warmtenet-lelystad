@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { breakdown, snapToStep } from '../src/calc.ts'
-import { costBounds, money, tariffRows, usageBounds } from '../src/figures.ts'
+import { costBounds, houseTypes, money, tariffRows, usageBounds } from '../src/figures.ts'
 import {
   changePercent,
   euroFromCents,
@@ -50,29 +50,29 @@ test('published percentage changes round to one decimal', () => {
   }
 })
 
-test('30 GJ matches the default worked example', () => {
-  assert.equal(usageBounds.defaultGj, 30)
+test('35 GJ matches the default worked example', () => {
+  assert.equal(usageBounds.defaultGj, 35)
   const result = breakdown(usageBounds.defaultGj, costBounds.defaultCents)
-  assert.equal(result.year2026, 205700)
-  assert.equal(result.year2027, 268284)
-  assert.equal(result.extraYear, 62584)
-  assert.equal(result.extraMonth, 5215)
-  assert.equal(euroFromCents(result.year2026), '€2.057,00')
-  assert.equal(euroFromCents(result.year2027), '€2.682,84')
-  assert.equal(signedEuroFromCents(result.extraYear), '+€625,84')
-  assert.equal(euroFromCents(result.extraMonth), '€52,15')
-  assert.equal(euroWholeFromCents(result.year2026), '€2.057')
-  assert.equal(euroWholeFromCents(result.year2027), '€2.683')
-  assert.equal(signedEuroWholeFromCents(result.extraYear), '+€626')
-  assert.equal(signedEuroWholeFromCents(result.extraMonth), '+€52')
-  assert.equal(formatPercent(result.extraPercent), '+30,4%')
-  assert.equal(result.costBased, 180354)
-  assert.equal(euroFromCents(result.costBased), '€1.803,54')
-  assert.equal(result.gasGap, 87930)
-  assert.equal(euroFromCents(result.gasGap), '€879,30')
+  assert.equal(result.year2026, 226185)
+  assert.equal(result.year2027, 297939)
+  assert.equal(result.extraYear, 71754)
+  assert.equal(result.extraMonth, 5980)
+  assert.equal(euroFromCents(result.year2026), '€2.261,85')
+  assert.equal(euroFromCents(result.year2027), '€2.979,39')
+  assert.equal(signedEuroFromCents(result.extraYear), '+€717,54')
+  assert.equal(euroFromCents(result.extraMonth), '€59,80')
+  assert.equal(euroWholeFromCents(result.year2026), '€2.262')
+  assert.equal(euroWholeFromCents(result.year2027), '€2.979')
+  assert.equal(signedEuroWholeFromCents(result.extraYear), '+€718')
+  assert.equal(signedEuroWholeFromCents(result.extraMonth), '+€60')
+  assert.equal(formatPercent(result.extraPercent), '+31,7%')
+  assert.equal(result.costBased, 195354)
+  assert.equal(euroFromCents(result.costBased), '€1.953,54')
+  assert.equal(result.gasGap, 102585)
+  assert.equal(euroFromCents(result.gasGap), '€1.025,85')
   assert.equal(result.suppliers[0]?.total, result.year2027)
-  assert.equal(result.suppliers[1]?.total, 264447)
-  assert.equal(result.suppliers[2]?.total, 256800)
+  assert.equal(result.suppliers[1]?.total, 294102)
+  assert.equal(result.suppliers[2]?.total, 285050)
 })
 
 test('22 GJ remains a valid comparison example', () => {
@@ -107,4 +107,23 @@ test('dutch parsing and step snapping', () => {
   assert.equal(snapToStep(90, 5, 50, 1), 50)
   assert.equal(snapToStep(30.24, 25, 35, 0.5), 30)
   assert.equal(snapToStep(30.26, 25, 35, 0.5), 30.5)
+})
+
+test('usage slider keeps Keuze.nl house averages exact', () => {
+  assert.equal(usageBounds.defaultGj, 35)
+  assert.equal(usageBounds.step, 0.1)
+  assert.ok(usageBounds.max >= 51)
+  assert.deepEqual(
+    houseTypes.map((house) => house.gj),
+    [24.5, 30.5, 36.5, 40.9, 51],
+  )
+  for (const house of houseTypes) {
+    assert.equal(
+      snapToStep(house.gj, usageBounds.min, usageBounds.max, usageBounds.step),
+      house.gj,
+    )
+    const result = breakdown(house.gj, costBounds.defaultCents)
+    assert.equal(result.gj, house.gj)
+    assert.ok(result.year2027 > result.year2026)
+  }
 })

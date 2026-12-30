@@ -16,7 +16,7 @@ export type ChapterNavKey = (typeof chapters)[number]['navKey']
 
 export const CHAPTER_COUNT = chapters.length
 export const SOURCES_PREVIEW_COUNT = 6
-export const EXAMPLE_GJ = 30
+export const EXAMPLE_GJ = 35
 export const collapsibleChapterIds = [
   'tarieven',
   'opwekking',
