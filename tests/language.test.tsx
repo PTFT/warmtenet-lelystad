@@ -73,6 +73,12 @@ describe('language switcher', () => {
     expect(
       screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
     ).toBeTruthy()
+    expect(screen.getByText('Ongelijk:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van €903,53 per jaar. Hun warmtepompen vergroten wel de netcongestie, en in de winter verbruiken stroomcentrales naar verwachting extra gas om die stroom op te wekken.',
+      ),
+    ).toBeTruthy()
     expect(nl.footer.body).not.toContain('Monopolie:')
     expect(screen.getByText(nl.footer.body)).toBeTruthy()
     expect(
@@ -259,6 +265,12 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(
       screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),
+    ).toBeTruthy()
+    expect(screen.getByText('Unequal:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'homes in Warande that are not connected to the heat network from 2027 pay no €903.53 yearly fixed charge. Their heat pumps do add to grid congestion, and in winter power plants are expected to burn extra gas to generate that electricity.',
+      ),
     ).toBeTruthy()
     expect(en.footer.body).not.toContain('Monopoly:')
     expect(screen.getByText(en.footer.body)).toBeTruthy()

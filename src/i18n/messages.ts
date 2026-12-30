@@ -54,7 +54,7 @@ export type Messages = {
       year2027: string,
     ) => string
     pointsHeading: string
-    points: (vat: number) => { lead: string; text: string; cite?: string }[]
+    points: (vat: number, fixedCharge: string) => { lead: string; text: string; cite?: string }[]
     chipGj: (change: string) => string
     chipBiomass: (share: number) => string
     chipSameRate: string
@@ -353,7 +353,7 @@ export const nl: Messages = {
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
     pointsHeading: 'Wat je moet weten',
-    points: (vat) => [
+    points: (vat, fixedCharge) => [
       {
         lead: 'Monopolie:',
         text: 'bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.',
@@ -374,6 +374,11 @@ export const nl: Messages = {
       {
         lead: 'Btw:',
         text: `over dat hogere tarief rekent de overheid ook nog ${vat}% btw, dus de schatkist verdient mee.`,
+      },
+      {
+        lead: 'Ongelijk:',
+        text: `woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van ${fixedCharge} per jaar. Hun warmtepompen vergroten wel de netcongestie, en in de winter verbruiken stroomcentrales naar verwachting extra gas om die stroom op te wekken.`,
+        cite: 'acm',
       },
     ],
     chipGj: (change) => `${change} per GJ`,
@@ -764,7 +769,7 @@ export const en: Messages = {
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
     pointsHeading: 'What you need to know',
-    points: (vat) => [
+    points: (vat, fixedCharge) => [
       {
         lead: 'Monopoly:',
         text: 'residents are required to be connected and cannot switch to another supplier.',
@@ -785,6 +790,11 @@ export const en: Messages = {
       {
         lead: 'VAT:',
         text: `the government also charges ${vat}% VAT on that higher tariff, so the treasury earns along.`,
+      },
+      {
+        lead: 'Unequal:',
+        text: `homes in Warande that are not connected to the heat network from 2027 pay no ${fixedCharge} yearly fixed charge. Their heat pumps do add to grid congestion, and in winter power plants are expected to burn extra gas to generate that electricity.`,
+        cite: 'acm',
       },
     ],
     chipGj: (change) => `${change} per GJ`,

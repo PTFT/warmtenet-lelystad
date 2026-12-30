@@ -44,7 +44,7 @@ export function Hero() {
         </p>
         <h2 className="hero-points-heading">{messages.hero.pointsHeading}</h2>
         <ul className="hero-points">
-          {messages.hero.points(costStack.vat).map((point) => (
+          {messages.hero.points(costStack.vat, euroFromCents(money.acmFixed2027, locale)).map((point) => (
             <li key={point.lead}>
               <strong>{point.lead}</strong> {point.text}
               {point.cite === 'acm' ? (
