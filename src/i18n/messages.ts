@@ -57,6 +57,8 @@ export type Messages = {
     points: (
       vat: number,
       fixedCharge: string,
+      biomass: number,
+      gas: number,
     ) => {
       lead: string
       text?: string
@@ -361,7 +363,7 @@ export const nl: Messages = {
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
     pointsHeading: 'Wat je moet weten',
-    points: (vat, fixedCharge) => [
+    points: (vat, fixedCharge, biomass, gas) => [
       {
         lead: 'Monopolie:',
         text: 'bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.',
@@ -369,6 +371,11 @@ export const nl: Messages = {
       {
         lead: 'Efficiënt:',
         text: 'collectief verwarmen is efficiënter dan elke woning apart verwarmen.',
+      },
+      {
+        lead: 'Duurzaam:',
+        text: `de biomassacentrale levert ${biomass}% van de warmte in Warande uit lokale houtsnippers, met maximaal ${gas}% aardgas.`,
+        cite: 'etiket',
       },
       {
         lead: 'Minder netcongestie:',
@@ -793,7 +800,7 @@ export const en: Messages = {
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
     pointsHeading: 'What you need to know',
-    points: (vat, fixedCharge) => [
+    points: (vat, fixedCharge, biomass, gas) => [
       {
         lead: 'Monopoly:',
         text: 'residents are required to be connected and cannot switch to another supplier.',
@@ -801,6 +808,11 @@ export const en: Messages = {
       {
         lead: 'Efficient:',
         text: 'collective heating is more efficient than heating each home separately.',
+      },
+      {
+        lead: 'Sustainable:',
+        text: `the biomass plant supplies ${biomass}% of Warande's heat from local wood chips, with at most ${gas}% natural gas.`,
+        cite: 'etiket',
       },
       {
         lead: 'Less grid congestion:',

@@ -6,6 +6,7 @@ import {
   costStack,
   gasunieWinterCitationHref,
   heat,
+  heatLabelCitationHref,
   money,
   netbeheerCongestionCitationHref,
 } from '../figures.ts'
@@ -24,6 +25,7 @@ function citationHref(cite: string): string {
   if (cite === 'acm') return acmMaximumCitationHref
   if (cite === 'netbeheer') return netbeheerCongestionCitationHref
   if (cite === 'gasunie') return gasunieWinterCitationHref
+  if (cite === 'etiket') return heatLabelCitationHref
   throw new Error(`Unknown citation: ${cite}`)
 }
 
@@ -59,7 +61,14 @@ export function Hero() {
         </p>
         <h2 className="hero-points-heading">{messages.hero.pointsHeading}</h2>
         <ul className="hero-points">
-          {messages.hero.points(costStack.vat, euroFromCents(money.acmFixed2027, locale)).map((point) => (
+          {messages.hero
+            .points(
+              costStack.vat,
+              euroFromCents(money.acmFixed2027, locale),
+              heat.y2025.biomass,
+              heat.y2025.gas,
+            )
+            .map((point) => (
             <li key={point.lead}>
               <strong>{point.lead}</strong>{' '}
               {point.segments
@@ -75,10 +84,10 @@ export function Hero() {
                     </span>
                   ))
                 : point.text}
-              {point.cite === 'acm' ? (
+              {point.cite ? (
                 <>
                   {' '}
-                  <SourceCite href={acmMaximumCitationHref} />
+                  <SourceCite href={citationHref(point.cite)} />
                 </>
               ) : null}
             </li>

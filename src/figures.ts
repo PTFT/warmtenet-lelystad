@@ -305,6 +305,9 @@ export const netbeheerCongestionCitationHref =
 export const gasunieWinterCitationHref =
   'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025'
 
+export const heatLabelCitationHref =
+  'https://ennatuurlijk.nl/sites/default/files/2026-05/Cijfers%20warmte-etiketten%202025.pdf'
+
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)
   if (index < 0) {

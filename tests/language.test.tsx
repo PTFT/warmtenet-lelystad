@@ -73,6 +73,12 @@ describe('language switcher', () => {
     expect(
       screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
     ).toBeTruthy()
+    expect(screen.getByText('Duurzaam:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'de biomassacentrale levert 96% van de warmte in Warande uit lokale houtsnippers, met maximaal 4% aardgas.',
+      ),
+    ).toBeTruthy()
     expect(screen.getByText('Ongelijk:')).toBeTruthy()
     expect(
       screen.getByText(
@@ -272,6 +278,12 @@ describe('language switcher', () => {
     ).toBeTruthy()
     expect(
       screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),
+    ).toBeTruthy()
+    expect(screen.getByText('Sustainable:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        "the biomass plant supplies 96% of Warande's heat from local wood chips, with at most 4% natural gas.",
+      ),
     ).toBeTruthy()
     expect(screen.getByText('Unequal:')).toBeTruthy()
     expect(
