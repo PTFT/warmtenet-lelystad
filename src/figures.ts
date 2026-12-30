@@ -255,6 +255,16 @@ export const sources = [
       'Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming (29 dec 2026)',
     href: 'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming',
   },
+  {
+    title:
+      'Netbeheer Nederland – Warmtepompen in warmtenetwijken verhogen de kans op netcongestie (13 feb 2025)',
+    href: 'https://www.netbeheernederland.nl/artikelen/nieuws/netbeheer-nederland-herkent-de-waarschuwing-van-de-algemene-rekenkamer',
+  },
+  {
+    title:
+      'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
+    href: 'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -288,6 +298,12 @@ export const radioLelystadPvvCitationHref =
 
 export const radioLelystadWarandeCitationHref =
   'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming'
+
+export const netbeheerCongestionCitationHref =
+  'https://www.netbeheernederland.nl/artikelen/nieuws/netbeheer-nederland-herkent-de-waarschuwing-van-de-algemene-rekenkamer'
+
+export const gasunieWinterCitationHref =
+  'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)

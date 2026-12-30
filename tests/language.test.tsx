@@ -76,7 +76,14 @@ describe('language switcher', () => {
     expect(screen.getByText('Ongelijk:')).toBeTruthy()
     expect(
       screen.getByText(
-        'woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van €903,53 per jaar. Hun warmtepompen vergroten wel de netcongestie, en in de winter verbruiken stroomcentrales naar verwachting extra gas om die stroom op te wekken.',
+        'woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van €903,53 per jaar.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Hun warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Op koude, donkere winterdagen gebruiken elektriciteitscentrales extra gas om de stroomproductie op peil te houden.',
+        { exact: false },
       ),
     ).toBeTruthy()
     expect(nl.footer.body).not.toContain('Monopolie:')
@@ -269,7 +276,16 @@ describe('language switcher', () => {
     expect(screen.getByText('Unequal:')).toBeTruthy()
     expect(
       screen.getByText(
-        'homes in Warande that are not connected to the heat network from 2027 pay no €903.53 yearly fixed charge. Their heat pumps do add to grid congestion, and in winter power plants are expected to burn extra gas to generate that electricity.',
+        'homes in Warande that are not connected to the heat network from 2027 pay no €903.53 yearly fixed charge.',
+      ),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('Their heat pumps do raise the chance of grid congestion', { exact: false }),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(
+        'On cold, dark winter days, power plants use extra gas to keep electricity production up.',
+        { exact: false },
       ),
     ).toBeTruthy()
     expect(en.footer.body).not.toContain('Monopoly:')

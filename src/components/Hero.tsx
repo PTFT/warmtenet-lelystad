@@ -1,6 +1,14 @@
 import { breakdown } from '../calc.ts'
 import { EXAMPLE_GJ } from '../chapters.ts'
-import { acmMaximumCitationHref, costBounds, costStack, heat, money } from '../figures.ts'
+import {
+  acmMaximumCitationHref,
+  costBounds,
+  costStack,
+  gasunieWinterCitationHref,
+  heat,
+  money,
+  netbeheerCongestionCitationHref,
+} from '../figures.ts'
 import {
   changePercent,
   euroFromCents,
@@ -11,6 +19,13 @@ import { useLanguage } from '../i18n/languageContext.ts'
 import { NextChapter } from './NextChapter.tsx'
 import { PlantVideo } from './PlantVideo.tsx'
 import { SourceCite } from './SourceCite.tsx'
+
+function citationHref(cite: string): string {
+  if (cite === 'acm') return acmMaximumCitationHref
+  if (cite === 'netbeheer') return netbeheerCongestionCitationHref
+  if (cite === 'gasunie') return gasunieWinterCitationHref
+  throw new Error(`Unknown citation: ${cite}`)
+}
 
 export function Hero() {
   const { locale, messages } = useLanguage()
@@ -46,7 +61,20 @@ export function Hero() {
         <ul className="hero-points">
           {messages.hero.points(costStack.vat, euroFromCents(money.acmFixed2027, locale)).map((point) => (
             <li key={point.lead}>
-              <strong>{point.lead}</strong> {point.text}
+              <strong>{point.lead}</strong>{' '}
+              {point.segments
+                ? point.segments.map((segment) => (
+                    <span key={segment.text}>
+                      {segment.text}
+                      {segment.cite ? (
+                        <>
+                          {' '}
+                          <SourceCite href={citationHref(segment.cite)} />
+                        </>
+                      ) : null}
+                    </span>
+                  ))
+                : point.text}
               {point.cite === 'acm' ? (
                 <>
                   {' '}

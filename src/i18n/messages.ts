@@ -54,7 +54,15 @@ export type Messages = {
       year2027: string,
     ) => string
     pointsHeading: string
-    points: (vat: number, fixedCharge: string) => { lead: string; text: string; cite?: string }[]
+    points: (
+      vat: number,
+      fixedCharge: string,
+    ) => {
+      lead: string
+      text?: string
+      cite?: string
+      segments?: { text: string; cite?: string }[]
+    }[]
     chipGj: (change: string) => string
     chipBiomass: (share: number) => string
     chipSameRate: string
@@ -377,8 +385,20 @@ export const nl: Messages = {
       },
       {
         lead: 'Ongelijk:',
-        text: `woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van ${fixedCharge} per jaar. Hun warmtepompen vergroten wel de netcongestie, en in de winter verbruiken stroomcentrales naar verwachting extra gas om die stroom op te wekken.`,
-        cite: 'acm',
+        segments: [
+          {
+            text: `woningen in Warande die vanaf 2027 niet op het warmtenet zijn aangesloten, betalen geen vastrecht van ${fixedCharge} per jaar.`,
+            cite: 'acm',
+          },
+          {
+            text: ' Hun warmtepompen verhogen wel de kans op netcongestie',
+            cite: 'netbeheer',
+          },
+          {
+            text: '. Op koude, donkere winterdagen gebruiken elektriciteitscentrales extra gas om de stroomproductie op peil te houden.',
+            cite: 'gasunie',
+          },
+        ],
       },
     ],
     chipGj: (change) => `${change} per GJ`,
@@ -661,7 +681,7 @@ export const nl: Messages = {
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 22 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 24 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -708,6 +728,10 @@ export const nl: Messages = {
         'Radio Lelystad – PVV wil verder nadenken over stadsverwarming nu de tarieven stijgen (4 dec 2026)',
       'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming':
         'Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming (29 dec 2026)',
+      'https://www.netbeheernederland.nl/artikelen/nieuws/netbeheer-nederland-herkent-de-waarschuwing-van-de-algemene-rekenkamer':
+        'Netbeheer Nederland – Warmtepompen in warmtenetwijken verhogen de kans op netcongestie (13 feb 2025)',
+      'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025':
+        'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -793,8 +817,20 @@ export const en: Messages = {
       },
       {
         lead: 'Unequal:',
-        text: `homes in Warande that are not connected to the heat network from 2027 pay no ${fixedCharge} yearly fixed charge. Their heat pumps do add to grid congestion, and in winter power plants are expected to burn extra gas to generate that electricity.`,
-        cite: 'acm',
+        segments: [
+          {
+            text: `homes in Warande that are not connected to the heat network from 2027 pay no ${fixedCharge} yearly fixed charge.`,
+            cite: 'acm',
+          },
+          {
+            text: ' Their heat pumps do raise the chance of grid congestion',
+            cite: 'netbeheer',
+          },
+          {
+            text: '. On cold, dark winter days, power plants use extra gas to keep electricity production up.',
+            cite: 'gasunie',
+          },
+        ],
       },
     ],
     chipGj: (change) => `${change} per GJ`,
@@ -1077,7 +1113,7 @@ export const en: Messages = {
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 22 public publications.',
+    summary: 'The figures on this page come from 24 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1124,6 +1160,10 @@ export const en: Messages = {
         'Radio Lelystad – PVV wants further reflection on district heating now that tariffs are rising (4 Dec 2026)',
       'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming':
         'Radio Lelystad – Warande residents ask critical questions about the district-heating obligation (29 Dec 2026)',
+      'https://www.netbeheernederland.nl/artikelen/nieuws/netbeheer-nederland-herkent-de-waarschuwing-van-de-algemene-rekenkamer':
+        'Netbeheer Nederland – Heat pumps in heat-network districts raise the chance of grid congestion (13 Feb 2025)',
+      'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025':
+        'Gasunie Transport Services – More gas transport in 2025: extra gas to power plants on cold winter days (12 Jan 2026)',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },
