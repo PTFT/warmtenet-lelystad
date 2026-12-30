@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { ennatuurlijkNetworks2025 } from '../src/data/ennatuurlijkNetworks2025.ts'
 import {
-  networksOnGasBoilerOnly,
   networksWithGasAtLeast,
   networksWithGasAtMost,
   weightedAverageGasPct,
@@ -87,26 +86,16 @@ describe('warmte-etiketten 2025', () => {
     assert.equal(networksWithGasAtMost(ennatuurlijkNetworks2025, 10), 11)
   })
 
-  it('noemt de 14 netten met 100% aardgasketel, grootste afzet eerst', () => {
-    const boilerOnly = networksOnGasBoilerOnly(ennatuurlijkNetworks2025)
-    assert.deepEqual(
-      boilerOnly.map((row) => [row.naam, row.afzetGj, row.aardgasketelPct, row.aardgasWkkPct]),
-      [
-        ['Zeewolde Polderwijk', 51758, 100, 0],
-        ['Leeuwarden Zuidlanden', 20037, 100, 0],
-        ['Heerlen Parc Imstenrade', 6806, 100, 0],
-        ['Deventer Boreel Kazerne', 5930, 100, 0],
-        ['Boxtel Centrum', 3386, 100, 0],
-        ['Hoek van Holland Waterwegcentrum', 3066, 100, 0],
-        ['Hengelo Groothuis', 1770, 100, 0],
-        ['Deventer Ieder1', 1742, 100, 0],
-        ['Hengelo Slangenbeek', 1520, 100, 0],
-        ['Hengelo Thiemsland', 1462, 100, 0],
-        ['Emmen Landschapslaan', 1291, 100, 0],
-        ['Zwolle Smienthof', 850, 100, 0],
-        ['Enschede Helios', 596, 100, 0],
-        ['Deventer Bastion', 429, 100, 0],
-      ],
+  it('telt 40 van de 69 netten met aardgasketel plus aardgas-wkk op 100%', () => {
+    const fullGas = ennatuurlijkNetworks2025.filter(
+      (row) => row.aardgasketelPct + row.aardgasWkkPct === 100,
+    )
+    assert.equal(ennatuurlijkNetworks2025.length, 69)
+    assert.equal(fullGas.length, 40)
+    assert.equal(fullGas.every((row) => row.totaalGasPct === 100), true)
+    assert.equal(
+      fullGas.some((row) => row.naam === 'Zeewolde Polderwijk'),
+      true,
     )
   })
 })

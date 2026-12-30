@@ -145,24 +145,6 @@ describe('mobile chapter disclosure', () => {
     expect(document.getElementById(sourceAnchorId(warande))?.hidden).toBe(false)
     expect(detailsHidden('tarieven')).toBe(true)
   })
-
-  it('opens the gas-boiler list without opening the chapter details', async () => {
-    const user = userEvent.setup()
-    renderApp()
-
-    const list = document.querySelector('#gas-per-warmtenet details.gas-boiler-more') as HTMLDetailsElement
-    expect(list.open).toBe(false)
-    expect(detailsHidden('gas-per-warmtenet')).toBe(true)
-
-    await user.click(screen.getByText(nl.gas.boilerOthers))
-
-    expect(list.open).toBe(true)
-    expect(detailsHidden('gas-per-warmtenet')).toBe(true)
-    expect(list.querySelectorAll('li')).toHaveLength(13)
-    expect(list.textContent).toContain('Leeuwarden Zuidlanden')
-    expect(list.textContent).toContain('Deventer Bastion')
-    expect(list.textContent).not.toContain('Zeewolde Polderwijk')
-  })
 })
 
 describe('desktop chapter disclosure', () => {

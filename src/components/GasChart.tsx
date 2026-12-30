@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ennatuurlijkNetworks2025, type Warmtenet2025 } from '../data/ennatuurlijkNetworks2025.ts'
 import {
   LELYSTAD_WARANDE,
-  networksOnGasBoilerOnly,
   networksWithGasAtLeast,
   networksWithGasAtMost,
   weightedAverageGasPct,
@@ -70,7 +69,6 @@ export function GasChart() {
   const weighted = weightedAverageGasPct(ennatuurlijkNetworks2025)
   const highGas = networksWithGasAtLeast(ennatuurlijkNetworks2025, 50)
   const lowGas = networksWithGasAtMost(ennatuurlijkNetworks2025, 10)
-  const otherBoilerNetworks = networksOnGasBoilerOnly(ennatuurlijkNetworks2025).slice(1)
   const total = ennatuurlijkNetworks2025.length
   const searching = query.trim().length > 0
   const { rows, warandePinned } = visibleNetworks(sort, query, view)
@@ -82,28 +80,15 @@ export function GasChart() {
       title={messages.gas.title}
       summary={messages.gas.summary}
       lede={
-        <div className="gas-intro">
-          <p className="lede">
-            {messages.gas.lede(euroFromCents(money.gj2027, locale))}
-            {etiket ? (
-              <>
-                {' '}
-                <SourceCite href={etiket.href} />
-              </>
-            ) : null}
-          </p>
-          <details className="gas-boiler-more">
-            <summary>{messages.gas.boilerOthers}</summary>
-            <ol>
-              {otherBoilerNetworks.map((network) => (
-                <li key={network.naam}>
-                  {network.naam}
-                  <span>{formatNumber(network.afzetGj, 0, locale)} GJ</span>
-                </li>
-              ))}
-            </ol>
-          </details>
-        </div>
+        <p className="lede">
+          {messages.gas.lede(euroFromCents(money.gj2027, locale))}
+          {etiket ? (
+            <>
+              {' '}
+              <SourceCite href={etiket.href} />
+            </>
+          ) : null}
+        </p>
       }
       collapsible
       art="gas-per-warmtenet"

@@ -26,12 +26,3 @@ export function networksWithGasAtMost(
 ): number {
   return networks.filter((network) => network.totaalGasPct <= percent).length
 }
-
-/** Netten waarvan het etiket 100% aardgasketel en 0% aardgas-wkk vermeldt, grootste afzet eerst. */
-export function networksOnGasBoilerOnly(
-  networks: readonly Warmtenet2025[],
-): Warmtenet2025[] {
-  return networks
-    .filter((network) => network.aardgasketelPct === 100 && network.aardgasWkkPct === 0)
-    .sort((a, b) => b.afzetGj - a.afzetGj || a.naam.localeCompare(b.naam, 'nl'))
-}
