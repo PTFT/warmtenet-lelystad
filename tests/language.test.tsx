@@ -76,7 +76,7 @@ describe('language switcher', () => {
     expect(screen.getByText('Ongelijk:')).toBeTruthy()
     expect(
       screen.getByText(
-        'voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van €903,53.',
+        'voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van €903,53 per jaar.',
       ),
     ).toBeTruthy()
     expect(screen.getByText('Warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
@@ -276,7 +276,7 @@ describe('language switcher', () => {
     expect(screen.getByText('Unequal:')).toBeTruthy()
     expect(
       screen.getByText(
-        'For homes in Warande without a heat-network connection, there is no €903.53 fixed charge from 2027.',
+        'For homes in Warande without a heat-network connection, there is no fixed charge of €903.53 per year from 2027.',
       ),
     ).toBeTruthy()
     expect(
