@@ -645,7 +645,7 @@ export const nl: Messages = {
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 26 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 27 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -700,12 +700,14 @@ export const nl: Messages = {
         'Rijksoverheid – Wet collectieve warmte vanaf 1 januari 2027',
       'https://www.consuwijzer.nl/node/1724':
         'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
+      'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027':
+        'Ennatuurlijk – Waarom kan mijn voorschot voor 2027 hoger zijn?',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
   footer: {
     updated: 'Laatst bijgewerkt: januari 2027',
-    body: 'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet. Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
+    body: 'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet. Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte. Je voorschot kan al hoger zijn; doe vanaf 1 januari een voorschotcheck.',
     contactBefore: 'Vragen of opmerkingen kunnen worden gestuurd naar',
     contactEmail: 'info@warmtenet-lelystad.nl',
   },
@@ -1077,7 +1079,7 @@ export const en: Messages = {
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 26 public publications.',
+    summary: 'The figures on this page come from 27 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1132,12 +1134,14 @@ export const en: Messages = {
         'Government of the Netherlands – Collective Heat Act from 1 January 2027',
       'https://www.consuwijzer.nl/node/1724':
         'ACM ConsuWijzer – Your rights with district heating and block heating',
+      'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027':
+        'Ennatuurlijk – Why can my advance payment for 2027 be higher?',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },
   footer: {
     updated: 'Last updated: January 2027',
-    body: 'This site was made by residents of Warande to provide independent information and context on the heat network price increase. Based on public sources; not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
+    body: 'This site was made by residents of Warande to provide independent information and context on the heat network price increase. Based on public sources; not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte. Your advance payment may already be higher; from 1 January, do an advance check.',
     contactBefore: 'Questions or comments can be sent to',
     contactEmail: 'info@warmtenet-lelystad.nl',
   },

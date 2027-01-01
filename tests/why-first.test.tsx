@@ -91,7 +91,7 @@ describe('why-first page structure', () => {
     const user = userEvent.setup()
     renderApp()
 
-    expect(sources).toHaveLength(26)
+    expect(sources).toHaveLength(27)
     await user.click(
       screen.getByRole('button', {
         name: nl.faq.items.find((item) => item.id === 'locatie')!.question,

@@ -116,6 +116,9 @@ describe('language switcher', () => {
       'href',
       'https://www.mijnwarmte.nl/',
     )
+    expect(nl.footer.body).toContain(
+      'Je voorschot kan al hoger zijn; doe vanaf 1 januari een voorschotcheck.',
+    )
     expect(screen.getByText(nl.footer.updated)).toBeTruthy()
     expect(
       nl.footer.body.startsWith(
@@ -349,6 +352,9 @@ describe('language switcher', () => {
     expect(screen.getByRole('link', { name: 'Mijn Warmte' })).toHaveProperty(
       'href',
       'https://www.mijnwarmte.nl/',
+    )
+    expect(en.footer.body).toContain(
+      'Your advance payment may already be higher; from 1 January, do an advance check.',
     )
     expect(screen.getByText(en.footer.updated)).toBeTruthy()
     expect(
