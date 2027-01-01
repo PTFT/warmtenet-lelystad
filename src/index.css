@@ -140,12 +140,12 @@ h2 {
 h1 {
   max-width: 16em;
   margin: 0.2rem 0 1rem;
-  font-size: clamp(1.51rem, 3.22vw, 2.52rem);
+  font-size: clamp(1.2rem, 2.25vw, 1.7625rem);
 }
 
 h2 {
   margin: 0 0 0.65rem;
-  font-size: clamp(1.36rem, 2.34vw, 1.91rem);
+  font-size: clamp(1.0625rem, 1.638vw, 1.3375rem);
   line-height: 1.22;
 }
 
