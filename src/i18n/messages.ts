@@ -121,6 +121,7 @@ export type Messages = {
   }
   bridge: {
     title: (biomass: number) => string
+    artAlt: string
     readMore: string
     answers: { text: string; href: string; cite?: string }[]
   }
@@ -437,6 +438,8 @@ export const nl: Messages = {
   bridge: {
     title: (biomass) =>
       `Onze warmte komt voor ${biomass}% uit lokaal snoeihout, niet uit gas. Waarom stijgt de prijs dan mee met de gasprijs?`,
+    artAlt:
+      'Zo werkt het warmtenet: hout uit het bos wordt in de centrale verbrand en de warmte gaat via buizen onder de grond naar de woningen.',
     readMore: 'Lees meer',
     answers: [
       {
@@ -847,6 +850,8 @@ export const en: Messages = {
   bridge: {
     title: (biomass) =>
       `Our heat comes ${biomass}% from local prunings, not from gas. Why does the price still rise with the gas price?`,
+    artAlt:
+      'How the heat network works: wood from the forest is burned at the plant and the heat travels through underground pipes to the homes.',
     readMore: 'Read more',
     answers: [
       {
