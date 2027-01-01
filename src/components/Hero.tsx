@@ -8,6 +8,7 @@ import {
   heatLabelCitationHref,
   money,
   netbeheerCongestionCitationHref,
+  rijksoverheidWcwCitationHref,
 } from '../figures.ts'
 import {
   changePercent,
@@ -25,6 +26,7 @@ function citationHref(cite: string): string {
   if (cite === 'netbeheer') return netbeheerCongestionCitationHref
   if (cite === 'gasunie') return gasunieWinterCitationHref
   if (cite === 'etiket') return heatLabelCitationHref
+  if (cite === 'rijksoverheid') return rijksoverheidWcwCitationHref
   throw new Error(`Unknown citation: ${cite}`)
 }
 

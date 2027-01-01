@@ -357,8 +357,8 @@ export const nl: Messages = {
       },
       {
         lead: 'Nieuwe wet:',
-        text: 'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw).',
-        cite: 'acm',
+        text: 'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat is in meerderheid publiek.',
+        cite: 'rijksoverheid',
       },
       {
         lead: 'Btw:',
@@ -638,7 +638,7 @@ export const nl: Messages = {
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 24 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 25 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -689,6 +689,8 @@ export const nl: Messages = {
         'Netbeheer Nederland – Warmtepompen in warmtenetwijken verhogen de kans op netcongestie (13 feb 2025)',
       'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025':
         'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
+      'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte':
+        'Rijksoverheid – Wet collectieve warmte vanaf 1 januari 2027',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -775,8 +777,8 @@ export const en: Messages = {
       },
       {
         lead: 'New law:',
-        text: 'since 1 January 2027 the Collective Heat Act (Wcw) applies.',
-        cite: 'acm',
+        text: 'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which is majority publicly owned.',
+        cite: 'rijksoverheid',
       },
       {
         lead: 'VAT:',
@@ -1056,7 +1058,7 @@ export const en: Messages = {
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 24 public publications.',
+    summary: 'The figures on this page come from 25 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1107,6 +1109,8 @@ export const en: Messages = {
         'Netbeheer Nederland – Heat pumps in heat-network districts raise the chance of grid congestion (13 Feb 2025)',
       'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025':
         'Gasunie Transport Services – More gas transport in 2025: extra gas to power plants on cold winter days (12 Jan 2026)',
+      'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte':
+        'Government of the Netherlands – Collective Heat Act from 1 January 2027',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },
