@@ -1053,11 +1053,16 @@ tbody th {
 }
 
 .tariff-table {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   font-size: 14px;
   line-height: 1.3;
 }
 
 .tariff-table caption {
+  width: 0;
+  min-width: 100%;
   padding-bottom: 0.45rem;
   font-size: 14px;
   line-height: 1.3;
@@ -1065,8 +1070,19 @@ tbody th {
 
 .tariff-table th,
 .tariff-table td {
-  padding: 7px 10px;
+  padding: 7px 8px;
   line-height: 1.3;
+}
+
+.tariff-table th:first-child,
+.tariff-table td:first-child {
+  white-space: normal;
+}
+
+.tariff-table th:not(:first-child),
+.tariff-table td:not(:first-child),
+.tariff-table .num {
+  white-space: nowrap;
 }
 
 .tariff-table thead th {
