@@ -381,8 +381,11 @@ export const nl: Messages = {
         lead: 'Vastrecht:',
         segments: [
           {
-            text: `voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van ${fixedCharge} per jaar.`,
+            text: `voor woningen in Warande zonder aansluiting op het warmtenet geldt geen vastrecht van (${fixedCharge} in 2027)`,
             cite: 'acm',
+          },
+          {
+            text: ' per jaar.',
           },
           {
             text: ' Warmtepompen verhogen wel de kans op netcongestie',
@@ -816,8 +819,11 @@ export const en: Messages = {
         lead: 'Fixed charge:',
         segments: [
           {
-            text: `For homes in Warande without a heat-network connection, there is no fixed charge of ${fixedCharge} per year from 2027.`,
+            text: `For homes in Warande without a heat-network connection, there is no fixed charge of (${fixedCharge} in 2027)`,
             cite: 'acm',
+          },
+          {
+            text: ' per year.',
           },
           {
             text: ' Heat pumps do raise the risk of grid congestion',
