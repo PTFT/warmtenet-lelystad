@@ -417,10 +417,6 @@ h3 {
   max-width: none;
 }
 
-.hero .plant-video h3 {
-  margin: 0 0 0.55rem;
-}
-
 .independence-pill {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1198,10 +1194,6 @@ tbody th {
 .plant-video {
   margin: 0;
   max-width: 46rem;
-}
-
-.plant-video h3 {
-  margin-top: 0;
 }
 
 .plant-video-stage {

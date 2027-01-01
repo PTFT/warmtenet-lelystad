@@ -47,7 +47,7 @@ describe('plant video facade', () => {
     const play = screen.getByRole('button', { name: nl.hero.video.playAria })
     expect(heroSection().contains(play)).toBe(true)
     expect(document.getElementById('opwekking')?.querySelector('.plant-video')).toBeNull()
-    expect(screen.getByRole('heading', { name: nl.hero.video.heading })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'De centrale in beeld' })).toBeNull()
     expect(screen.getByText(nl.hero.video.invite)).toBeTruthy()
     expect(screen.getByText(nl.hero.video.caption)).toBeTruthy()
     expect(screen.getByText(nl.hero.video.duration)).toBeTruthy()
@@ -108,7 +108,7 @@ describe('plant video facade', () => {
 
     await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
 
-    expect(screen.getByRole('heading', { name: en.hero.video.heading })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'The plant on film' })).toBeNull()
     const play = screen.getByRole('button', { name: en.hero.video.playAria })
     expect(heroSection().contains(play)).toBe(true)
     expect(document.getElementById('opwekking')?.querySelector('.plant-video')).toBeNull()

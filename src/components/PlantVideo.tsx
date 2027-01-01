@@ -18,7 +18,6 @@ export function PlantVideo() {
 
   return (
     <figure className="plant-video">
-      <h3>{copy.heading}</h3>
       <div className="plant-video-stage">
         {playing ? (
           <iframe

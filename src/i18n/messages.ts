@@ -76,7 +76,6 @@ export type Messages = {
     ctaPrimary: string
     ctaSecondary: string
     video: {
-      heading: string
       invite: string
       playAria: string
       caption: string
@@ -404,7 +403,6 @@ export const nl: Messages = {
     ctaPrimary: 'Reken het zelf uit',
     ctaSecondary: 'Bekijk tarieven',
     video: {
-      heading: 'De centrale in beeld',
       invite: 'Bekijk de centrale in beeld',
       playAria: 'Speel de video af: Bekijk de centrale in beeld (0:50)',
       caption:
@@ -837,7 +835,6 @@ export const en: Messages = {
     ctaPrimary: 'Work it out yourself',
     ctaSecondary: 'View tariffs',
     video: {
-      heading: 'The plant on film',
       invite: 'See the plant in action',
       playAria: 'Play the video: See the plant in action (0:50)',
       caption:
