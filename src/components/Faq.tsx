@@ -25,7 +25,10 @@ function faqCitationHref(paragraph: string): string | null {
   ) {
     return acmCostBasedCitationHref
   }
-  if (paragraph.includes('PVV')) {
+  if (
+    paragraph.includes('4 december 2026') ||
+    paragraph.includes('4 December 2026')
+  ) {
     return radioLelystadPvvCitationHref
   }
   if (paragraph.includes('Centrada')) {

@@ -96,6 +96,21 @@ describe('why-first page structure', () => {
         name: nl.faq.items.find((item) => item.id === 'locatie')!.question,
       }),
     )
+    const councilQuestion = nl.faq.items
+      .find((item) => item.id === 'locatie')!
+      .paragraphs.find((paragraph) => paragraph.includes('4 december 2026'))
+    expect(councilQuestion).toBe(
+      'Radio Lelystad meldde op 4 december 2026 dat een gemeenteraadsfractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
+    )
+    expect(councilQuestion).not.toMatch(/PVV/)
+    expect(
+      en.faq.items
+        .find((item) => item.id === 'locatie')!
+        .paragraphs.find((paragraph) => paragraph.includes('4 December 2026')),
+    ).toBe(
+      'On 4 December 2026 Radio Lelystad reported that a municipal council party asked written questions about affordability, municipal influence on prices and firm cost agreements.',
+    )
+    expect(screen.getByText(councilQuestion!)).toBeTruthy()
     const pvv = sourceNumber(radioLelystadPvvCitationHref)
     expect(pvv).toBe(21)
     expect(

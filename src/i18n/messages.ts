@@ -624,7 +624,7 @@ export const nl: Messages = {
         paragraphs: [
           'Ja. Voor sommige projecten gelden afwijkende afspraken. Anders geldt één landelijk standaardtarief.',
           'Je eigen tarief staat vanaf 1 januari in Mijn Warmte.',
-          'Radio Lelystad meldde op 4 december 2026 dat de PVV-fractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
+          'Radio Lelystad meldde op 4 december 2026 dat een gemeenteraadsfractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
         ],
       },
       {
@@ -1057,7 +1057,7 @@ export const en: Messages = {
         paragraphs: [
           'Yes. Some projects have different agreements. Otherwise one national standard tariff applies.',
           'Your own tariff is listed in Mijn Warmte from 1 January.',
-          'On 4 December 2026 Radio Lelystad reported that the PVV council group asked written questions about affordability, municipal influence on prices and firm cost agreements.',
+          'On 4 December 2026 Radio Lelystad reported that a municipal council party asked written questions about affordability, municipal influence on prices and firm cost agreements.',
         ],
       },
       {
