@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useChapterDisclosure } from '../chapterDisclosureContext.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { ChapterArt, type ChapterArtId } from './ChapterArt.tsx'
-import { NextChapter } from './NextChapter.tsx'
 
 function useNarrowScreen() {
   const [narrow, setNarrow] = useState(false)
@@ -20,7 +19,6 @@ function useNarrowScreen() {
 
 export function Section({
   id,
-  index,
   title,
   lede,
   summary,
@@ -29,7 +27,6 @@ export function Section({
   children,
 }: {
   id: string
-  index: string
   title: string
   lede?: ReactNode
   summary?: string
@@ -52,12 +49,9 @@ export function Section({
           />
         ) : null}
         <div className="section-head">
-          <p className="section-index">{index}</p>
-          <div>
-            <h2 id={`${id}-title`}>{title}</h2>
-            {summary ? <p className="chapter-summary">{summary}</p> : null}
-            {typeof lede === 'string' ? <p className="lede">{lede}</p> : lede}
-          </div>
+          <h2 id={`${id}-title`}>{title}</h2>
+          {summary ? <p className="chapter-summary">{summary}</p> : null}
+          {typeof lede === 'string' ? <p className="lede">{lede}</p> : lede}
         </div>
         {collapsible && narrow ? (
           <p className="chapter-details-toggle">
@@ -79,7 +73,6 @@ export function Section({
         >
           {children}
         </div>
-        <NextChapter fromId={id} />
       </div>
     </section>
   )

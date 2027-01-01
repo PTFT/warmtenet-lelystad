@@ -19,7 +19,6 @@ import {
 } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { HouseIcon } from './HouseIcons.tsx'
-import { NextChapter } from './NextChapter.tsx'
 import { SourceCite } from './SourceCite.tsx'
 
 export function Calculator() {
@@ -66,11 +65,8 @@ export function Calculator() {
     <section className="section" id="rekentool" aria-labelledby="rekentool-title">
       <div className="wrap">
         <div className="section-head">
-          <p className="section-index">02</p>
-          <div>
-            <h2 id="rekentool-title">{messages.calc.title}</h2>
-            <p className="lede">{messages.calc.lede}</p>
-          </div>
+          <h2 id="rekentool-title">{messages.calc.title}</h2>
+          <p className="lede">{messages.calc.lede}</p>
         </div>
 
         <div className="calc">
@@ -171,20 +167,16 @@ export function Calculator() {
               </p>
             </div>
 
-            <dl className="lines lines-summary">
-              <div>
-                <dt>{messages.calc.year2026}</dt>
-                <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
-              </div>
-              <div>
-                <dt>{messages.calc.year2027}</dt>
-                <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
-              </div>
-            </dl>
-
-            <div className="bars" aria-hidden="true">
-              <Bar label="2026" cents={result.year2026} max={maxBar} tone="ink" locale={locale} />
-              <Bar label="2027" cents={result.year2027} max={maxBar} tone="heat" locale={locale} />
+            <div className="bars">
+              <Bar label="2026" cents={result.year2026} max={maxBar} locale={locale} />
+              <Bar
+                label="2027"
+                cents={result.year2027}
+                max={maxBar}
+                baseCents={result.year2026}
+                increaseLabel={`${signedEuroWholeFromCents(result.extraYear, locale)} (${formatPercent(result.extraPercent, 1, locale)})`}
+                locale={locale}
+              />
             </div>
           </div>
         </div>
@@ -255,7 +247,6 @@ export function Calculator() {
             <p className="fine">{messages.calc.suppliersFine}</p>
           </div>
         </div>
-        <NextChapter fromId="rekentool" />
       </div>
     </section>
   )
@@ -269,23 +260,37 @@ function Bar({
   label,
   cents,
   max,
-  tone,
+  baseCents,
+  increaseLabel,
   locale,
 }: {
   label: string
   cents: number
   max: number
-  tone: 'ink' | 'heat'
+  baseCents?: number
+  increaseLabel?: string
   locale: 'nl' | 'en'
 }) {
-  const width = Math.max(8, (cents / max) * 100)
+  const width = max > 0 ? (cents / max) * 100 : 0
+  const baseShare =
+    baseCents !== undefined && cents > 0 ? Math.min(100, (baseCents / cents) * 100) : 100
+  const riseShare = Math.max(0, 100 - baseShare)
+
   return (
-    <div className={`bar bar-${tone}`}>
+    <div className={baseCents === undefined ? 'bar' : 'bar bar-stacked'}>
       <span className="bar-label">{label}</span>
       <span className="bar-track">
-        <span className="bar-fill" style={{ width: `${width}%` }} />
+        {baseCents === undefined ? (
+          <span className="bar-fill" style={{ width: `${width}%` }} />
+        ) : (
+          <span className="bar-stack" style={{ width: `${width}%` }}>
+            <span className="bar-fill bar-base" style={{ width: `${baseShare}%` }} />
+            <span className="bar-fill bar-rise" style={{ width: `${riseShare}%` }} />
+          </span>
+        )}
       </span>
       <span className="num bar-value">{euroFromCents(cents, locale)}</span>
+      {increaseLabel ? <span className="bar-rise-label">{increaseLabel}</span> : null}
     </div>
   )
 }

@@ -32,7 +32,6 @@ export function Closing() {
     <section className="section closing" id="doen" aria-labelledby="doen-title">
       <div className="wrap">
         <div className="closing-card">
-          <p className="section-index">10</p>
           <h2 id="doen-title">{messages.closing.title}</h2>
           <p>{messages.closing.body}</p>
           <div className="closing-actions">

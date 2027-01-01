@@ -9,7 +9,6 @@ export function Tariffs() {
   return (
     <Section
       id="tarieven"
-      index="04"
       title={messages.tariffs.title}
       summary={messages.tariffs.summary}
       lede={messages.tariffs.lede}

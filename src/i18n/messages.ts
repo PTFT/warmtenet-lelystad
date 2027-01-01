@@ -15,7 +15,6 @@ export type Messages = {
   chapterMenu: string
   chapterMenuClose: string
   chapterProgress: (current: string, total: string, label: string) => string
-  nextChapter: (index: string, label: string) => string
   showCalculation: string
   hideCalculation: string
   showDetails: string
@@ -42,7 +41,6 @@ export type Messages = {
   scrollHint: string
   opensNewTab: string
   hero: {
-    kicker: string
     title: string
     deck: (
       from: string,
@@ -78,7 +76,6 @@ export type Messages = {
     ctaPrimary: string
     ctaSecondary: string
     video: {
-      heading: string
       invite: string
       playAria: string
       caption: string
@@ -300,7 +297,6 @@ export const nl: Messages = {
   chapterMenu: 'Hoofdstukken',
   chapterMenuClose: 'Sluit hoofdstukken',
   chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
-  nextChapter: (index, label) => `Volgende: ${index} ${label}`,
   showCalculation: 'Hoe is dit berekend?',
   hideCalculation: 'Verberg berekening',
   showDetails: 'Toon details',
@@ -327,7 +323,6 @@ export const nl: Messages = {
   scrollHint: 'Op een smal scherm veeg je de tabel opzij.',
   opensNewTab: ' (opent in een nieuw tabblad)',
   hero: {
-    kicker: 'Waarom',
     title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
@@ -408,8 +403,7 @@ export const nl: Messages = {
     ctaPrimary: 'Reken het zelf uit',
     ctaSecondary: 'Bekijk tarieven',
     video: {
-      heading: 'De centrale in beeld',
-      invite: 'Bekijk de centrale in beeld (0:50)',
+      invite: 'Bekijk de centrale in beeld',
       playAria: 'Speel de video af: Bekijk de centrale in beeld (0:50)',
       caption:
         'Korte bedrijfsfilm (2019) van installatiebouwer HoSt over de Primco-warmtecentrale in Lelystad, waar snoeihout wordt omgezet in warmte voor het warmtenet.',
@@ -444,7 +438,7 @@ export const nl: Messages = {
     extraTitle: (from, to) => `Van ${from} naar ${to}`,
     extraDetail: (year, month, percent) =>
       `${year} per jaar, ongeveer ${month} per maand (${percent}).`,
-    year2026: 'Jaarkosten 2026 (Ennatuurlijk / ACM-maximum)',
+    year2026: 'Jaarkosten 2026 (Ennatuurlijk)',
     year2027: 'Jaarkosten 2027 (Ennatuurlijk)',
     extraYear: 'Extra kosten in 2027, per jaar',
     extraMonth: 'Extra kosten in 2027, per maand',
@@ -628,7 +622,7 @@ export const nl: Messages = {
         paragraphs: [
           'Ja. Voor sommige projecten gelden afwijkende afspraken. Anders geldt één landelijk standaardtarief.',
           'Je eigen tarief staat vanaf 1 januari in Mijn Warmte.',
-          'Radio Lelystad meldde op 4 december 2026 dat de PVV-fractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
+          'Radio Lelystad meldde op 4 december 2026 dat een gemeenteraadsfractie schriftelijke vragen stelde over betaalbaarheid, invloed van de gemeente op de prijzen en harde kostenafspraken.',
         ],
       },
       {
@@ -710,7 +704,7 @@ export const nl: Messages = {
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
   footer: {
-    updated: 'Laatst bijgewerkt: december 2026',
+    updated: 'Laatst bijgewerkt: januari 2027',
     body: 'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet. Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
     contactBefore: 'Vragen of opmerkingen kunnen worden gestuurd naar',
     contactEmail: 'info@warmtenet-lelystad.nl',
@@ -735,7 +729,6 @@ export const en: Messages = {
   chapterMenu: 'Chapters',
   chapterMenuClose: 'Close chapters',
   chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
-  nextChapter: (index, label) => `Next: ${index} ${label}`,
   showCalculation: 'How is this calculated?',
   hideCalculation: 'Hide calculation',
   showDetails: 'Show details',
@@ -762,7 +755,6 @@ export const en: Messages = {
   scrollHint: 'On a narrow screen, swipe the table sideways.',
   opensNewTab: ' (opens in a new tab)',
   hero: {
-    kicker: 'Why',
     title: 'Your heating bill rises sharply in 2027. Is that fair?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
@@ -843,8 +835,7 @@ export const en: Messages = {
     ctaPrimary: 'Work it out yourself',
     ctaSecondary: 'View tariffs',
     video: {
-      heading: 'The plant on film',
-      invite: 'See the plant in action (0:50)',
+      invite: 'See the plant in action',
       playAria: 'Play the video: See the plant in action (0:50)',
       caption:
         'Short promotional clip (2019) by plant builder HoSt showing the Primco biomass heating plant in Lelystad, which turns local prunings into district heat.',
@@ -879,7 +870,7 @@ export const en: Messages = {
     extraTitle: (from, to) => `From ${from} to ${to}`,
     extraDetail: (year, month, percent) =>
       `${year} per year, about ${month} per month (${percent}).`,
-    year2026: 'Annual costs 2026 (Ennatuurlijk / ACM maximum)',
+    year2026: 'Annual costs 2026 (Ennatuurlijk)',
     year2027: 'Annual costs 2027 (Ennatuurlijk)',
     extraYear: 'Extra costs in 2027, per year',
     extraMonth: 'Extra costs in 2027, per month',
@@ -1063,7 +1054,7 @@ export const en: Messages = {
         paragraphs: [
           'Yes. Some projects have different agreements. Otherwise one national standard tariff applies.',
           'Your own tariff is listed in Mijn Warmte from 1 January.',
-          'On 4 December 2026 Radio Lelystad reported that the PVV council group asked written questions about affordability, municipal influence on prices and firm cost agreements.',
+          'On 4 December 2026 Radio Lelystad reported that a municipal council party asked written questions about affordability, municipal influence on prices and firm cost agreements.',
         ],
       },
       {
@@ -1145,7 +1136,7 @@ export const en: Messages = {
     cite: (number, title) => `Source ${number}: ${title}`,
   },
   footer: {
-    updated: 'Last updated: December 2026',
+    updated: 'Last updated: January 2027',
     body: 'This site was made by residents of Warande to provide independent information and context on the heat network price increase. Based on public sources; not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
     contactBefore: 'Questions or comments can be sent to',
     contactEmail: 'info@warmtenet-lelystad.nl',

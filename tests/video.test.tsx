@@ -47,10 +47,12 @@ describe('plant video facade', () => {
     const play = screen.getByRole('button', { name: nl.hero.video.playAria })
     expect(heroSection().contains(play)).toBe(true)
     expect(document.getElementById('opwekking')?.querySelector('.plant-video')).toBeNull()
-    expect(screen.getByRole('heading', { name: nl.hero.video.heading })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'De centrale in beeld' })).toBeNull()
     expect(screen.getByText(nl.hero.video.invite)).toBeTruthy()
     expect(screen.getByText(nl.hero.video.caption)).toBeTruthy()
     expect(screen.getByText(nl.hero.video.duration)).toBeTruthy()
+    expect(play.textContent?.match(/0:50/g)).toHaveLength(1)
+    expect(heroSection().querySelector('.hero-media-card')?.contains(play)).toBe(true)
     expect(play.querySelector('img')?.getAttribute('src')).toMatch(
       /host-lelystad-heating-plant/,
     )
@@ -106,12 +108,14 @@ describe('plant video facade', () => {
 
     await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
 
-    expect(screen.getByRole('heading', { name: en.hero.video.heading })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'The plant on film' })).toBeNull()
     const play = screen.getByRole('button', { name: en.hero.video.playAria })
     expect(heroSection().contains(play)).toBe(true)
     expect(document.getElementById('opwekking')?.querySelector('.plant-video')).toBeNull()
     expect(screen.getByText(en.hero.video.invite)).toBeTruthy()
     expect(screen.getByText(en.hero.video.caption)).toBeTruthy()
+    expect(play.textContent?.match(/0:50/g)).toHaveLength(1)
+    expect(heroSection().querySelector('.hero-media-card')?.contains(play)).toBe(true)
     expect(youtubeIframe()).toBeNull()
 
     await user.click(screen.getByRole('button', { name: en.showAllSources(26) }))
