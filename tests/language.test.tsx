@@ -82,7 +82,7 @@ describe('language switcher', () => {
     expect(screen.getByText('Nieuwe wet:')).toBeTruthy()
     expect(
       screen.getByText(
-        'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat is in meerderheid publiek.',
+        'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat moet op termijn in meerderheid publiek zijn.',
       ),
     ).toBeTruthy()
     expect(screen.getByText('Ongelijk:')).toBeTruthy()
@@ -295,7 +295,7 @@ describe('language switcher', () => {
     expect(screen.getByText('New law:')).toBeTruthy()
     expect(
       screen.getByText(
-        'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which is majority publicly owned.',
+        'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which must eventually be majority publicly owned.',
       ),
     ).toBeTruthy()
     expect(screen.getByText('Unequal:')).toBeTruthy()

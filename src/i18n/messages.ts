@@ -357,7 +357,7 @@ export const nl: Messages = {
       },
       {
         lead: 'Nieuwe wet:',
-        text: 'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat is in meerderheid publiek.',
+        text: 'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat moet op termijn in meerderheid publiek zijn.',
         cite: 'rijksoverheid',
       },
       {
@@ -777,7 +777,7 @@ export const en: Messages = {
       },
       {
         lead: 'New law:',
-        text: 'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which is majority publicly owned.',
+        text: 'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which must eventually be majority publicly owned.',
         cite: 'rijksoverheid',
       },
       {
