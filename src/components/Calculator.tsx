@@ -36,7 +36,7 @@ export function Calculator() {
   const [selectedHouse, setSelectedHouse] = useState<HouseTypeId | null>(null)
 
   const result = breakdown(gj, Math.round(rate * 100))
-  const maxBar = Math.max(result.year2026, result.year2027, result.costBased)
+  const maxBar = Math.max(result.year2026, result.year2027)
   const gjLabel = formatGj(gj, locale)
 
   if (draftLocale !== locale) {
@@ -127,13 +127,6 @@ export function Calculator() {
             <div className="bars" aria-hidden="true">
               <Bar label="2026" cents={result.year2026} max={maxBar} tone="ink" locale={locale} />
               <Bar label="2027" cents={result.year2027} max={maxBar} tone="heat" locale={locale} />
-              <Bar
-                label={messages.calc.barCosts}
-                cents={result.costBased}
-                max={maxBar}
-                tone="pine"
-                locale={locale}
-              />
             </div>
           </div>
 
@@ -367,7 +360,7 @@ function Bar({
   label: string
   cents: number
   max: number
-  tone: 'ink' | 'heat' | 'pine'
+  tone: 'ink' | 'heat'
   locale: 'nl' | 'en'
 }) {
   const width = Math.max(8, (cents / max) * 100)

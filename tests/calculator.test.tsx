@@ -100,6 +100,8 @@ describe('calculator house-type cards', () => {
     expect(screen.getAllByText(nl.calc.houses.flat).length).toBeGreaterThan(0)
     expect(screen.getAllByText(euroFromCents(result.year2026, 'nl')).length).toBeGreaterThan(0)
     expect(screen.getAllByText(euroFromCents(result.year2027, 'nl')).length).toBeGreaterThan(0)
+    expect(document.querySelectorAll('#rekentool .bar')).toHaveLength(2)
+    expect(document.querySelector('#rekentool .bar-pine')).toBeNull()
   })
 
   it('deselects the house card when the slider moves', async () => {

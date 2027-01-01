@@ -128,7 +128,6 @@ export type Messages = {
     extraMonth: string
     extraMonthFormula: string
     extraPercent: string
-    barCosts: string
     gapTitle: string
     gapLead: (rate: string, fixed: string, total: string) => string
     gapBody: (gap: string, perGj: string, gj: string) => string
@@ -471,7 +470,6 @@ export const nl: Messages = {
     extraMonth: 'Extra kosten in 2027, per maand',
     extraMonthFormula: 'Jaarbedrag gedeeld door 12',
     extraPercent: 'Extra kosten in 2027, in procenten',
-    barCosts: 'Kosten',
     gapTitle: 'Verschil door de gasprijskoppeling',
     gapLead: (rate, fixed, total) =>
       `Bij ${rate} per GJ plus ${fixed} vastrecht kost dezelfde warmte ${total} per jaar.`,
@@ -908,7 +906,6 @@ export const en: Messages = {
     extraMonth: 'Extra costs in 2027, per month',
     extraMonthFormula: 'Annual amount divided by 12',
     extraPercent: 'Extra costs in 2027, as a percentage',
-    barCosts: 'Costs',
     gapTitle: 'Difference due to the gas-price link',
     gapLead: (rate, fixed, total) =>
       `At ${rate} per GJ plus a standing charge of ${fixed}, the same heat costs ${total} per year.`,
