@@ -69,6 +69,10 @@ describe('chapter illustrations', () => {
     expect(
       document.querySelector('#prijsvraag .chapter-art svg')?.getAttribute('aria-label'),
     ).toBe(nl.bridge.artAlt)
+    expect(
+      document.querySelector('#tarieven .chapter-art svg')?.getAttribute('aria-label'),
+    ).toBe(nl.tariffs.artAlt)
+    expect(document.querySelector('#tarieven .chapter-art svg')?.textContent).toContain('ACM max')
   })
 
   it('updates the Prijsvraag illustration alt text in English', async () => {
@@ -79,6 +83,9 @@ describe('chapter illustrations', () => {
     expect(
       document.querySelector('#prijsvraag .chapter-art svg')?.getAttribute('aria-label'),
     ).toBe(en.bridge.artAlt)
+    expect(
+      document.querySelector('#tarieven .chapter-art svg')?.getAttribute('aria-label'),
+    ).toBe(en.tariffs.artAlt)
   })
 
   it('keeps the chapter illustration visible when the details are collapsed on a phone', () => {

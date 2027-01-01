@@ -100,16 +100,22 @@ function TariffArt() {
   return (
     <g fill="none" stroke={ink} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
       <path d="M18 78h324" />
-      <rect x="78" y="22" width="118" height="56" rx="6" fill={leafLight} />
-      {[90, 106, 122, 138, 154, 170].map((x) => (
-        <rect key={x} x={x} y="30" width="8" height="40" rx="3" fill={canvas} />
-      ))}
-      <rect x="70" y="40" width="10" height="8" rx="2" fill={leaf} />
-      <rect x="194" y="40" width="10" height="8" rx="2" fill={leaf} />
-      <rect x="226" y="28" width="58" height="42" rx="5" fill={canvas} />
-      <path d="M236 40h38M236 50h28M236 60h22" stroke={leafDark} />
-      <circle cx="292" cy="58" r="14" fill={leaf} />
-      <circle cx="292" cy="58" r="7" fill={leafLight} />
+      <path d="M36 24h288" stroke={heat} strokeWidth="1.8" strokeDasharray="7 6" />
+      <path d="M36 18v12M324 18v12" stroke={heat} strokeWidth="1.8" />
+      <text
+        x="36"
+        y="15"
+        fill={ink}
+        stroke="none"
+        fontFamily="Inter, Segoe UI, sans-serif"
+        fontSize="11"
+        fontWeight="700"
+      >
+        ACM max
+      </text>
+      <rect x="108" y="46" width="36" height="32" rx="3" fill={leafLight} />
+      <rect x="162" y="24" width="36" height="54" rx="3" fill={heat} />
+      <rect x="216" y="54" width="36" height="24" rx="3" fill={leaf} />
     </g>
   )
 }

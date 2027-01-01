@@ -134,6 +134,7 @@ export type Messages = {
   }
   tariffs: {
     title: string
+    artAlt: string
     summary: string
     lede: string
     caption: string
@@ -466,6 +467,7 @@ export const nl: Messages = {
   },
   tariffs: {
     title: 'Tarieven 2026 en 2027',
+    artAlt: 'Het ACM-tarief is een maximum: leveranciers mogen eronder blijven, maar niet erboven.',
     summary: 'Ennatuurlijk rekent in 2027 het volle ACM-maximum, inclusief btw.',
     lede: 'Inclusief btw. Hieronder de drie grote leveranciers.',
     caption: 'Ennatuurlijk standaardtarief, inclusief btw, gelijk aan het ACM-maximum',
@@ -878,6 +880,7 @@ export const en: Messages = {
   },
   tariffs: {
     title: 'Tariffs 2026 and 2027',
+    artAlt: 'The ACM tariff is a maximum: suppliers may charge less, but not more.',
     summary: 'In 2027 Ennatuurlijk charges the full ACM maximum, including VAT.',
     lede: 'Including VAT. The three large suppliers are below.',
     caption: 'Ennatuurlijk standard tariff, including VAT, equal to the ACM maximum',
