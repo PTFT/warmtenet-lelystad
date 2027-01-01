@@ -67,24 +67,42 @@ describe('language switcher', () => {
     ).toHaveLength(2)
     expect(screen.getByRole('heading', { name: 'Wat je moet weten' })).toBeTruthy()
     expect(screen.getByText('Monopolie:')).toBeTruthy()
+    expect(screen.getByText('bewoners zijn verplicht aangesloten', { exact: false })).toBeTruthy()
     expect(
-      screen.getByText('bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.'),
+      screen.getByText('en kunnen niet overstappen naar een andere leverancier.', { exact: false }),
     ).toBeTruthy()
     expect(
       screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
     ).toBeTruthy()
+    expect(screen.queryByText('Efficiënt:')).toBeNull()
     expect(screen.getByText('Duurzaam:')).toBeTruthy()
     expect(
       screen.getByText(
-        'de biomassacentrale levert 96% van de warmte in Warande uit lokale houtsnippers, met maximaal 4% aardgas.',
+        'één duurzame bron verwarmt alle aangesloten woningen, in plaats van een gasketel per huis.',
+        { exact: false },
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Ongelijk:')).toBeTruthy()
     expect(
       screen.getByText(
-        'voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van €903,53 per jaar.',
+        'In Warande komt 96% van de warmte uit lokale houtsnippers, met maximaal 4% aardgas.',
+        { exact: false },
       ),
     ).toBeTruthy()
+    expect(screen.getByText('Nieuwe wet:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat moet op termijn in meerderheid publiek zijn.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Vastrecht:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Alleen woningen op het warmtenet betalen vastrecht: €903,53 per jaar in 2027. Woningen in Warande zonder aansluiting betalen dat niet.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Vastrecht:').closest('li')?.textContent).toMatch(
+      /Alleen woningen op het warmtenet betalen vastrecht: €903,53 per jaar in 2027\. Woningen in Warande zonder aansluiting betalen dat niet\.\s*\[5\]/,
+    )
     expect(screen.getByText('Warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
     expect(
       screen.getByText(
@@ -275,23 +293,43 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: 'What you need to know' })).toBeTruthy()
     expect(screen.getByText('Monopoly:')).toBeTruthy()
     expect(
-      screen.getByText('residents are required to be connected and cannot switch to another supplier.'),
+      screen.getByText('residents are required to be connected', { exact: false }),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('and cannot switch to another supplier.', { exact: false }),
     ).toBeTruthy()
     expect(
       screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),
     ).toBeTruthy()
+    expect(screen.queryByText('Efficient:')).toBeNull()
     expect(screen.getByText('Sustainable:')).toBeTruthy()
     expect(
       screen.getByText(
-        "the biomass plant supplies 96% of Warande's heat from local wood chips, with at most 4% natural gas.",
+        'one sustainable source heats all connected homes instead of a gas boiler in every house.',
+        { exact: false },
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Unequal:')).toBeTruthy()
     expect(
       screen.getByText(
-        'For homes in Warande without a heat-network connection, there is no fixed charge of €903.53 per year from 2027.',
+        "In Warande, 96% of the heat comes from local wood chips, with at most 4% natural gas.",
+        { exact: false },
       ),
     ).toBeTruthy()
+    expect(screen.getByText('New law:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which must eventually be majority publicly owned.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Fixed charge:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Only homes on the heat network pay a fixed charge: €903.53 per year in 2027. Homes in Warande without a connection do not.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Fixed charge:').closest('li')?.textContent).toMatch(
+      /Only homes on the heat network pay a fixed charge: €903\.53 per year in 2027\. Homes in Warande without a connection do not\.\s*\[5\]/,
+    )
     expect(
       screen.getByText('Heat pumps do raise the risk of grid congestion', { exact: false }),
     ).toBeTruthy()

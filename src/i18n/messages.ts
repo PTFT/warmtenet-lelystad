@@ -335,16 +335,29 @@ export const nl: Messages = {
     points: (vat, fixedCharge, biomass, gas) => [
       {
         lead: 'Monopolie:',
-        text: 'bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.',
-      },
-      {
-        lead: 'Efficiënt:',
-        text: 'collectief verwarmen is efficiënter dan elke woning apart verwarmen.',
+        segments: [
+          {
+            text: 'bewoners zijn verplicht aangesloten',
+            cite: 'warande',
+          },
+          {
+            text: ' en kunnen niet overstappen naar een andere leverancier.',
+            cite: 'consuwijzer',
+          },
+        ],
       },
       {
         lead: 'Duurzaam:',
-        text: `de biomassacentrale levert ${biomass}% van de warmte in Warande uit lokale houtsnippers, met maximaal ${gas}% aardgas.`,
-        cite: 'etiket',
+        segments: [
+          {
+            text: 'één duurzame bron verwarmt alle aangesloten woningen, in plaats van een gasketel per huis.',
+            cite: 'rijksoverheid',
+          },
+          {
+            text: ` In Warande komt ${biomass}% van de warmte uit lokale houtsnippers, met maximaal ${gas}% aardgas.`,
+            cite: 'etiket',
+          },
+        ],
       },
       {
         lead: 'Minder netcongestie:',
@@ -356,14 +369,19 @@ export const nl: Messages = {
         cite: 'acm',
       },
       {
+        lead: 'Nieuwe wet:',
+        text: 'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat moet op termijn in meerderheid publiek zijn.',
+        cite: 'rijksoverheid',
+      },
+      {
         lead: 'Btw:',
         text: `over dat hogere tarief rekent de overheid ook nog ${vat}% btw, dus de schatkist verdient mee.`,
       },
       {
-        lead: 'Ongelijk:',
+        lead: 'Vastrecht:',
         segments: [
           {
-            text: `voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van ${fixedCharge} per jaar.`,
+            text: `Alleen woningen op het warmtenet betalen vastrecht: ${fixedCharge} per jaar in 2027. Woningen in Warande zonder aansluiting betalen dat niet.`,
             cite: 'acm',
           },
           {
@@ -633,7 +651,7 @@ export const nl: Messages = {
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 24 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 26 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -684,6 +702,10 @@ export const nl: Messages = {
         'Netbeheer Nederland – Warmtepompen in warmtenetwijken verhogen de kans op netcongestie (13 feb 2025)',
       'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025':
         'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
+      'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte':
+        'Rijksoverheid – Wet collectieve warmte vanaf 1 januari 2027',
+      'https://www.consuwijzer.nl/node/1724':
+        'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -748,16 +770,29 @@ export const en: Messages = {
     points: (vat, fixedCharge, biomass, gas) => [
       {
         lead: 'Monopoly:',
-        text: 'residents are required to be connected and cannot switch to another supplier.',
-      },
-      {
-        lead: 'Efficient:',
-        text: 'collective heating is more efficient than heating each home separately.',
+        segments: [
+          {
+            text: 'residents are required to be connected',
+            cite: 'warande',
+          },
+          {
+            text: ' and cannot switch to another supplier.',
+            cite: 'consuwijzer',
+          },
+        ],
       },
       {
         lead: 'Sustainable:',
-        text: `the biomass plant supplies ${biomass}% of Warande's heat from local wood chips, with at most ${gas}% natural gas.`,
-        cite: 'etiket',
+        segments: [
+          {
+            text: 'one sustainable source heats all connected homes instead of a gas boiler in every house.',
+            cite: 'rijksoverheid',
+          },
+          {
+            text: ` In Warande, ${biomass}% of the heat comes from local wood chips, with at most ${gas}% natural gas.`,
+            cite: 'etiket',
+          },
+        ],
       },
       {
         lead: 'Less grid congestion:',
@@ -769,14 +804,19 @@ export const en: Messages = {
         cite: 'acm',
       },
       {
+        lead: 'New law:',
+        text: 'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which must eventually be majority publicly owned.',
+        cite: 'rijksoverheid',
+      },
+      {
         lead: 'VAT:',
         text: `the government also charges ${vat}% VAT on that higher tariff, so the treasury earns along.`,
       },
       {
-        lead: 'Unequal:',
+        lead: 'Fixed charge:',
         segments: [
           {
-            text: `For homes in Warande without a heat-network connection, there is no fixed charge of ${fixedCharge} per year from 2027.`,
+            text: `Only homes on the heat network pay a fixed charge: ${fixedCharge} per year in 2027. Homes in Warande without a connection do not.`,
             cite: 'acm',
           },
           {
@@ -1046,7 +1086,7 @@ export const en: Messages = {
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 24 public publications.',
+    summary: 'The figures on this page come from 26 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1097,6 +1137,10 @@ export const en: Messages = {
         'Netbeheer Nederland – Heat pumps in heat-network districts raise the chance of grid congestion (13 Feb 2025)',
       'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025':
         'Gasunie Transport Services – More gas transport in 2025: extra gas to power plants on cold winter days (12 Jan 2026)',
+      'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte':
+        'Government of the Netherlands – Collective Heat Act from 1 January 2027',
+      'https://www.consuwijzer.nl/node/1724':
+        'ACM ConsuWijzer – Your rights with district heating and block heating',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },

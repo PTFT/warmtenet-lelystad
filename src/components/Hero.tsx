@@ -2,12 +2,15 @@ import { breakdown } from '../calc.ts'
 import { EXAMPLE_GJ } from '../chapters.ts'
 import {
   acmMaximumCitationHref,
+  consuwijzerHeatCitationHref,
   costStack,
   gasunieWinterCitationHref,
   heat,
   heatLabelCitationHref,
   money,
   netbeheerCongestionCitationHref,
+  radioLelystadWarandeCitationHref,
+  rijksoverheidWcwCitationHref,
 } from '../figures.ts'
 import {
   changePercent,
@@ -25,6 +28,9 @@ function citationHref(cite: string): string {
   if (cite === 'netbeheer') return netbeheerCongestionCitationHref
   if (cite === 'gasunie') return gasunieWinterCitationHref
   if (cite === 'etiket') return heatLabelCitationHref
+  if (cite === 'rijksoverheid') return rijksoverheidWcwCitationHref
+  if (cite === 'warande') return radioLelystadWarandeCitationHref
+  if (cite === 'consuwijzer') return consuwijzerHeatCitationHref
   throw new Error(`Unknown citation: ${cite}`)
 }
 

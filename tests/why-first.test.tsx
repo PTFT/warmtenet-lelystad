@@ -86,7 +86,7 @@ describe('why-first page structure', () => {
     const user = userEvent.setup()
     renderApp()
 
-    expect(sources).toHaveLength(24)
+    expect(sources).toHaveLength(26)
     await user.click(
       screen.getByRole('button', {
         name: nl.faq.items.find((item) => item.id === 'locatie')!.question,
@@ -107,10 +107,12 @@ describe('why-first page structure', () => {
     )
     const warande = sourceNumber(radioLelystadWarandeCitationHref)
     expect(warande).toBe(22)
-    expect(
-      screen.getByRole('link', {
-        name: nl.sources.cite(warande, nl.sources.titles[radioLelystadWarandeCitationHref]),
-      }),
-    ).toHaveProperty('hash', `#${sourceAnchorId(warande)}`)
+    const warandeCites = screen.getAllByRole('link', {
+      name: nl.sources.cite(warande, nl.sources.titles[radioLelystadWarandeCitationHref]),
+    })
+    expect(warandeCites).toHaveLength(2)
+    for (const cite of warandeCites) {
+      expect(cite).toHaveProperty('hash', `#${sourceAnchorId(warande)}`)
+    }
   })
 })

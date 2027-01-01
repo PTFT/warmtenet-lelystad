@@ -247,6 +247,14 @@ export const sources = [
       'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
     href: 'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025',
   },
+  {
+    title: 'Rijksoverheid – Wet collectieve warmte vanaf 1 januari 2027',
+    href: 'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte',
+  },
+  {
+    title: 'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
+    href: 'https://www.consuwijzer.nl/node/1724',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -289,6 +297,11 @@ export const gasunieWinterCitationHref =
 
 export const heatLabelCitationHref =
   'https://ennatuurlijk.nl/sites/default/files/2026-05/Cijfers%20warmte-etiketten%202025.pdf'
+
+export const rijksoverheidWcwCitationHref =
+  'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte'
+
+export const consuwijzerHeatCitationHref = 'https://www.consuwijzer.nl/node/1724'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)
