@@ -52,52 +52,56 @@ export function Hero() {
           {messages.independenceRest}
         </p>
         <p className="section-index">01 · {messages.hero.kicker}</p>
-        <h1 id="paginatitel">{messages.hero.title}</h1>
-        <p className="deck">
-          {messages.hero.deck(
-            euroFromCents(money.gj2026, locale),
-            euroFromCents(money.gj2027, locale),
-            gjChangeRounded,
-            EXAMPLE_GJ,
-            euroWholeFromCents(example.extraYear, locale),
-            euroWholeFromCents(example.year2026, locale),
-            euroWholeFromCents(example.year2027, locale),
-          )}
-        </p>
-        <h2 className="hero-points-heading">{messages.hero.pointsHeading}</h2>
-        <ul className="hero-points">
-          {messages.hero
-            .points(
-              costStack.vat,
-              euroFromCents(money.acmFixed2027, locale),
-              heat.y2025.biomass,
-              heat.y2025.gas,
-            )
-            .map((point) => (
-            <li key={point.lead}>
-              <strong>{point.lead}</strong>{' '}
-              {point.segments
-                ? point.segments.map((segment) => (
-                    <span key={segment.text}>
-                      {segment.text}
-                      {segment.cite ? (
-                        <>
-                          {' '}
-                          <SourceCite href={citationHref(segment.cite)} />
-                        </>
-                      ) : null}
-                    </span>
-                  ))
-                : point.text}
-              {point.cite ? (
-                <>
-                  {' '}
-                  <SourceCite href={citationHref(point.cite)} />
-                </>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <div className="hero-intro-copy">
+          <h1 id="paginatitel">{messages.hero.title}</h1>
+          <p className="deck">
+            {messages.hero.deck(
+              euroFromCents(money.gj2026, locale),
+              euroFromCents(money.gj2027, locale),
+              gjChangeRounded,
+              EXAMPLE_GJ,
+              euroWholeFromCents(example.extraYear, locale),
+              euroWholeFromCents(example.year2026, locale),
+              euroWholeFromCents(example.year2027, locale),
+            )}
+          </p>
+        </div>
+        <div className="hero-points-panel">
+          <h2 className="hero-points-heading">{messages.hero.pointsHeading}</h2>
+          <ul className="hero-points">
+            {messages.hero
+              .points(
+                costStack.vat,
+                euroFromCents(money.acmFixed2027, locale),
+                heat.y2025.biomass,
+                heat.y2025.gas,
+              )
+              .map((point) => (
+              <li key={point.lead}>
+                <strong>{point.lead}</strong>{' '}
+                {point.segments
+                  ? point.segments.map((segment) => (
+                      <span key={segment.text}>
+                        {segment.text}
+                        {segment.cite ? (
+                          <>
+                            {' '}
+                            <SourceCite href={citationHref(segment.cite)} />
+                          </>
+                        ) : null}
+                      </span>
+                    ))
+                  : point.text}
+                {point.cite ? (
+                  <>
+                    {' '}
+                    <SourceCite href={citationHref(point.cite)} />
+                  </>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="hero-cta">
           <a className="btn btn-primary" href="#rekentool">
             {messages.hero.ctaPrimary}
