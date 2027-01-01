@@ -264,7 +264,7 @@ h3 {
 }
 
 .hero-media-card {
-  margin: 1.05rem 0 0;
+  margin: 2.75rem 0;
   padding: 0.9rem 0.9rem 0.95rem;
   border: 1px solid var(--leaf-light);
   border-radius: 12px;
@@ -330,7 +330,7 @@ h3 {
 }
 
 .hero .fine {
-  margin-top: 0.7rem;
+  margin-top: 0;
   margin-bottom: 0;
 }
 
@@ -2018,6 +2018,7 @@ tbody th {
   }
 
   .hero-media-card {
+    margin-block: 3.25rem;
     padding: 1.05rem 1.1rem 1.1rem;
   }
 
