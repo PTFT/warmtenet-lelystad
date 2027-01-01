@@ -378,7 +378,7 @@ export const nl: Messages = {
         text: `over dat hogere tarief rekent de overheid ook nog ${vat}% btw, dus de schatkist verdient mee.`,
       },
       {
-        lead: 'Ongelijk:',
+        lead: 'Vastrecht:',
         segments: [
           {
             text: `voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van ${fixedCharge} per jaar.`,
@@ -813,7 +813,7 @@ export const en: Messages = {
         text: `the government also charges ${vat}% VAT on that higher tariff, so the treasury earns along.`,
       },
       {
-        lead: 'Unequal:',
+        lead: 'Fixed charge:',
         segments: [
           {
             text: `For homes in Warande without a heat-network connection, there is no fixed charge of ${fixedCharge} per year from 2027.`,

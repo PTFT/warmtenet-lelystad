@@ -94,7 +94,7 @@ describe('language switcher', () => {
         'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw). De gemeente wijst het warmtebedrijf aan; dat moet op termijn in meerderheid publiek zijn.',
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Ongelijk:')).toBeTruthy()
+    expect(screen.getByText('Vastrecht:')).toBeTruthy()
     expect(
       screen.getByText(
         'voor woningen in Warande zonder aansluiting op het warmtenet geldt vanaf 2027 geen vastrecht van €903,53 per jaar.',
@@ -318,7 +318,7 @@ describe('language switcher', () => {
         'since 1 January 2027 the Collective Heat Act (Wcw) applies. The municipality designates the heat company, which must eventually be majority publicly owned.',
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Unequal:')).toBeTruthy()
+    expect(screen.getByText('Fixed charge:')).toBeTruthy()
     expect(
       screen.getByText(
         'For homes in Warande without a heat-network connection, there is no fixed charge of €903.53 per year from 2027.',
