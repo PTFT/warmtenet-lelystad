@@ -79,6 +79,12 @@ describe('language switcher', () => {
         'de biomassacentrale levert 96% van de warmte in Warande uit lokale houtsnippers, met maximaal 4% aardgas.',
       ),
     ).toBeTruthy()
+    expect(screen.getByText('Nieuwe wet:')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw).',
+      ),
+    ).toBeTruthy()
     expect(screen.getByText('Ongelijk:')).toBeTruthy()
     expect(
       screen.getByText(
@@ -285,6 +291,10 @@ describe('language switcher', () => {
       screen.getByText(
         "the biomass plant supplies 96% of Warande's heat from local wood chips, with at most 4% natural gas.",
       ),
+    ).toBeTruthy()
+    expect(screen.getByText('New law:')).toBeTruthy()
+    expect(
+      screen.getByText('since 1 January 2027 the Collective Heat Act (Wcw) applies.'),
     ).toBeTruthy()
     expect(screen.getByText('Unequal:')).toBeTruthy()
     expect(

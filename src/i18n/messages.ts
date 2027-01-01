@@ -356,6 +356,11 @@ export const nl: Messages = {
         cite: 'acm',
       },
       {
+        lead: 'Nieuwe wet:',
+        text: 'sinds 1 januari 2027 geldt de Wet collectieve warmte (Wcw).',
+        cite: 'acm',
+      },
+      {
         lead: 'Btw:',
         text: `over dat hogere tarief rekent de overheid ook nog ${vat}% btw, dus de schatkist verdient mee.`,
       },
@@ -766,6 +771,11 @@ export const en: Messages = {
       {
         lead: 'Contradictory:',
         text: 'the government discourages gas, yet bases the maximum tariff for sustainable heat on the gas price.',
+        cite: 'acm',
+      },
+      {
+        lead: 'New law:',
+        text: 'since 1 January 2027 the Collective Heat Act (Wcw) applies.',
         cite: 'acm',
       },
       {
