@@ -60,6 +60,9 @@ describe('sequential reading and progressive disclosure', () => {
     const user = userEvent.setup()
     renderApp()
 
+    expect(document.querySelector('#rekentool .calc-results')?.textContent).not.toContain(
+      nl.calc.year2026,
+    )
     expect(screen.getAllByText(nl.calc.year2026).length).toBeGreaterThan(0)
     expect(nl.calc.year2026).toBe('Jaarkosten 2026 (Ennatuurlijk)')
     expect(screen.queryByText(/ACM-maximum\)/)).toBeNull()
