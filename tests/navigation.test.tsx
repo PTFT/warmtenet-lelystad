@@ -61,6 +61,8 @@ describe('sequential reading and progressive disclosure', () => {
     renderApp()
 
     expect(screen.getAllByText(nl.calc.year2026).length).toBeGreaterThan(0)
+    expect(nl.calc.year2026).toBe('Jaarkosten 2026 (Ennatuurlijk)')
+    expect(screen.queryByText(/ACM-maximum\)/)).toBeNull()
     expect(screen.getAllByText(nl.calc.year2027).length).toBeGreaterThan(0)
     expect(screen.queryByRole('heading', { name: nl.calc.suppliersTitle })).toBeNull()
     expect(document.getElementById('calc-breakdown')?.classList.contains('is-shut')).toBe(
@@ -122,6 +124,8 @@ describe('sequential reading and progressive disclosure', () => {
 
     expect(screen.queryByRole('link', { name: /Next:/ })).toBeNull()
     expect(screen.getByRole('button', { name: en.chapterMenu })).toBeTruthy()
+    expect(en.calc.year2026).toBe('Annual costs 2026 (Ennatuurlijk)')
+    expect(screen.queryByText(/ACM maximum\)/)).toBeNull()
     expect(screen.getByRole('button', { name: en.showCalculation })).toBeTruthy()
     expect(screen.getByRole('button', { name: en.showAllSources(26) })).toBeTruthy()
     expect(screen.getByRole('link', { name: en.hero.ctaPrimary })).toHaveProperty(

@@ -440,7 +440,7 @@ export const nl: Messages = {
     extraTitle: (from, to) => `Van ${from} naar ${to}`,
     extraDetail: (year, month, percent) =>
       `${year} per jaar, ongeveer ${month} per maand (${percent}).`,
-    year2026: 'Jaarkosten 2026 (Ennatuurlijk / ACM-maximum)',
+    year2026: 'Jaarkosten 2026 (Ennatuurlijk)',
     year2027: 'Jaarkosten 2027 (Ennatuurlijk)',
     extraYear: 'Extra kosten in 2027, per jaar',
     extraMonth: 'Extra kosten in 2027, per maand',
@@ -873,7 +873,7 @@ export const en: Messages = {
     extraTitle: (from, to) => `From ${from} to ${to}`,
     extraDetail: (year, month, percent) =>
       `${year} per year, about ${month} per month (${percent}).`,
-    year2026: 'Annual costs 2026 (Ennatuurlijk / ACM maximum)',
+    year2026: 'Annual costs 2026 (Ennatuurlijk)',
     year2027: 'Annual costs 2027 (Ennatuurlijk)',
     extraYear: 'Extra costs in 2027, per year',
     extraMonth: 'Extra costs in 2027, per month',
