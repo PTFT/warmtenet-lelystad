@@ -228,7 +228,7 @@ h3 {
 
 .hero-points-heading {
   margin: 0.7rem 0 0.28rem;
-  font-size: 1.05rem;
+  font-size: clamp(1.0625rem, 1.638vw, 1.3375rem);
 }
 
 .hero-points {
