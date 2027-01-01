@@ -26,6 +26,7 @@ function tariffTable(caption: string) {
 function expectTariffColumnOrder(locale: 'nl' | 'en') {
   const messages = locale === 'nl' ? nl : en
   const table = tariffTable(messages.tariffs.caption)
+  expect(table.classList.contains('tariff-table')).toBe(true)
   const headerRow = within(table).getAllByRole('row')[0]
   expect(cellTexts(headerRow)).toEqual([
     messages.tariffs.item,
@@ -68,6 +69,7 @@ describe('Ennatuurlijk tariff table columns', () => {
     expectTariffColumnOrder('nl')
 
     const suppliers = tariffTable(nl.tariffs.suppliersCaption)
+    expect(suppliers.classList.contains('tariff-table')).toBe(true)
     expect(cellTexts(within(suppliers).getAllByRole('row')[0])).toEqual([
       nl.tariffs.supplier,
       nl.tariffs.perGj,
@@ -87,6 +89,7 @@ describe('Ennatuurlijk tariff table columns', () => {
     expect(nl.tariffs.increase).toBe('Stijging')
 
     const suppliers = tariffTable(en.tariffs.suppliersCaption)
+    expect(suppliers.classList.contains('tariff-table')).toBe(true)
     expect(cellTexts(within(suppliers).getAllByRole('row')[0])).toEqual([
       en.tariffs.supplier,
       en.tariffs.perGj,
