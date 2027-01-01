@@ -97,11 +97,11 @@ describe('language switcher', () => {
     expect(screen.getByText('Vastrecht:')).toBeTruthy()
     expect(
       screen.getByText(
-        'Voor woningen in Warande zonder aansluiting op het warmtenet hoeft geen jaarlijks vastrecht betaald te worden (van €903,53 in 2027).',
+        'Alleen woningen op het warmtenet betalen vastrecht: €903,53 per jaar in 2027. Woningen in Warande zonder aansluiting betalen dat niet.',
       ),
     ).toBeTruthy()
     expect(screen.getByText('Vastrecht:').closest('li')?.textContent).toMatch(
-      /Voor woningen in Warande zonder aansluiting op het warmtenet hoeft geen jaarlijks vastrecht betaald te worden \(van €903,53 in 2027\)\.\s*\[5\]/,
+      /Alleen woningen op het warmtenet betalen vastrecht: €903,53 per jaar in 2027\. Woningen in Warande zonder aansluiting betalen dat niet\.\s*\[5\]/,
     )
     expect(screen.getByText('Warmtepompen verhogen wel de kans op netcongestie', { exact: false })).toBeTruthy()
     expect(
@@ -324,11 +324,11 @@ describe('language switcher', () => {
     expect(screen.getByText('Fixed charge:')).toBeTruthy()
     expect(
       screen.getByText(
-        'Homes in Warande without a heat network connection do not have to pay an annual fixed charge (of €903.53 in 2027).',
+        'Only homes on the heat network pay a fixed charge: €903.53 per year in 2027. Homes in Warande without a connection do not.',
       ),
     ).toBeTruthy()
     expect(screen.getByText('Fixed charge:').closest('li')?.textContent).toMatch(
-      /Homes in Warande without a heat network connection do not have to pay an annual fixed charge \(of €903\.53 in 2027\)\.\s*\[5\]/,
+      /Only homes on the heat network pay a fixed charge: €903\.53 per year in 2027\. Homes in Warande without a connection do not\.\s*\[5\]/,
     )
     expect(
       screen.getByText('Heat pumps do raise the risk of grid congestion', { exact: false }),

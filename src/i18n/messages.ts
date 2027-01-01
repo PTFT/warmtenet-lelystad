@@ -381,7 +381,7 @@ export const nl: Messages = {
         lead: 'Vastrecht:',
         segments: [
           {
-            text: `Voor woningen in Warande zonder aansluiting op het warmtenet hoeft geen jaarlijks vastrecht betaald te worden (van ${fixedCharge} in 2027).`,
+            text: `Alleen woningen op het warmtenet betalen vastrecht: ${fixedCharge} per jaar in 2027. Woningen in Warande zonder aansluiting betalen dat niet.`,
             cite: 'acm',
           },
           {
@@ -816,7 +816,7 @@ export const en: Messages = {
         lead: 'Fixed charge:',
         segments: [
           {
-            text: `Homes in Warande without a heat network connection do not have to pay an annual fixed charge (of ${fixedCharge} in 2027).`,
+            text: `Only homes on the heat network pay a fixed charge: ${fixedCharge} per year in 2027. Homes in Warande without a connection do not.`,
             cite: 'acm',
           },
           {
