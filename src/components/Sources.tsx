@@ -19,7 +19,6 @@ export function Sources() {
   return (
     <Section
       id="bronnen"
-      index="09"
       title={messages.sources.title}
       summary={messages.sources.summary}
       lede={messages.sources.lede}

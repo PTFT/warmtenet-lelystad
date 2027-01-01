@@ -19,7 +19,6 @@ import {
 } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { HouseIcon } from './HouseIcons.tsx'
-import { NextChapter } from './NextChapter.tsx'
 import { SourceCite } from './SourceCite.tsx'
 
 export function Calculator() {
@@ -66,11 +65,8 @@ export function Calculator() {
     <section className="section" id="rekentool" aria-labelledby="rekentool-title">
       <div className="wrap">
         <div className="section-head">
-          <p className="section-index">02</p>
-          <div>
-            <h2 id="rekentool-title">{messages.calc.title}</h2>
-            <p className="lede">{messages.calc.lede}</p>
-          </div>
+          <h2 id="rekentool-title">{messages.calc.title}</h2>
+          <p className="lede">{messages.calc.lede}</p>
         </div>
 
         <div className="calc">
@@ -255,7 +251,6 @@ export function Calculator() {
             <p className="fine">{messages.calc.suppliersFine}</p>
           </div>
         </div>
-        <NextChapter fromId="rekentool" />
       </div>
     </section>
   )

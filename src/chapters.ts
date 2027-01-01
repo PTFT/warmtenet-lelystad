@@ -30,12 +30,6 @@ export function chapterById(id: string) {
   return chapters.find((chapter) => chapter.id === id)
 }
 
-export function nextChapter(id: string) {
-  const index = chapters.findIndex((chapter) => chapter.id === id)
-  if (index < 0 || index >= chapters.length - 1) return null
-  return chapters[index + 1]
-}
-
 export function scrollToSource(number: number) {
   const target = document.getElementById(`source-${number}`)
   if (target && typeof target.scrollIntoView === 'function') {

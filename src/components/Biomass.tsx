@@ -13,7 +13,6 @@ export function Biomass() {
   return (
     <Section
       id="biomassa"
-      index="07"
       title={messages.biomass.title}
       summary={messages.biomass.summary}
       lede={messages.biomass.lede}

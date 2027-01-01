@@ -15,7 +15,6 @@ export type Messages = {
   chapterMenu: string
   chapterMenuClose: string
   chapterProgress: (current: string, total: string, label: string) => string
-  nextChapter: (index: string, label: string) => string
   showCalculation: string
   hideCalculation: string
   showDetails: string
@@ -42,7 +41,6 @@ export type Messages = {
   scrollHint: string
   opensNewTab: string
   hero: {
-    kicker: string
     title: string
     deck: (
       from: string,
@@ -300,7 +298,6 @@ export const nl: Messages = {
   chapterMenu: 'Hoofdstukken',
   chapterMenuClose: 'Sluit hoofdstukken',
   chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
-  nextChapter: (index, label) => `Volgende: ${index} ${label}`,
   showCalculation: 'Hoe is dit berekend?',
   hideCalculation: 'Verberg berekening',
   showDetails: 'Toon details',
@@ -327,7 +324,6 @@ export const nl: Messages = {
   scrollHint: 'Op een smal scherm veeg je de tabel opzij.',
   opensNewTab: ' (opent in een nieuw tabblad)',
   hero: {
-    kicker: 'Waarom',
     title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
@@ -735,7 +731,6 @@ export const en: Messages = {
   chapterMenu: 'Chapters',
   chapterMenuClose: 'Close chapters',
   chapterProgress: (current, total, label) => `${current} / ${total} · ${label}`,
-  nextChapter: (index, label) => `Next: ${index} ${label}`,
   showCalculation: 'How is this calculated?',
   hideCalculation: 'Hide calculation',
   showDetails: 'Show details',
@@ -762,7 +757,6 @@ export const en: Messages = {
   scrollHint: 'On a narrow screen, swipe the table sideways.',
   opensNewTab: ' (opens in a new tab)',
   hero: {
-    kicker: 'Why',
     title: 'Your heating bill rises sharply in 2027. Is that fair?',
     deck: (from, to, change, gj, extra, year2026, year2027) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,

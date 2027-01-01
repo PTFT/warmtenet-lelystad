@@ -110,7 +110,6 @@ main:focus {
   background: var(--surface);
 }
 
-.section-index,
 .kicker {
   margin: 0 0 0.45rem;
   color: var(--leaf-dark);
@@ -121,19 +120,12 @@ main:focus {
 }
 
 .section-head {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.35rem 1rem;
   margin-bottom: 1rem;
   max-width: 42rem;
 }
 
 .section-head h2 {
   margin-bottom: 0.32rem;
-}
-
-.section-head .section-index {
-  margin-top: 0.55rem;
 }
 
 h1,
@@ -226,20 +218,6 @@ h3 {
   color: var(--canvas);
 }
 
-.btn-next {
-  border: 0;
-  background: transparent;
-  color: var(--leaf-dark);
-  padding: 0;
-  min-height: auto;
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.btn-next:hover {
-  color: var(--leaf-dark-hover);
-}
-
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -327,6 +305,14 @@ h3 {
 
 .chapter-details-toggle {
   margin: 0 0 0.5rem;
+}
+
+.hero .fine {
+  margin-bottom: 0;
+}
+
+.section .wrap:has(> .chapter-details[hidden]) > .chapter-details-toggle {
+  margin-bottom: 0;
 }
 
 .chapter-details.is-shut,
@@ -902,14 +888,8 @@ h3 {
 }
 
 .calc-toggle,
-.sources-toggle,
-.next-chapter {
+.sources-toggle {
   margin: 1.35rem 0 0;
-}
-
-.next-chapter {
-  margin-top: 0.75rem;
-  margin-bottom: 0;
 }
 
 .calc-breakdown.is-shut,
@@ -1944,9 +1924,7 @@ tbody th {
     align-items: start;
   }
 
-  .hero .independence-pill,
-  .hero .section-index,
-  .hero .next-chapter {
+  .hero .independence-pill {
     grid-column: 1 / -1;
   }
 
@@ -1961,7 +1939,7 @@ tbody th {
 
   .hero-points-panel {
     grid-column: 2;
-    grid-row: 3 / span 6;
+    grid-row: 2 / span 6;
     padding: 0.35rem 0 0;
   }
 
@@ -2008,10 +1986,6 @@ tbody th {
   .section:has(> .wrap > .chapter-art) > .wrap > .chapter-details,
   .section:has(> .wrap > .chapter-art) > .wrap > .bridge-answers {
     grid-column: 2;
-  }
-
-  .section:has(> .wrap > .chapter-art) > .wrap > .next-chapter {
-    grid-column: 1 / -1;
   }
 
   .section:nth-of-type(even):has(> .wrap > .chapter-art) > .wrap {
@@ -2127,7 +2101,6 @@ tbody th {
   .hero-cta,
   .slider,
   .house-picker,
-  .next-chapter,
   .calc-toggle,
   .sources-toggle {
     display: none;

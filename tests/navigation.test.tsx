@@ -29,20 +29,13 @@ describe('sequential reading and progressive disclosure', () => {
     window.location.hash = ''
   })
 
-  it('shows Dutch next-chapter links for sections 01 through 07', () => {
+  it('keeps chapter titles and drops in-page next-chapter links', () => {
     renderApp()
 
-    for (let index = 0; index < chapters.length - 1; index += 1) {
-      const next = chapters[index + 1]
-      const link = screen.getByRole('link', {
-        name: new RegExp(`${nl.nextChapter(next.index, nl.nav[next.navKey])}`),
-      })
-      expect(link).toHaveProperty('hash', `#${next.id}`)
-    }
-
-    expect(
-      screen.queryByRole('link', { name: /Volgende: 11/ }),
-    ).toBeNull()
+    expect(screen.getByRole('heading', { name: nl.calc.title })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /Volgende:/ })).toBeNull()
+    expect(document.querySelector('.section-index')).toBeNull()
+    expect(document.querySelector('.next-chapter')).toBeNull()
   })
 
   it('opens the chapter menu with all eight numbered chapters', async () => {
@@ -121,17 +114,13 @@ describe('sequential reading and progressive disclosure', () => {
     ).toHaveProperty('href', hostPlantVideoHref)
   })
 
-  it('switches next-chapter, menu and disclosure labels to English', async () => {
+  it('switches menu and disclosure labels to English', async () => {
     const user = userEvent.setup()
     renderApp()
 
     await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
 
-    expect(
-      screen.getByRole('link', {
-        name: new RegExp(en.nextChapter('02', en.nav.rekentool)),
-      }),
-    ).toHaveProperty('hash', '#rekentool')
+    expect(screen.queryByRole('link', { name: /Next:/ })).toBeNull()
     expect(screen.getByRole('button', { name: en.chapterMenu })).toBeTruthy()
     expect(screen.getByRole('button', { name: en.showCalculation })).toBeTruthy()
     expect(screen.getByRole('button', { name: en.showAllSources(26) })).toBeTruthy()

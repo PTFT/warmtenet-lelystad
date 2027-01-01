@@ -19,7 +19,6 @@ import {
   formatPercent,
 } from '../format.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
-import { NextChapter } from './NextChapter.tsx'
 import { PlantVideo } from './PlantVideo.tsx'
 import { SourceCite } from './SourceCite.tsx'
 
@@ -51,7 +50,6 @@ export function Hero() {
           {' '}
           {messages.independenceRest}
         </p>
-        <p className="section-index">01 · {messages.hero.kicker}</p>
         <div className="hero-intro-copy">
           <h1 id="paginatitel">{messages.hero.title}</h1>
           <p className="deck">
@@ -114,7 +112,6 @@ export function Hero() {
         </ul>
         <PlantVideo />
         <p className="fine">{messages.hero.fine}</p>
-        <NextChapter fromId="waarom" />
       </div>
     </section>
   )
