@@ -132,20 +132,21 @@ h1,
 h2 {
   font-family: var(--sans);
   font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
   color: var(--ink);
 }
 
 h1 {
   max-width: 16em;
   margin: 0.2rem 0 1rem;
-  font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.2rem, 2.25vw, 1.7625rem);
 }
 
 h2 {
   margin: 0 0 0.65rem;
-  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-size: clamp(1.0625rem, 1.638vw, 1.3375rem);
+  line-height: 1.22;
 }
 
 h3 {
@@ -227,7 +228,7 @@ h3 {
 
 .hero-points-heading {
   margin: 0.7rem 0 0.28rem;
-  font-size: 1.05rem;
+  font-size: clamp(1.0625rem, 1.638vw, 1.3375rem);
 }
 
 .hero-points {
