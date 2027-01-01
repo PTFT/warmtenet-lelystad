@@ -706,7 +706,7 @@ export const nl: Messages = {
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
   footer: {
-    updated: 'Laatst bijgewerkt: december 2026',
+    updated: 'Laatst bijgewerkt: januari 2027',
     body: 'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet. Gebaseerd op openbare bronnen; niet gelieerd aan Ennatuurlijk, Primco of Gemeente Lelystad. Geen publicatie van een warmteleverancier, de ACM of de gemeente, en geen persoonlijk advies. Op je eigen aansluiting kan een afwijkend tarief gelden; vanaf 1 januari staat dat in Mijn Warmte.',
     contactBefore: 'Vragen of opmerkingen kunnen worden gestuurd naar',
     contactEmail: 'info@warmtenet-lelystad.nl',
@@ -1139,7 +1139,7 @@ export const en: Messages = {
     cite: (number, title) => `Source ${number}: ${title}`,
   },
   footer: {
-    updated: 'Last updated: December 2026',
+    updated: 'Last updated: January 2027',
     body: 'This site was made by residents of Warande to provide independent information and context on the heat network price increase. Based on public sources; not affiliated with Ennatuurlijk, Primco or the Municipality of Lelystad. It is not a publication of a heat supplier, the ACM or the municipality, and it is not personal advice. A different tariff may apply to your own connection; from 1 January that is listed in Mijn Warmte.',
     contactBefore: 'Questions or comments can be sent to',
     contactEmail: 'info@warmtenet-lelystad.nl',

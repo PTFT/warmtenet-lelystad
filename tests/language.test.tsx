@@ -111,7 +111,12 @@ describe('language switcher', () => {
       ),
     ).toBeTruthy()
     expect(nl.footer.body).not.toContain('Monopolie:')
-    expect(screen.getByText(nl.footer.body)).toBeTruthy()
+    expect(document.querySelector('.site-footer')?.textContent).toContain(nl.footer.body)
+    expect(screen.getByRole('link', { name: 'Mijn Warmte' })).toHaveProperty(
+      'href',
+      'https://www.mijnwarmte.nl/',
+    )
+    expect(screen.getByText(nl.footer.updated)).toBeTruthy()
     expect(
       nl.footer.body.startsWith(
         'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
@@ -340,7 +345,12 @@ describe('language switcher', () => {
       ),
     ).toBeTruthy()
     expect(en.footer.body).not.toContain('Monopoly:')
-    expect(screen.getByText(en.footer.body)).toBeTruthy()
+    expect(document.querySelector('.site-footer')?.textContent).toContain(en.footer.body)
+    expect(screen.getByRole('link', { name: 'Mijn Warmte' })).toHaveProperty(
+      'href',
+      'https://www.mijnwarmte.nl/',
+    )
+    expect(screen.getByText(en.footer.updated)).toBeTruthy()
     expect(
       en.footer.body.startsWith(
         'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
@@ -424,7 +434,7 @@ describe('language switcher', () => {
       'href',
       'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming',
     )
-    expect(screen.getByText(en.footer.body)).toBeTruthy()
+    expect(document.querySelector('.site-footer')?.textContent).toContain(en.footer.body)
     expect(
       screen.getAllByRole('link', { name: en.footer.contactEmail })[0],
     ).toHaveProperty('href', `mailto:${en.footer.contactEmail}`)
