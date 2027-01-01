@@ -69,14 +69,14 @@ describe('sequential reading and progressive disclosure', () => {
 
     expect(screen.getAllByText(nl.calc.year2026).length).toBeGreaterThan(0)
     expect(screen.getAllByText(nl.calc.year2027).length).toBeGreaterThan(0)
-    expect(screen.queryByRole('heading', { name: nl.calc.gapTitle })).toBeNull()
+    expect(screen.queryByRole('heading', { name: nl.calc.suppliersTitle })).toBeNull()
     expect(document.getElementById('calc-breakdown')?.classList.contains('is-shut')).toBe(
       true,
     )
 
     await user.click(screen.getByRole('button', { name: nl.showCalculation }))
 
-    expect(screen.getByRole('heading', { name: nl.calc.gapTitle })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: nl.calc.suppliersTitle })).toBeTruthy()
     expect(screen.getByRole('button', { name: nl.hideCalculation })).toBeTruthy()
     expect(document.getElementById('calc-breakdown')?.classList.contains('is-shut')).toBe(
       false,
@@ -134,7 +134,7 @@ describe('sequential reading and progressive disclosure', () => {
     ).toHaveProperty('hash', '#rekentool')
     expect(screen.getByRole('button', { name: en.chapterMenu })).toBeTruthy()
     expect(screen.getByRole('button', { name: en.showCalculation })).toBeTruthy()
-    expect(screen.getByRole('button', { name: en.showAllSources(22) })).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.showAllSources(24) })).toBeTruthy()
     expect(screen.getByRole('link', { name: en.hero.ctaPrimary })).toHaveProperty(
       'hash',
       '#rekentool',

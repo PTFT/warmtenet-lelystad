@@ -1,6 +1,14 @@
 import { breakdown } from '../calc.ts'
 import { EXAMPLE_GJ } from '../chapters.ts'
-import { acmMaximumCitationHref, costBounds, costStack, heat, money } from '../figures.ts'
+import {
+  acmMaximumCitationHref,
+  costStack,
+  gasunieWinterCitationHref,
+  heat,
+  heatLabelCitationHref,
+  money,
+  netbeheerCongestionCitationHref,
+} from '../figures.ts'
 import {
   changePercent,
   euroFromCents,
@@ -12,9 +20,17 @@ import { NextChapter } from './NextChapter.tsx'
 import { PlantVideo } from './PlantVideo.tsx'
 import { SourceCite } from './SourceCite.tsx'
 
+function citationHref(cite: string): string {
+  if (cite === 'acm') return acmMaximumCitationHref
+  if (cite === 'netbeheer') return netbeheerCongestionCitationHref
+  if (cite === 'gasunie') return gasunieWinterCitationHref
+  if (cite === 'etiket') return heatLabelCitationHref
+  throw new Error(`Unknown citation: ${cite}`)
+}
+
 export function Hero() {
   const { locale, messages } = useLanguage()
-  const example = breakdown(EXAMPLE_GJ, costBounds.defaultCents)
+  const example = breakdown(EXAMPLE_GJ)
   const gjChangeRounded = formatPercent(
     Math.round(changePercent(money.gj2026, money.gj2027)),
     0,
@@ -44,13 +60,33 @@ export function Hero() {
         </p>
         <h2 className="hero-points-heading">{messages.hero.pointsHeading}</h2>
         <ul className="hero-points">
-          {messages.hero.points(costStack.vat).map((point) => (
+          {messages.hero
+            .points(
+              costStack.vat,
+              euroFromCents(money.acmFixed2027, locale),
+              heat.y2025.biomass,
+              heat.y2025.gas,
+            )
+            .map((point) => (
             <li key={point.lead}>
-              <strong>{point.lead}</strong> {point.text}
-              {point.cite === 'acm' ? (
+              <strong>{point.lead}</strong>{' '}
+              {point.segments
+                ? point.segments.map((segment) => (
+                    <span key={segment.text}>
+                      {segment.text}
+                      {segment.cite ? (
+                        <>
+                          {' '}
+                          <SourceCite href={citationHref(segment.cite)} />
+                        </>
+                      ) : null}
+                    </span>
+                  ))
+                : point.text}
+              {point.cite ? (
                 <>
                   {' '}
-                  <SourceCite href={acmMaximumCitationHref} />
+                  <SourceCite href={citationHref(point.cite)} />
                 </>
               ) : null}
             </li>

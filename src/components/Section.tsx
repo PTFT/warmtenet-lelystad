@@ -45,7 +45,12 @@ export function Section({
   return (
     <section className="section" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        {art ? <ChapterArt id={art} /> : null}
+        {art ? (
+          <ChapterArt
+            id={art}
+            label={art === 'tarieven' ? messages.tariffs.artAlt : undefined}
+          />
+        ) : null}
         <div className="section-head">
           <p className="section-index">{index}</p>
           <div>

@@ -12,11 +12,20 @@ const leafDark = '#388E3C'
 const leafLight = '#A5D6A7'
 const canvas = '#FFFFFF'
 const surface = '#F7F9F7'
+const heat = '#C9852A'
+const heatSoft = '#F3D7A1'
 
-export function ChapterArt({ id }: { id: ChapterArtId }) {
+export function ChapterArt({ id, label }: { id: ChapterArtId; label?: string }) {
   return (
-    <div className="chapter-art" aria-hidden="true">
-      <svg viewBox="0 0 360 96" width="360" height="96" focusable="false">
+    <div className="chapter-art" aria-hidden={label ? undefined : true}>
+      <svg
+        viewBox="0 0 360 96"
+        width="360"
+        height="96"
+        focusable="false"
+        role={label ? 'img' : undefined}
+        aria-label={label}
+      >
         <rect x="0" y="0" width="360" height="96" fill={surface} />
         {id === 'prijsvraag' ? <PriceArt /> : null}
         {id === 'tarieven' ? <TariffArt /> : null}
@@ -32,17 +41,57 @@ export function ChapterArt({ id }: { id: ChapterArtId }) {
 function PriceArt() {
   return (
     <g fill="none" stroke={ink} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M18 78h324" />
-      <rect x="28" y="46" width="168" height="16" rx="8" fill={leaf} />
-      <rect x="28" y="62" width="168" height="16" rx="8" fill={leafLight} />
-      <path d="M52 54h120" stroke={leafLight} />
-      <path d="M52 70h120" stroke={leaf} />
-      <path d="M118 28h46" stroke={leafDark} strokeWidth="2.2" />
-      <path d="M156 20l16 8-16 8" fill={leafDark} stroke={leafDark} />
-      <polygon points="214,40 248,16 282,40" fill={leaf} />
-      <rect x="222" y="40" width="52" height="38" fill={leafLight} />
-      <rect x="232" y="50" width="12" height="10" fill={canvas} />
-      <rect x="254" y="56" width="12" height="22" fill={leafDark} />
+      <path d="M18 58h324" />
+
+      <Tree x={30} canopy={16} />
+      <Tree x={52} canopy={18} />
+      <Tree x={74} canopy={15} />
+
+      <ellipse cx="98" cy="54" rx="13" ry="5" fill={leaf} />
+      <ellipse cx="93" cy="51" rx="5" ry="2.4" fill={leafLight} />
+      <ellipse cx="104" cy="51" rx="4.5" ry="2.2" fill={leafLight} />
+
+      <rect x="118" y="34" width="58" height="24" fill={leafLight} />
+      <rect x="118" y="34" width="58" height="7" fill={leaf} />
+      <rect x="126" y="44" width="10" height="8" fill={canvas} />
+      <rect x="142" y="44" width="10" height="8" fill={canvas} />
+      <rect x="160" y="46" width="10" height="12" fill={leafDark} />
+      <rect x="166" y="16" width="10" height="18" rx="2" fill={leaf} />
+      <rect x="163" y="13" width="16" height="5" rx="1.5" fill={leafDark} />
+      <ellipse cx="174" cy="10" rx="7" ry="3.4" fill={leafLight} />
+      <ellipse cx="186" cy="14" rx="5.5" ry="2.8" fill={leafLight} />
+
+      <path d="M147 58v14h156" stroke={leaf} strokeWidth="5" />
+      <path d="M156 72h138" stroke={heat} strokeWidth="1.8" strokeDasharray="7 6" />
+      <path d="M188 68l8 4-8 4" fill={heat} stroke={heat} />
+      <path d="M228 68l8 4-8 4" fill={heat} stroke={heat} />
+      <path d="M268 68l8 4-8 4" fill={heat} stroke={heat} />
+      <path d="M303 72v-14" stroke={leaf} strokeWidth="5" />
+
+      <ellipse cx="316" cy="48" rx="34" ry="10" fill={heatSoft} stroke="none" />
+      <RowHouse x={282} />
+      <RowHouse x={304} />
+      <RowHouse x={326} />
+    </g>
+  )
+}
+
+function Tree({ x, canopy }: { x: number; canopy: number }) {
+  return (
+    <g>
+      <rect x={x - 2} y="46" width="4" height="12" fill={leafDark} />
+      <polygon points={`${x},${58 - canopy - 12} ${x - canopy},${46} ${x + canopy},${46}`} fill={leaf} />
+    </g>
+  )
+}
+
+function RowHouse({ x }: { x: number }) {
+  return (
+    <g>
+      <polygon points={`${x},36 ${x + 11},24 ${x + 22},36`} fill={leaf} />
+      <rect x={x} y="36" width="22" height="22" fill={leafLight} />
+      <rect x={x + 4} y="40" width="6" height="5" fill={canvas} />
+      <rect x={x + 13} y="46" width="6" height="12" fill={leafDark} />
     </g>
   )
 }
@@ -51,16 +100,22 @@ function TariffArt() {
   return (
     <g fill="none" stroke={ink} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
       <path d="M18 78h324" />
-      <rect x="78" y="22" width="118" height="56" rx="6" fill={leafLight} />
-      {[90, 106, 122, 138, 154, 170].map((x) => (
-        <rect key={x} x={x} y="30" width="8" height="40" rx="3" fill={canvas} />
-      ))}
-      <rect x="70" y="40" width="10" height="8" rx="2" fill={leaf} />
-      <rect x="194" y="40" width="10" height="8" rx="2" fill={leaf} />
-      <rect x="226" y="28" width="58" height="42" rx="5" fill={canvas} />
-      <path d="M236 40h38M236 50h28M236 60h22" stroke={leafDark} />
-      <circle cx="292" cy="58" r="14" fill={leaf} />
-      <circle cx="292" cy="58" r="7" fill={leafLight} />
+      <path d="M36 24h288" stroke={heat} strokeWidth="1.8" strokeDasharray="7 6" />
+      <path d="M36 18v12M324 18v12" stroke={heat} strokeWidth="1.8" />
+      <text
+        x="36"
+        y="15"
+        fill={ink}
+        stroke="none"
+        fontFamily="Inter, Segoe UI, sans-serif"
+        fontSize="11"
+        fontWeight="700"
+      >
+        ACM max
+      </text>
+      <rect x="108" y="46" width="36" height="32" rx="3" fill={leafLight} />
+      <rect x="162" y="24" width="36" height="54" rx="3" fill={heat} />
+      <rect x="216" y="54" width="36" height="24" rx="3" fill={leaf} />
     </g>
   )
 }

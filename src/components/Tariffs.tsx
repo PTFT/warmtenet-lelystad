@@ -19,7 +19,7 @@ export function Tariffs() {
       <div className="table-block">
         <p className="scroll-hint">{messages.scrollHint}</p>
         <div className="table-wrap">
-          <table>
+          <table className="tariff-table">
             <caption>{messages.tariffs.caption}</caption>
             <thead>
               <tr>
@@ -56,7 +56,7 @@ export function Tariffs() {
       <div className="table-block">
         <p className="scroll-hint">{messages.scrollHint}</p>
         <div className="table-wrap">
-          <table>
+          <table className="tariff-table">
             <caption>{messages.tariffs.suppliersCaption}</caption>
             <thead>
               <tr>

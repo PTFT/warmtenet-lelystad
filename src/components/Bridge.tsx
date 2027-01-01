@@ -10,7 +10,7 @@ export function Bridge() {
   return (
     <section className="section" id="prijsvraag" aria-labelledby="prijsvraag-title">
       <div className="wrap">
-        <ChapterArt id="prijsvraag" />
+        <ChapterArt id="prijsvraag" label={messages.bridge.artAlt} />
         <div className="section-head">
           <p className="section-index">03</p>
           <div>

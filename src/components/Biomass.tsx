@@ -55,46 +55,6 @@ export function Biomass() {
         <li>{messages.biomass.causes}</li>
       </ul>
 
-      <h3>{messages.biomass.stackTitle}</h3>
-      <ol className="steps">
-        <li>
-          <span className="step-no">01</span>
-          <span className="step-label">{messages.biomass.step1}</span>
-          {messages.biomass.step1Body(
-            formatNumber(costStack.fuelPerDeliveredGj, 1, locale),
-            costStack.boilerEfficiency,
-            costStack.networkLoss,
-          )}
-        </li>
-        <li>
-          <span className="step-no">02</span>
-          <span className="step-label">{messages.biomass.step2}</span>
-          {messages.biomass.step2Body(
-            costStack.biomassShare,
-            formatNumber(market.pruningGj, 1, locale),
-            formatNumber(market.chipsGj, 1, locale),
-            costStack.gasShare,
-            costStack.fuelLow,
-            costStack.fuelHigh,
-            costStack.vat,
-          )}
-        </li>
-        <li>
-          <span className="step-no">03</span>
-          <span className="step-label">{messages.biomass.step3}</span>
-          {messages.biomass.step3Body(costStack.variableLow, costStack.variableHigh)}
-        </li>
-        <li>
-          <span className="step-no">04</span>
-          <span className="step-label">{messages.biomass.step4}</span>
-          {messages.biomass.step4Body(
-            costStack.deliveredLow,
-            costStack.deliveredHigh,
-            euroFromCents(money.fixed2027, locale),
-          )}
-        </li>
-      </ol>
-
       <div className="claim">
         <article className="claim-quiet">
           <p className="kicker">{messages.biomass.explainKicker}</p>

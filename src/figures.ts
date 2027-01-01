@@ -98,14 +98,6 @@ export const houseTypes = [
 
 export type HouseTypeId = (typeof houseTypes)[number]['id']
 
-export const costBounds = {
-  min: 25,
-  max: 35,
-  step: 0.5,
-  defaultEuro: 30,
-  defaultCents: 3000,
-} as const
-
 export const heat = {
   y2025: {
     salesGj: 30079,
@@ -142,17 +134,7 @@ export const market = {
 
 export const costStack = {
   boilerEfficiency: 95,
-  networkLoss: 42,
-  fuelPerDeliveredGj: 1.8,
-  biomassShare: 96,
-  gasShare: 4,
-  fuelLow: 18,
-  fuelHigh: 24,
   vat: 21,
-  variableLow: 5,
-  variableHigh: 10,
-  deliveredLow: 25,
-  deliveredHigh: 35,
   explainableGjLow: 4,
   explainableGjHigh: 7,
   explainablePctLow: 10,
@@ -255,6 +237,16 @@ export const sources = [
       'Radio Lelystad – Bewoners Warande stellen kritische vragen over verplichting stadsverwarming (29 dec 2026)',
     href: 'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming',
   },
+  {
+    title:
+      'Netbeheer Nederland – Warmtepompen in warmtenetwijken verhogen de kans op netcongestie (13 feb 2025)',
+    href: 'https://www.netbeheernederland.nl/artikelen/nieuws/netbeheer-nederland-herkent-de-waarschuwing-van-de-algemene-rekenkamer',
+  },
+  {
+    title:
+      'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
+    href: 'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -288,6 +280,15 @@ export const radioLelystadPvvCitationHref =
 
 export const radioLelystadWarandeCitationHref =
   'https://radiolelystad.nl/bewoners-warande-stellen-kritische-vragen-over-verplichting-stadsverwarming'
+
+export const netbeheerCongestionCitationHref =
+  'https://www.netbeheernederland.nl/artikelen/nieuws/netbeheer-nederland-herkent-de-waarschuwing-van-de-algemene-rekenkamer'
+
+export const gasunieWinterCitationHref =
+  'https://www.gasunietransportservices.nl/nieuws/meer-gastransport-in-2025'
+
+export const heatLabelCitationHref =
+  'https://ennatuurlijk.nl/sites/default/files/2026-05/Cijfers%20warmte-etiketten%202025.pdf'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)

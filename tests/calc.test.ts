@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { breakdown, snapToStep } from '../src/calc.ts'
-import { costBounds, houseTypes, money, tariffRows, usageBounds } from '../src/figures.ts'
+import { houseTypes, money, tariffRows, usageBounds } from '../src/figures.ts'
 import {
   changePercent,
   euroFromCents,
@@ -52,7 +52,7 @@ test('published percentage changes round to one decimal', () => {
 
 test('35 GJ matches the default worked example', () => {
   assert.equal(usageBounds.defaultGj, 35)
-  const result = breakdown(usageBounds.defaultGj, costBounds.defaultCents)
+  const result = breakdown(usageBounds.defaultGj)
   assert.equal(result.year2026, 226185)
   assert.equal(result.year2027, 297939)
   assert.equal(result.extraYear, 71754)
@@ -66,30 +66,23 @@ test('35 GJ matches the default worked example', () => {
   assert.equal(signedEuroWholeFromCents(result.extraYear), '+€718')
   assert.equal(signedEuroWholeFromCents(result.extraMonth), '+€60')
   assert.equal(formatPercent(result.extraPercent), '+31,7%')
-  assert.equal(result.costBased, 195354)
-  assert.equal(euroFromCents(result.costBased), '€1.953,54')
-  assert.equal(result.gasGap, 102585)
-  assert.equal(euroFromCents(result.gasGap), '€1.025,85')
   assert.equal(result.suppliers[0]?.total, result.year2027)
   assert.equal(result.suppliers[1]?.total, 294102)
   assert.equal(result.suppliers[2]?.total, 285050)
 })
 
 test('22 GJ remains a valid comparison example', () => {
-  const result = breakdown(22, costBounds.defaultCents)
+  const result = breakdown(22)
   assert.equal(result.year2026, 172924)
   assert.equal(result.year2027, 220836)
   assert.equal(result.extraYear, 47912)
 })
 
-test('edges of the sliders stay finite and 2027 stays higher', () => {
+test('edges of the usage slider stay finite and 2027 stays higher', () => {
   for (const gj of [usageBounds.min, usageBounds.max]) {
-    for (const rate of [costBounds.min * 100, costBounds.max * 100]) {
-      const result = breakdown(gj, rate)
-      assert.ok(result.year2027 > result.year2026)
-      assert.ok(result.gasGap > 0)
-      assert.equal(Number.isFinite(result.extraPercent), true)
-    }
+    const result = breakdown(gj)
+    assert.ok(result.year2027 > result.year2026)
+    assert.equal(Number.isFinite(result.extraPercent), true)
   }
 })
 
@@ -105,8 +98,6 @@ test('dutch parsing and step snapping', () => {
   assert.equal(snapToStep(22.4, 5, 50, 1), 22)
   assert.equal(snapToStep(4, 5, 50, 1), 5)
   assert.equal(snapToStep(90, 5, 50, 1), 50)
-  assert.equal(snapToStep(30.24, 25, 35, 0.5), 30)
-  assert.equal(snapToStep(30.26, 25, 35, 0.5), 30.5)
 })
 
 test('usage slider keeps Keuze.nl house averages exact', () => {
@@ -122,7 +113,7 @@ test('usage slider keeps Keuze.nl house averages exact', () => {
       snapToStep(house.gj, usageBounds.min, usageBounds.max, usageBounds.step),
       house.gj,
     )
-    const result = breakdown(house.gj, costBounds.defaultCents)
+    const result = breakdown(house.gj)
     assert.equal(result.gj, house.gj)
     assert.ok(result.year2027 > result.year2026)
   }
