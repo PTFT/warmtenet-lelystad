@@ -335,7 +335,16 @@ export const nl: Messages = {
     points: (vat, fixedCharge, biomass, gas) => [
       {
         lead: 'Monopolie:',
-        text: 'bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.',
+        segments: [
+          {
+            text: 'bewoners zijn verplicht aangesloten',
+            cite: 'warande',
+          },
+          {
+            text: ' en kunnen niet overstappen naar een andere leverancier.',
+            cite: 'consuwijzer',
+          },
+        ],
       },
       {
         lead: 'Efficiënt:',
@@ -638,7 +647,7 @@ export const nl: Messages = {
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 25 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 26 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -691,6 +700,8 @@ export const nl: Messages = {
         'Gasunie Transport Services – Meer gastransport in 2025: extra gas naar centrales op koude winterdagen (12 jan 2026)',
       'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte':
         'Rijksoverheid – Wet collectieve warmte vanaf 1 januari 2027',
+      'https://www.consuwijzer.nl/node/1724':
+        'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -755,7 +766,16 @@ export const en: Messages = {
     points: (vat, fixedCharge, biomass, gas) => [
       {
         lead: 'Monopoly:',
-        text: 'residents are required to be connected and cannot switch to another supplier.',
+        segments: [
+          {
+            text: 'residents are required to be connected',
+            cite: 'warande',
+          },
+          {
+            text: ' and cannot switch to another supplier.',
+            cite: 'consuwijzer',
+          },
+        ],
       },
       {
         lead: 'Efficient:',
@@ -1058,7 +1078,7 @@ export const en: Messages = {
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 25 public publications.',
+    summary: 'The figures on this page come from 26 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1111,6 +1131,8 @@ export const en: Messages = {
         'Gasunie Transport Services – More gas transport in 2025: extra gas to power plants on cold winter days (12 Jan 2026)',
       'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte':
         'Government of the Netherlands – Collective Heat Act from 1 January 2027',
+      'https://www.consuwijzer.nl/node/1724':
+        'ACM ConsuWijzer – Your rights with district heating and block heating',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },

@@ -251,6 +251,10 @@ export const sources = [
     title: 'Rijksoverheid – Wet collectieve warmte vanaf 1 januari 2027',
     href: 'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte',
   },
+  {
+    title: 'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
+    href: 'https://www.consuwijzer.nl/node/1724',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -296,6 +300,8 @@ export const heatLabelCitationHref =
 
 export const rijksoverheidWcwCitationHref =
   'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte'
+
+export const consuwijzerHeatCitationHref = 'https://www.consuwijzer.nl/node/1724'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)

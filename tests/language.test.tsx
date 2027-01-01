@@ -67,8 +67,9 @@ describe('language switcher', () => {
     ).toHaveLength(2)
     expect(screen.getByRole('heading', { name: 'Wat je moet weten' })).toBeTruthy()
     expect(screen.getByText('Monopolie:')).toBeTruthy()
+    expect(screen.getByText('bewoners zijn verplicht aangesloten', { exact: false })).toBeTruthy()
     expect(
-      screen.getByText('bewoners zijn verplicht aangesloten en kunnen niet overstappen naar een andere leverancier.'),
+      screen.getByText('en kunnen niet overstappen naar een andere leverancier.', { exact: false }),
     ).toBeTruthy()
     expect(
       screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
@@ -281,7 +282,10 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: 'What you need to know' })).toBeTruthy()
     expect(screen.getByText('Monopoly:')).toBeTruthy()
     expect(
-      screen.getByText('residents are required to be connected and cannot switch to another supplier.'),
+      screen.getByText('residents are required to be connected', { exact: false }),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('and cannot switch to another supplier.', { exact: false }),
     ).toBeTruthy()
     expect(
       screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),

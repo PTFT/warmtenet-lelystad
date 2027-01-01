@@ -135,11 +135,13 @@ describe('mobile chapter disclosure', () => {
       }),
     )
     const warande = sourceNumber(radioLelystadWarandeCitationHref)
-    await user.click(
-      screen.getByRole('link', {
+    const faqCite = screen
+      .getAllByRole('link', {
         name: nl.sources.cite(warande, nl.sources.titles[radioLelystadWarandeCitationHref]),
-      }),
-    )
+      })
+      .find((link) => link.closest('#plicht-panel'))
+    expect(faqCite).toBeTruthy()
+    await user.click(faqCite!)
 
     await waitFor(() => expect(detailsHidden('bronnen')).toBe(false))
     expect(document.getElementById(sourceAnchorId(warande))?.hidden).toBe(false)
