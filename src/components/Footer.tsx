@@ -1,4 +1,6 @@
+import { ennatuurlijkAdvanceCitationHref } from '../figures.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
+import { SourceCite } from './SourceCite.tsx'
 
 const MIJN_WARMTE_HREF = 'https://www.mijnwarmte.nl/'
 const MIJN_WARMTE_LABEL = 'Mijn Warmte'
@@ -27,7 +29,8 @@ export function Footer() {
       <div className="wrap">
         <p className="updated">{messages.footer.updated}</p>
         <p>
-          <FooterBody text={messages.footer.body} />
+          <FooterBody text={messages.footer.body} />{' '}
+          <SourceCite href={ennatuurlijkAdvanceCitationHref} />
         </p>
         <p className="footer-contact">
           {messages.footer.contactBefore}{' '}

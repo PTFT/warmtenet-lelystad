@@ -255,6 +255,10 @@ export const sources = [
     title: 'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
     href: 'https://www.consuwijzer.nl/node/1724',
   },
+  {
+    title: 'Ennatuurlijk – Waarom kan mijn voorschot voor 2027 hoger zijn?',
+    href: 'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -302,6 +306,9 @@ export const rijksoverheidWcwCitationHref =
   'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/meer-huizen-en-gebouwen-aansluiten-op-collectieve-warmte'
 
 export const consuwijzerHeatCitationHref = 'https://www.consuwijzer.nl/node/1724'
+
+export const ennatuurlijkAdvanceCitationHref =
+  'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)
