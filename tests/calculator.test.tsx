@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from '../src/App.tsx'
 import { breakdown } from '../src/calc.ts'
 import {
-  costBounds,
   houseTypes,
   keuzeCitationHref,
   sourceAnchorId,
@@ -99,7 +98,7 @@ describe('calculator house-type cards', () => {
       }),
     )
 
-    const result = breakdown(apartment.gj, costBounds.defaultCents)
+    const result = breakdown(apartment.gj)
     expect(usageSlider()).toHaveProperty('value', '24.5')
     expect(screen.getByLabelText(nl.calc.usageLabel)).toHaveProperty('value', '24,5')
     expect(
@@ -140,7 +139,7 @@ describe('calculator house-type cards', () => {
         .getAttribute('aria-pressed'),
     ).toBe('false')
     expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
-    const custom = breakdown(32.4, costBounds.defaultCents)
+    const custom = breakdown(32.4)
     expect(screen.getAllByText(euroFromCents(custom.year2027, 'nl')).length).toBeGreaterThan(0)
   })
 

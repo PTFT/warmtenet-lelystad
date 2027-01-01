@@ -107,9 +107,10 @@ describe('language switcher', () => {
     expect(screen.getByText(nl.calc.customUsage)).toBeTruthy()
     expect(screen.queryByRole('button', { name: '30 GJ' })).toBeNull()
     await userEvent.setup().click(screen.getByRole('button', { name: nl.showCalculation }))
-    expect(screen.getByText(nl.calc.rateLabel)).toBeTruthy()
-    expect(screen.getByRole('slider', { name: nl.calc.rateAria })).toBeTruthy()
-    expect(screen.getByText(nl.calc.rateHint(25, 35, 30, '€903,54', '€59,31'))).toBeTruthy()
+    expect(document.getElementById('calc-breakdown')?.textContent).not.toMatch(
+      /kostengebaseerd|kostendekkend|Geschatte kosten per GJ|Verschil door de gasprijskoppeling/,
+    )
+    expect(screen.getByRole('heading', { name: nl.calc.suppliersTitle })).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.tariffs.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.faq.title })).toBeTruthy()
     expect(screen.getByText(nl.gas.lede('€59,31'), { exact: false })).toBeTruthy()
@@ -312,9 +313,10 @@ describe('language switcher', () => {
     )
     expect(screen.getByRole('heading', { name: en.calc.title })).toBeTruthy()
     await user.click(screen.getByRole('button', { name: en.showCalculation }))
-    expect(screen.getByText(en.calc.rateLabel)).toBeTruthy()
-    expect(screen.getByRole('slider', { name: en.calc.rateAria })).toBeTruthy()
-    expect(screen.getByText(en.calc.rateHint(25, 35, 30, '€903.54', '€59.31'))).toBeTruthy()
+    expect(document.getElementById('calc-breakdown')?.textContent).not.toMatch(
+      /cost-based tariff|cost-covering|Estimated cost per GJ|Difference due to the gas-price link/,
+    )
+    expect(screen.getByRole('heading', { name: en.calc.suppliersTitle })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.tariffs.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.generation.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.gas.title })).toBeTruthy()

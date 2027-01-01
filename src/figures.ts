@@ -98,14 +98,6 @@ export const houseTypes = [
 
 export type HouseTypeId = (typeof houseTypes)[number]['id']
 
-export const costBounds = {
-  min: 25,
-  max: 35,
-  step: 0.5,
-  defaultEuro: 30,
-  defaultCents: 3000,
-} as const
-
 export const heat = {
   y2025: {
     salesGj: 30079,
@@ -142,17 +134,7 @@ export const market = {
 
 export const costStack = {
   boilerEfficiency: 95,
-  networkLoss: 42,
-  fuelPerDeliveredGj: 1.8,
-  biomassShare: 96,
-  gasShare: 4,
-  fuelLow: 18,
-  fuelHigh: 24,
   vat: 21,
-  variableLow: 5,
-  variableHigh: 10,
-  deliveredLow: 25,
-  deliveredHigh: 35,
   explainableGjLow: 4,
   explainableGjHigh: 7,
   explainablePctLow: 10,

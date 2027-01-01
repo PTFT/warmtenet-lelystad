@@ -73,8 +73,6 @@ export type Messages = {
     fixedPerYear: string
     biomass: string
     biomassNote: string
-    costBandUnit: string
-    costBandNote: string
     fine: string
     cta: string
     ctaPrimary: string
@@ -109,16 +107,6 @@ export type Messages = {
       semi: string
       detached: string
     }
-    rateLabel: string
-    rateAria: string
-    rateValue: (rate: string) => string
-    rateHint: (
-      min: number,
-      max: number,
-      fallback: number,
-      fixed: string,
-      tariff: string,
-    ) => string
     extraKicker: string
     extraTitle: (from: string, to: string) => string
     extraDetail: (year: string, month: string, percent: string) => string
@@ -128,9 +116,6 @@ export type Messages = {
     extraMonth: string
     extraMonthFormula: string
     extraPercent: string
-    gapTitle: string
-    gapLead: (rate: string, fixed: string, total: string) => string
-    gapBody: (gap: string, perGj: string, gj: string) => string
     suppliersTitle: string
     suppliersFine: string
   }
@@ -262,23 +247,6 @@ export type Messages = {
       chipsGjPerTon: string,
     ) => string
     causes: string
-    stackTitle: string
-    step1: string
-    step1Body: (fuel: string, efficiency: number, loss: number) => string
-    step2: string
-    step2Body: (
-      biomass: number,
-      chipsLow: string,
-      chipsHigh: string,
-      gas: number,
-      fuelLow: number,
-      fuelHigh: number,
-      vat: number,
-    ) => string
-    step3: string
-    step3Body: (low: number, high: number) => string
-    step4: string
-    step4Body: (low: number, high: number, fixed: string) => string
     explainKicker: string
     explainRange: (low: number, high: number) => string
     perGj: string
@@ -415,9 +383,7 @@ export const nl: Messages = {
     fixedPerYear: 'vaste kosten per jaar',
     biomass: 'biomassa',
     biomassNote: '4% aardgas voor piek en back-up. Warmte-etiket 2025.',
-    costBandUnit: 'per GJ, geschatte kostendekkende prijs',
-    costBandNote: 'Inclusief duurdere houtsnippers in 2026.',
-    fine: 'Tarieven van leveranciers zijn inclusief btw. De bandbreedte van €25–€35 is een schatting van de kostendekkende prijs, geen officieel tarief.',
+    fine: 'Tarieven van leveranciers zijn inclusief btw.',
     cta: 'Reken met je eigen verbruik',
     ctaPrimary: 'Reken het zelf uit',
     ctaSecondary: 'Bekijk tarieven',
@@ -434,7 +400,7 @@ export const nl: Messages = {
   },
   calc: {
     title: 'Wat betekent dit voor jouw rekening?',
-    lede: 'Vul je jaarverbruik in. Je ziet de jaarkosten van 2026 en 2027, het verschil en de kosten bij een kostengebaseerd tarief.',
+    lede: 'Vul je jaarverbruik in. Je ziet de jaarkosten van 2026 en 2027 en het verschil.',
     usageLabel: 'Jaarlijks warmteverbruik',
     usageAria: 'Jaarlijks warmteverbruik in gigajoule',
     usageValue: (gj) => `${gj} gigajoule`,
@@ -454,12 +420,6 @@ export const nl: Messages = {
       semi: 'Twee-onder-een-kap',
       detached: 'Vrijstaand',
     },
-    rateLabel: 'Geschat kostendekkend tarief Lelystad (2027)',
-    rateAria:
-      'Geschat kostendekkend leveringstarief warmtecentrale Lelystad in 2027 in euro per gigajoule',
-    rateValue: (rate) => `${rate} euro per gigajoule`,
-    rateHint: (min, max, fallback, fixed, tariff) =>
-      `Geschatte kosten per GJ van de biomassacentrale in Lelystad (€${min}–€${max}/GJ, standaard €${fallback}), in plaats van ${tariff}. De vaste kosten blijven ${fixed}.`,
     extraKicker: 'Extra in 2027, afgerond op hele euro’s',
     extraTitle: (from, to) => `Van ${from} naar ${to}`,
     extraDetail: (year, month, percent) =>
@@ -470,11 +430,6 @@ export const nl: Messages = {
     extraMonth: 'Extra kosten in 2027, per maand',
     extraMonthFormula: 'Jaarbedrag gedeeld door 12',
     extraPercent: 'Extra kosten in 2027, in procenten',
-    gapTitle: 'Verschil door de gasprijskoppeling',
-    gapLead: (rate, fixed, total) =>
-      `Bij ${rate} per GJ plus ${fixed} vastrecht kost dezelfde warmte ${total} per jaar.`,
-    gapBody: (gap, perGj, gj) =>
-      `Het Ennatuurlijk-tarief van 2027 ligt ${gap} per jaar hoger (${perGj} per GJ × ${gj} GJ). Het vastrecht is gelijk. Het verschil hoort bij de gasprijskoppeling.`,
     suppliersTitle: 'Zelfde verbruik bij drie leveranciers, 2027',
     suppliersFine:
       'Landelijke standaardtarieven, inclusief btw. In Warande levert Ennatuurlijk; overstappen kan niet.',
@@ -618,19 +573,6 @@ export const nl: Messages = {
       `PBL SDE++ 2026: €${pruningTon}/ton (€${pruningGj}/GJ bij ${pruningGjPerTon} GJ/ton) voor snoei- en dunningshout bij grote centrales; €${chipsTon}/ton (€${chipsGj}/GJ bij ${chipsGjPerTon} GJ/ton) voor schone houtsnippers.`,
     causes:
       'Oorzaken: minder zaagresten door een zwakke bouw, een natte zomer, en hogere diesel- en transportkosten.',
-    stackTitle: 'Doorgerekend naar 1 GJ thuis',
-    step1: 'Stap 1 · rendement en net',
-    step1Body: (fuel, efficiency, loss) =>
-      `Ongeveer ${fuel} GJ brandstof per GJ warmte thuis, bij ${efficiency}% ketelrendement en ${loss}% netverlies.`,
-    step2: 'Stap 2 · brandstofmix',
-    step2Body: (biomass, chipsLow, chipsHigh, gas, fuelLow, fuelHigh, vat) =>
-      `${biomass}% biomassa (€${chipsLow}–€${chipsHigh} per GJ) en ${gas}% aardgas. Brandstof: ongeveer €${fuelLow}–€${fuelHigh} per GJ, inclusief ${vat}% btw.`,
-    step3: 'Stap 3 · variabele kosten',
-    step3Body: (low, high) =>
-      `Pompen, variabel onderhoud en vergelijkbare posten tellen ongeveer €${low}–€${high} per GJ op.`,
-    step4: 'Stap 4 · uitkomst',
-    step4Body: (low, high, fixed) =>
-      `Geschatte kostendekkende prijs: €${low}–€${high} per GJ, naast ${fixed} vastrecht. Primco ontving SDE-subsidie.`,
     explainKicker: 'Uitlegbaar door houtsnippers en inflatie',
     explainRange: (low, high) => `+€${low} tot +€${high}`,
     perGj: ' per GJ',
@@ -851,9 +793,7 @@ export const en: Messages = {
     fixedPerYear: 'fixed costs per year',
     biomass: 'biomass',
     biomassNote: '4% natural gas for peak and backup. Heat label 2025.',
-    costBandUnit: 'per GJ, estimated cost-covering price',
-    costBandNote: 'Including more expensive wood chips in 2026.',
-    fine: 'Supplier tariffs include VAT. The €25–€35 range is an estimate of the cost-covering price, not an official tariff.',
+    fine: 'Supplier tariffs include VAT.',
     cta: 'Calculate with your own usage',
     ctaPrimary: 'Work it out yourself',
     ctaSecondary: 'View tariffs',
@@ -870,7 +810,7 @@ export const en: Messages = {
   },
   calc: {
     title: 'What does this mean for your bill?',
-    lede: 'Enter your annual usage. You will see the annual costs for 2026 and 2027, the difference, and the cost at a cost-based tariff.',
+    lede: 'Enter your annual usage. You will see the annual costs for 2026 and 2027 and the difference.',
     usageLabel: 'Annual heat usage',
     usageAria: 'Annual heat usage in gigajoules',
     usageValue: (gj) => `${gj} gigajoules`,
@@ -890,12 +830,6 @@ export const en: Messages = {
       semi: 'Semi-detached house',
       detached: 'Detached house',
     },
-    rateLabel: 'Estimated cost-covering rate Lelystad (2027)',
-    rateAria:
-      'Estimated cost-covering delivery rate for the Lelystad biomass plant in 2027 in euro per gigajoule',
-    rateValue: (rate) => `${rate} euros per gigajoule`,
-    rateHint: (min, max, fallback, fixed, tariff) =>
-      `Estimated cost per GJ for the Lelystad biomass plant (€${min}–€${max}/GJ, default €${fallback}), instead of ${tariff}. Fixed costs remain ${fixed}.`,
     extraKicker: 'Extra in 2027, rounded to whole euros',
     extraTitle: (from, to) => `From ${from} to ${to}`,
     extraDetail: (year, month, percent) =>
@@ -906,11 +840,6 @@ export const en: Messages = {
     extraMonth: 'Extra costs in 2027, per month',
     extraMonthFormula: 'Annual amount divided by 12',
     extraPercent: 'Extra costs in 2027, as a percentage',
-    gapTitle: 'Difference due to the gas-price link',
-    gapLead: (rate, fixed, total) =>
-      `At ${rate} per GJ plus a standing charge of ${fixed}, the same heat costs ${total} per year.`,
-    gapBody: (gap, perGj, gj) =>
-      `The Ennatuurlijk 2027 tariff is ${gap} higher per year (${perGj} per GJ × ${gj} GJ). The standing charge is the same. The difference belongs to the gas-price link.`,
     suppliersTitle: 'Same usage at three suppliers, 2027',
     suppliersFine:
       'National standard tariffs, including VAT. Ennatuurlijk supplies Warande; switching is not possible.',
@@ -1054,19 +983,6 @@ export const en: Messages = {
       `PBL SDE++ 2026: €${pruningTon}/tonne (€${pruningGj}/GJ at ${pruningGjPerTon} GJ/tonne) for pruning and thinning wood at large plants; €${chipsTon}/tonne (€${chipsGj}/GJ at ${chipsGjPerTon} GJ/tonne) for clean wood chips.`,
     causes:
       'Causes: fewer sawmill residues due to weak construction, a wet summer, and higher diesel and transport costs.',
-    stackTitle: 'Calculated through to 1 GJ at home',
-    step1: 'Step 1 · efficiency and network',
-    step1Body: (fuel, efficiency, loss) =>
-      `About ${fuel} GJ of fuel per GJ of heat at home, at ${efficiency}% boiler efficiency and ${loss}% network loss.`,
-    step2: 'Step 2 · fuel mix',
-    step2Body: (biomass, chipsLow, chipsHigh, gas, fuelLow, fuelHigh, vat) =>
-      `${biomass}% biomass (€${chipsLow}–€${chipsHigh} per GJ) and ${gas}% natural gas. Fuel: about €${fuelLow}–€${fuelHigh} per GJ, including ${vat}% VAT.`,
-    step3: 'Step 3 · variable costs',
-    step3Body: (low, high) =>
-      `Pumps, variable maintenance and similar items add about €${low}–€${high} per GJ.`,
-    step4: 'Step 4 · result',
-    step4Body: (low, high, fixed) =>
-      `Estimated cost-covering price: €${low}–€${high} per GJ, alongside a standing charge of ${fixed}. Primco received SDE subsidy.`,
     explainKicker: 'Explainable by wood chips and inflation',
     explainRange: (low, high) => `+€${low} to +€${high}`,
     perGj: ' per GJ',

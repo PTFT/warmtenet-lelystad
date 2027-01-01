@@ -370,10 +370,6 @@ h3 {
   margin-top: 1rem;
 }
 
-.calc-rate-field {
-  margin-bottom: 1.25rem;
-}
-
 .hero-intro {
   display: flex;
   flex-direction: column;
@@ -916,13 +912,11 @@ h3 {
   display: none;
 }
 
-.gap,
 .supplier-live {
   margin-top: 1.35rem;
   padding-top: 0.3rem;
 }
 
-.gap h3,
 .supplier-live h3 {
   margin-top: 0;
 }
@@ -1252,36 +1246,6 @@ tbody th {
   width: 42%;
   background: var(--line);
   color: var(--ink);
-}
-
-.steps {
-  list-style: none;
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-}
-
-.steps li {
-  margin: 0;
-  padding: 0.2rem 0 0.4rem;
-  line-height: 1.5;
-}
-
-.step-no {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--leaf-dark);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-}
-
-.step-label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-weight: 600;
 }
 
 .claim {
@@ -1737,10 +1701,6 @@ tbody th {
   .claim {
     grid-template-columns: 1fr 1fr;
   }
-
-  .steps {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1840,10 +1800,6 @@ tbody th {
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
@@ -1921,7 +1877,6 @@ tbody th {
   .house-card,
   .callout,
   .table-wrap,
-  .steps li,
   .independence-pill,
   .lang-switch,
   .lang-switch button[aria-pressed="true"],

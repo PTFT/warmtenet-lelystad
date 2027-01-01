@@ -20,34 +20,25 @@ export type SupplierTotal = {
 
 export type Breakdown = {
   gj: number
-  rateCents: number
   year2026: number
   year2027: number
   extraYear: number
   extraMonth: number
   extraPercent: number
-  costBased: number
-  gasGap: number
-  perGjGap: number
   suppliers: SupplierTotal[]
 }
 
-export function breakdown(gj: number, rateCents: number): Breakdown {
+export function breakdown(gj: number): Breakdown {
   const year2026 = annualCents(gj, money.gj2026, money.fixed2026)
   const year2027 = annualCents(gj, money.gj2027, money.fixed2027)
   const extraYear = year2027 - year2026
-  const costBased = annualCents(gj, rateCents, money.fixed2027)
   return {
     gj,
-    rateCents,
     year2026,
     year2027,
     extraYear,
     extraMonth: Math.round(extraYear / 12),
     extraPercent: (extraYear / year2026) * 100,
-    costBased,
-    gasGap: year2027 - costBased,
-    perGjGap: money.gj2027 - rateCents,
     suppliers: suppliers.map((supplier) => ({
       id: supplier.id,
       name: supplier.name,

@@ -2,7 +2,6 @@ import { breakdown } from '../calc.ts'
 import { EXAMPLE_GJ } from '../chapters.ts'
 import {
   acmMaximumCitationHref,
-  costBounds,
   costStack,
   gasunieWinterCitationHref,
   heat,
@@ -31,7 +30,7 @@ function citationHref(cite: string): string {
 
 export function Hero() {
   const { locale, messages } = useLanguage()
-  const example = breakdown(EXAMPLE_GJ, costBounds.defaultCents)
+  const example = breakdown(EXAMPLE_GJ)
   const gjChangeRounded = formatPercent(
     Math.round(changePercent(money.gj2026, money.gj2027)),
     0,
