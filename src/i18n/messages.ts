@@ -347,13 +347,17 @@ export const nl: Messages = {
         ],
       },
       {
-        lead: 'Efficiënt:',
-        text: 'collectief verwarmen is efficiënter dan elke woning apart verwarmen.',
-      },
-      {
         lead: 'Duurzaam:',
-        text: `de biomassacentrale levert ${biomass}% van de warmte in Warande uit lokale houtsnippers, met maximaal ${gas}% aardgas.`,
-        cite: 'etiket',
+        segments: [
+          {
+            text: 'één duurzame bron verwarmt alle aangesloten woningen, in plaats van een gasketel per huis.',
+            cite: 'rijksoverheid',
+          },
+          {
+            text: ` In Warande komt ${biomass}% van de warmte uit lokale houtsnippers, met maximaal ${gas}% aardgas.`,
+            cite: 'etiket',
+          },
+        ],
       },
       {
         lead: 'Minder netcongestie:',
@@ -778,13 +782,17 @@ export const en: Messages = {
         ],
       },
       {
-        lead: 'Efficient:',
-        text: 'collective heating is more efficient than heating each home separately.',
-      },
-      {
         lead: 'Sustainable:',
-        text: `the biomass plant supplies ${biomass}% of Warande's heat from local wood chips, with at most ${gas}% natural gas.`,
-        cite: 'etiket',
+        segments: [
+          {
+            text: 'one sustainable source heats all connected homes instead of a gas boiler in every house.',
+            cite: 'rijksoverheid',
+          },
+          {
+            text: ` In Warande, ${biomass}% of the heat comes from local wood chips, with at most ${gas}% natural gas.`,
+            cite: 'etiket',
+          },
+        ],
       },
       {
         lead: 'Less grid congestion:',

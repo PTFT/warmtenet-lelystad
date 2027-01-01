@@ -74,10 +74,18 @@ describe('language switcher', () => {
     expect(
       screen.getByText('over dat hogere tarief rekent de overheid ook nog 21% btw, dus de schatkist verdient mee.'),
     ).toBeTruthy()
+    expect(screen.queryByText('Efficiënt:')).toBeNull()
     expect(screen.getByText('Duurzaam:')).toBeTruthy()
     expect(
       screen.getByText(
-        'de biomassacentrale levert 96% van de warmte in Warande uit lokale houtsnippers, met maximaal 4% aardgas.',
+        'één duurzame bron verwarmt alle aangesloten woningen, in plaats van een gasketel per huis.',
+        { exact: false },
+      ),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(
+        'In Warande komt 96% van de warmte uit lokale houtsnippers, met maximaal 4% aardgas.',
+        { exact: false },
       ),
     ).toBeTruthy()
     expect(screen.getByText('Nieuwe wet:')).toBeTruthy()
@@ -290,10 +298,18 @@ describe('language switcher', () => {
     expect(
       screen.getByText('the government also charges 21% VAT on that higher tariff, so the treasury earns along.'),
     ).toBeTruthy()
+    expect(screen.queryByText('Efficient:')).toBeNull()
     expect(screen.getByText('Sustainable:')).toBeTruthy()
     expect(
       screen.getByText(
-        "the biomass plant supplies 96% of Warande's heat from local wood chips, with at most 4% natural gas.",
+        'one sustainable source heats all connected homes instead of a gas boiler in every house.',
+        { exact: false },
+      ),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(
+        "In Warande, 96% of the heat comes from local wood chips, with at most 4% natural gas.",
+        { exact: false },
       ),
     ).toBeTruthy()
     expect(screen.getByText('New law:')).toBeTruthy()
