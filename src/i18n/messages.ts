@@ -405,7 +405,7 @@ export const nl: Messages = {
     ctaSecondary: 'Bekijk tarieven',
     video: {
       heading: 'De centrale in beeld',
-      invite: 'Bekijk de centrale in beeld (0:50)',
+      invite: 'Bekijk de centrale in beeld',
       playAria: 'Speel de video af: Bekijk de centrale in beeld (0:50)',
       caption:
         'Korte bedrijfsfilm (2019) van installatiebouwer HoSt over de Primco-warmtecentrale in Lelystad, waar snoeihout wordt omgezet in warmte voor het warmtenet.',
@@ -838,7 +838,7 @@ export const en: Messages = {
     ctaSecondary: 'View tariffs',
     video: {
       heading: 'The plant on film',
-      invite: 'See the plant in action (0:50)',
+      invite: 'See the plant in action',
       playAria: 'Play the video: See the plant in action (0:50)',
       caption:
         'Short promotional clip (2019) by plant builder HoSt showing the Primco biomass heating plant in Lelystad, which turns local prunings into district heat.',

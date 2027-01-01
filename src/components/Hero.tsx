@@ -105,12 +105,14 @@ export function Hero() {
             {messages.hero.ctaPrimary}
           </a>
         </div>
-        <ul className="hero-chips">
-          <li>{messages.hero.chipGj(gjChangeRounded)}</li>
-          <li>{messages.hero.chipBiomass(heat.y2025.biomass)}</li>
-          <li>{messages.hero.chipSameRate}</li>
-        </ul>
-        <PlantVideo />
+        <div className="hero-media-card">
+          <ul className="hero-chips">
+            <li className="hero-stat">{messages.hero.chipGj(gjChangeRounded)}</li>
+            <li>{messages.hero.chipBiomass(heat.y2025.biomass)}</li>
+            <li>{messages.hero.chipSameRate}</li>
+          </ul>
+          <PlantVideo />
+        </div>
         <p className="fine">{messages.hero.fine}</p>
       </div>
     </section>
