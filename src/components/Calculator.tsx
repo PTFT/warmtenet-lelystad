@@ -95,41 +95,6 @@ export function Calculator() {
         </div>
 
         <div className="calc">
-          <div className="calc-results">
-            <div className="callout" aria-live="polite">
-              <p className="callout-kicker">{messages.calc.extraKicker}</p>
-              <p className="callout-title">
-                {messages.calc.extraTitle(
-                  euroWholeFromCents(result.year2026, locale),
-                  euroWholeFromCents(result.year2027, locale),
-                )}
-              </p>
-              <p className="callout-detail">
-                {messages.calc.extraDetail(
-                  signedEuroWholeFromCents(result.extraYear, locale),
-                  signedEuroWholeFromCents(result.extraMonth, locale),
-                  formatPercent(result.extraPercent, 1, locale),
-                )}
-              </p>
-            </div>
-
-            <dl className="lines lines-summary">
-              <div>
-                <dt>{messages.calc.year2026}</dt>
-                <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
-              </div>
-              <div>
-                <dt>{messages.calc.year2027}</dt>
-                <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
-              </div>
-            </dl>
-
-            <div className="bars" aria-hidden="true">
-              <Bar label="2026" cents={result.year2026} max={maxBar} tone="ink" locale={locale} />
-              <Bar label="2027" cents={result.year2027} max={maxBar} tone="heat" locale={locale} />
-            </div>
-          </div>
-
           <form className="calc-controls" onSubmit={(event) => event.preventDefault()}>
             <div className="field">
               <div className="field-top">
@@ -208,6 +173,41 @@ export function Calculator() {
               </div>
             </div>
           </form>
+
+          <div className="calc-results">
+            <div className="callout" aria-live="polite">
+              <p className="callout-kicker">{messages.calc.extraKicker}</p>
+              <p className="callout-title">
+                {messages.calc.extraTitle(
+                  euroWholeFromCents(result.year2026, locale),
+                  euroWholeFromCents(result.year2027, locale),
+                )}
+              </p>
+              <p className="callout-detail">
+                {messages.calc.extraDetail(
+                  signedEuroWholeFromCents(result.extraYear, locale),
+                  signedEuroWholeFromCents(result.extraMonth, locale),
+                  formatPercent(result.extraPercent, 1, locale),
+                )}
+              </p>
+            </div>
+
+            <dl className="lines lines-summary">
+              <div>
+                <dt>{messages.calc.year2026}</dt>
+                <dd className="num">{euroFromCents(result.year2026, locale)}</dd>
+              </div>
+              <div>
+                <dt>{messages.calc.year2027}</dt>
+                <dd className="num">{euroFromCents(result.year2027, locale)}</dd>
+              </div>
+            </dl>
+
+            <div className="bars" aria-hidden="true">
+              <Bar label="2026" cents={result.year2026} max={maxBar} tone="ink" locale={locale} />
+              <Bar label="2027" cents={result.year2027} max={maxBar} tone="heat" locale={locale} />
+            </div>
+          </div>
         </div>
 
         <p className="calc-toggle">

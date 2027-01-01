@@ -1834,14 +1834,7 @@ tbody th {
   }
 
   .calc {
-    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-    align-items: start;
     gap: 2.25rem;
-  }
-
-  .calc-controls {
-    position: sticky;
-    top: calc(var(--header-h) + 1.1rem);
   }
 
   .facts {
@@ -1966,8 +1959,7 @@ tbody th {
     display: none;
   }
 
-  .site-header,
-  .calc-controls {
+  .site-header {
     position: static;
   }
 

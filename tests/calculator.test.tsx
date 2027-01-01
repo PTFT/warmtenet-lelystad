@@ -59,10 +59,22 @@ describe('calculator house-type cards', () => {
     expect(screen.queryByRole('button', { name: '40 GJ' })).toBeNull()
     const slider = usageSlider()
     const picker = document.querySelector('.house-picker')
+    const controls = document.querySelector('.calc-controls')
+    const results = document.querySelector('.calc-results')
+    const toggle = document.querySelector('.calc-toggle')
     expect(picker).toBeTruthy()
+    expect(controls).toBeTruthy()
+    expect(results).toBeTruthy()
+    expect(toggle).toBeTruthy()
     expect(slider.compareDocumentPosition(picker as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     )
+    expect(
+      (controls as Node).compareDocumentPosition(results as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(
+      (results as Node).compareDocumentPosition(toggle as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
     expect(document.querySelectorAll('.house-picker')).toHaveLength(1)
     expect(
       [...document.querySelectorAll('.house-card .house-card-name')].map((node) => node.textContent),
