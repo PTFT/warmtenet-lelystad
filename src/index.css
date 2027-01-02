@@ -102,7 +102,7 @@ main:focus {
 
 .section {
   position: relative;
-  padding: 0;
+  padding: 0 0 5rem;
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
@@ -1955,6 +1955,12 @@ tbody th {
   }
 }
 
+@media (min-width: 800px) {
+  .section {
+    padding-bottom: 7rem;
+  }
+}
+
 @media (min-width: 960px) {
   .hero-intro {
     display: grid;
@@ -2046,6 +2052,10 @@ tbody th {
 @media (min-width: 1024px) {
   :root {
     --wrap: 87.5rem;
+  }
+
+  .section {
+    padding-bottom: 10rem;
   }
 
   .wrap {
