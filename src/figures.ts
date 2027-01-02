@@ -259,6 +259,10 @@ export const sources = [
     title: 'Ennatuurlijk – Waarom kan mijn voorschot voor 2027 hoger zijn?',
     href: 'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027',
   },
+  {
+    title: 'Ennatuurlijk – Klacht indienen en Geschillencommissie (FAQ)',
+    href: 'https://ennatuurlijk.nl/leveringsservice/klantenservice/veelgestelde-vragen/overige-vragen',
+  },
 ] as const
 
 export const hostPlantVideoHref = 'https://www.youtube.com/watch?v=eL3DlglY3wo'
@@ -309,6 +313,9 @@ export const consuwijzerHeatCitationHref = 'https://www.consuwijzer.nl/node/1724
 
 export const ennatuurlijkAdvanceCitationHref =
   'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027'
+
+export const ennatuurlijkComplaintCitationHref =
+  'https://ennatuurlijk.nl/leveringsservice/klantenservice/veelgestelde-vragen/overige-vragen'
 
 export function sourceNumber(href: string): number {
   const index = sources.findIndex((source) => source.href === href)

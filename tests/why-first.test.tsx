@@ -5,6 +5,7 @@ import { App } from '../src/App.tsx'
 import { chapters } from '../src/chapters.ts'
 import {
   acmMaximumCitationHref,
+  ennatuurlijkComplaintCitationHref,
   radioLelystadPvvCitationHref,
   radioLelystadWarandeCitationHref,
   sourceAnchorId,
@@ -91,7 +92,7 @@ describe('why-first page structure', () => {
     const user = userEvent.setup()
     renderApp()
 
-    expect(sources).toHaveLength(27)
+    expect(sources).toHaveLength(28)
     await user.click(
       screen.getByRole('button', {
         name: nl.faq.items.find((item) => item.id === 'locatie')!.question,
@@ -134,5 +135,67 @@ describe('why-first page structure', () => {
     for (const cite of warandeCites) {
       expect(cite).toHaveProperty('hash', `#${sourceAnchorId(warande)}`)
     }
+  })
+
+  it('adds a compact complaint FAQ with working contact and source links', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const complaint = nl.faq.items.find((item) => item.id === 'klacht')!
+    expect(complaint.question).toBe('Waar kan ik een klacht indienen?')
+    expect(en.faq.items.find((item) => item.id === 'klacht')!.question).toBe(
+      'Where can I file a complaint?',
+    )
+
+    await user.click(screen.getByRole('button', { name: complaint.question }))
+    expect(screen.getByText(/schriftelijk en binnen 8 weken/)).toBeTruthy()
+    expect(screen.getByText(/Klachtengeld €162,50 excl\. btw/)).toBeTruthy()
+    expect(screen.getByText(/De ACM behandelt geen individuele klachten/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'klantenservice@ennatuurlijk.nl' })).toHaveProperty(
+      'href',
+      'mailto:klantenservice@ennatuurlijk.nl',
+    )
+    expect(screen.getByRole('link', { name: /06-11461151/ })).toHaveProperty(
+      'href',
+      'https://wa.me/31611461151',
+    )
+    expect(screen.getByRole('link', { name: '085-2734567' })).toHaveProperty(
+      'href',
+      'tel:+31852734567',
+    )
+    expect(
+      screen
+        .getByRole('link', { name: /De Geschillencommissie Energie/ })
+        .getAttribute('href'),
+    ).toBe('https://www.degeschillencommissie.nl')
+    expect(
+      document
+        .getElementById('klacht-panel')
+        ?.querySelector('a[href="https://www.consuwijzer.nl/doe-uw-melding-bij-acm-consuwijzer"]'),
+    ).toBeTruthy()
+    const complaintSource = sourceNumber(ennatuurlijkComplaintCitationHref)
+    expect(complaintSource).toBe(28)
+    expect(
+      screen.getByRole('link', {
+        name: nl.sources.cite(
+          complaintSource,
+          nl.sources.titles[ennatuurlijkComplaintCitationHref],
+        ),
+      }),
+    ).toHaveProperty('hash', `#${sourceAnchorId(complaintSource)}`)
+
+    await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
+    const english = en.faq.items.find((item) => item.id === 'klacht')!
+    const englishButton = screen.getByRole('button', { name: english.question })
+    if (englishButton.getAttribute('aria-expanded') !== 'true') {
+      await user.click(englishButton)
+    }
+    expect(screen.getByText(/in writing and within 8 weeks/)).toBeTruthy()
+    expect(screen.getByText(/Complaint fee €162\.50 excl\. VAT/)).toBeTruthy()
+    expect(
+      screen
+        .getByRole('link', { name: /De Geschillencommissie Energie/ })
+        .getAttribute('href'),
+    ).toBe('https://www.degeschillencommissie.nl')
   })
 })

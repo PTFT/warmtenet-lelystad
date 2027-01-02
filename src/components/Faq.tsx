@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   acmCostBasedCitationHref,
   acmMaximumCitationHref,
@@ -8,6 +8,7 @@ import {
   radioLelystadWarandeCitationHref,
 } from '../figures.ts'
 import { euroFromCents } from '../format.ts'
+import type { FaqSegment } from '../i18n/messages.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { Section } from './Section.tsx'
 import { SourceCite } from './SourceCite.tsx'
@@ -35,6 +36,72 @@ function faqCitationHref(paragraph: string): string | null {
     return radioLelystadWarandeCitationHref
   }
   return null
+}
+
+function FaqRichParagraph({
+  segments,
+  citationHref,
+}: {
+  segments: readonly FaqSegment[]
+  citationHref: string | null
+}) {
+  const { messages } = useLanguage()
+
+  return (
+    <p>
+      {segments.map((segment, index) => {
+        if (typeof segment === 'string') {
+          return <span key={`${index}-${segment}`}>{segment}</span>
+        }
+        if (segment.external) {
+          return (
+            <a
+              key={segment.href}
+              className="ext"
+              href={segment.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {segment.text}
+              <span className="sr-only">{messages.opensNewTab}</span>
+            </a>
+          )
+        }
+        return (
+          <a key={segment.href} href={segment.href}>
+            {segment.text}
+          </a>
+        )
+      })}
+      {citationHref ? (
+        <>
+          {'\u00A0'}
+          <SourceCite href={citationHref} />
+        </>
+      ) : null}
+    </p>
+  )
+}
+
+function FaqPlainParagraph({
+  paragraph,
+  standingCharge,
+}: {
+  paragraph: string
+  standingCharge: string
+}): ReactNode {
+  const citationHref = faqCitationHref(paragraph)
+  return (
+    <p key={paragraph}>
+      {paragraph === 'plicht-vastrecht' ? standingCharge : paragraph}
+      {citationHref ? (
+        <>
+          {'\u00A0'}
+          <SourceCite href={citationHref} />
+        </>
+      ) : null}
+    </p>
+  )
 }
 
 export function Faq() {
@@ -85,22 +152,25 @@ export function Faq() {
                 aria-labelledby={`${item.id}-button`}
                 className={expanded ? 'faq-panel' : 'faq-panel is-shut'}
               >
-                {item.paragraphs.map((paragraph) => {
-                  const citationHref = faqCitationHref(paragraph)
-                  return (
-                    <p key={paragraph}>
-                      {paragraph === 'plicht-vastrecht'
-                        ? messages.faq.standingCharge(fixed2027)
-                        : paragraph}
-                      {citationHref ? (
-                        <>
-                          {'\u00A0'}
-                          <SourceCite href={citationHref} />
-                        </>
-                      ) : null}
-                    </p>
-                  )
-                })}
+                {item.richParagraphs
+                  ? item.richParagraphs.map((segments, index) => (
+                      <FaqRichParagraph
+                        key={`${item.id}-${index}`}
+                        segments={segments}
+                        citationHref={
+                          item.citeHref && index === item.richParagraphs!.length - 1
+                            ? item.citeHref
+                            : null
+                        }
+                      />
+                    ))
+                  : item.paragraphs.map((paragraph) => (
+                      <FaqPlainParagraph
+                        key={paragraph}
+                        paragraph={paragraph}
+                        standingCharge={messages.faq.standingCharge(fixed2027)}
+                      />
+                    ))}
               </div>
             </div>
           )
