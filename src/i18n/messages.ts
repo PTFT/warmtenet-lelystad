@@ -41,7 +41,11 @@ export type Messages = {
   scrollHint: string
   opensNewTab: string
   hero: {
-    purpose: string
+    purpose: {
+      before: string
+      emphasis: string
+      after: string
+    }
     title: string
     deck: (from: string, to: string, change: string) => string
     pointsHeading: string
@@ -316,8 +320,12 @@ export const nl: Messages = {
   scrollHint: 'Op een smal scherm veeg je de tabel opzij.',
   opensNewTab: ' (opent in een nieuw tabblad)',
   hero: {
-    purpose:
-      'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren over de prijsstijging van het warmtenet.',
+    purpose: {
+      before:
+        'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren over ',
+      emphasis: 'de forse prijsstijging',
+      after: ' van het warmtenet.',
+    },
     title: 'Onze warmte komt uit hout. Waarom betalen we dan de gasprijs?',
     deck: (from, to, change) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}).`,
@@ -752,8 +760,12 @@ export const en: Messages = {
   scrollHint: 'On a narrow screen, swipe the table sideways.',
   opensNewTab: ' (opens in a new tab)',
   hero: {
-    purpose:
-      'Residents of Warande made this site to provide independent information about the heat network price increase.',
+    purpose: {
+      before:
+        'Residents of Warande made this site to provide independent information about ',
+      emphasis: 'the steep price increase',
+      after: ' of the heat network.',
+    },
     title: 'Our heat comes from wood. So why do we pay the gas price?',
     deck: (from, to, change) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}).`,

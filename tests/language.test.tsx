@@ -52,7 +52,12 @@ describe('language switcher', () => {
     expect(nl.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
     expect(nl.hero.title).toBe('Onze warmte komt uit hout. Waarom betalen we dan de gasprijs?')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
-    expect(screen.getByText(nl.hero.purpose)).toBeTruthy()
+    expect(document.querySelector('.hero-purpose')?.textContent).toBe(
+      `${nl.hero.purpose.before}${nl.hero.purpose.emphasis}${nl.hero.purpose.after}`,
+    )
+    expect(document.querySelector('.hero-purpose strong')?.textContent).toBe(
+      'de forse prijsstijging',
+    )
     expect(screen.getByText(nl.hero.deck('€40,97', '€59,31', '+45%'))).toBeTruthy()
     expect(document.querySelector('.hero-house-costs')).toBeNull()
     expect(document.querySelector('.hero-intro-copy table')).toBeNull()
@@ -284,7 +289,12 @@ describe('language switcher', () => {
     expect(en.hero.title).toBe('Our heat comes from wood. So why do we pay the gas price?')
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
-    expect(screen.getByText(en.hero.purpose)).toBeTruthy()
+    expect(document.querySelector('.hero-purpose')?.textContent).toBe(
+      `${en.hero.purpose.before}${en.hero.purpose.emphasis}${en.hero.purpose.after}`,
+    )
+    expect(document.querySelector('.hero-purpose strong')?.textContent).toBe(
+      'the steep price increase',
+    )
     expect(screen.getByText(en.hero.deck('€40.97', '€59.31', '+45%'))).toBeTruthy()
     expect(document.querySelector('.hero-house-costs')).toBeNull()
     expect(document.querySelector('.hero-intro-copy table')).toBeNull()

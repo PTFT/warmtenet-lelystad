@@ -43,7 +43,11 @@ export function Hero() {
           {messages.independenceRest}
         </p>
         <div className="hero-intro-copy">
-          <p className="hero-purpose">{messages.hero.purpose}</p>
+          <p className="hero-purpose">
+            {messages.hero.purpose.before}
+            <strong>{messages.hero.purpose.emphasis}</strong>
+            {messages.hero.purpose.after}
+          </p>
           <h1 id="paginatitel">{messages.hero.title}</h1>
           <p className="deck">
             {messages.hero.deck(
