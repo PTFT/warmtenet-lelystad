@@ -144,6 +144,13 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: nl.tariffs.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: nl.faq.title })).toBeTruthy()
     expect(screen.getByText(nl.gas.lede('€59,31'), { exact: false })).toBeTruthy()
+    expect(nl.gas.lede('€59,31')).toContain('maximaal 4% aardgas')
+    expect(nl.gas.lede('€59,31')).not.toContain('0–4%')
+    expect(screen.getByText('max. 4% gas')).toBeTruthy()
+    expect(screen.getAllByText('100% gas').length).toBeGreaterThan(0)
+    expect(screen.getByText(nl.gas.sourceNote, { exact: false })).toBeTruthy()
+    expect(nl.gas.sourceNote).toContain('Donkergrijs is de aardgasketel, lichtgrijs is aardgas-wkk')
+    expect(nl.gas.sourceNote).not.toMatch(/Donkerrood|oker/)
     expect(screen.getByRole('button', { name: nl.langNl }).getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByRole('button', { name: nl.langSwitchToEn }).getAttribute('aria-pressed')).toBe(
       'false',
@@ -159,6 +166,8 @@ describe('language switcher', () => {
     expect(
       screen.getByText(nl.biomass.chips('59', '6,6', '9', '83', '7,6', '11')),
     ).toBeTruthy()
+    expect(screen.queryByText(/Baltpool/)).toBeNull()
+    expect(screen.queryByText(/Litouw/)).toBeNull()
     expect(screen.queryByText(/€65 tot €75 per ton/)).toBeNull()
     expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
     await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(sources.length) }))
@@ -383,6 +392,12 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { name: en.generation.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.gas.title })).toBeTruthy()
     expect(screen.getByText(en.gas.lede('€59.31'), { exact: false })).toBeTruthy()
+    expect(en.gas.lede('€59.31')).toContain('at most 4% natural gas')
+    expect(en.gas.lede('€59.31')).not.toContain('0–4%')
+    expect(screen.getByText('max. 4% gas')).toBeTruthy()
+    expect(screen.getAllByText('100% gas').length).toBeGreaterThan(0)
+    expect(en.gas.sourceNote).toContain('Dark grey is the gas boiler, light grey is gas CHP')
+    expect(en.gas.sourceNote).not.toMatch(/Dark red|ochre/)
     expect(screen.getByRole('heading', { name: en.biomass.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.faq.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: en.sources.title })).toBeTruthy()
@@ -461,6 +476,8 @@ describe('language switcher', () => {
     expect(
       screen.getByText(en.biomass.chips('59', '6.6', '9', '83', '7.6', '11')),
     ).toBeTruthy()
+    expect(screen.queryByText(/Baltpool/)).toBeNull()
+    expect(screen.queryByText(/Lithuan/)).toBeNull()
     expect(screen.queryByText(/€65 to €75 per tonne/)).toBeNull()
     expect(screen.queryByText(/€8–€10 per GJ/)).toBeNull()
     for (const href of destatisCitationHrefs) {

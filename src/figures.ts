@@ -120,10 +120,6 @@ export const heat = {
 export const market = {
   destatisPercent: 24.0,
   destatisEnergiehoutPercent: 3.0,
-  baltpoolPercent: 60,
-  baltpoolFrom: 20,
-  baltpoolTo: 32,
-  baltpoolPerGj: 9,
   pruningTon: 59,
   pruningGj: 6.6,
   pruningGjPerTon: 9,
@@ -197,10 +193,6 @@ export const sources = [
   {
     title: 'Destatis GENESIS-Online – Bosbouwprijzen en energiehout (tabel 61231-0002)',
     href: 'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=',
-  },
-  {
-    title: 'Baltpool – What is driving biomass prices higher (okt 2026)',
-    href: 'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/',
   },
   {
     title: 'PBL – Eindadvies basisbedragen SDE++ 2026 (Tabel 10.2, feb 2026)',

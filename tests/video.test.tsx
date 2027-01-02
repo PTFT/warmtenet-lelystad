@@ -59,9 +59,9 @@ describe('plant video facade', () => {
     expect(youtubeIframe()).toBeNull()
     expect(document.querySelector('iframe')).toBeNull()
 
-    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(28) }))
+    await userEvent.setup().click(screen.getByRole('button', { name: nl.showAllSources(27) }))
     const number = sourceNumber(hostPlantVideoHref)
-    expect(number).toBe(20)
+    expect(number).toBe(19)
     const cite = screen.getByRole('link', {
       name: nl.sources.cite(number, nl.sources.titles[hostPlantVideoHref]),
     })
@@ -118,9 +118,9 @@ describe('plant video facade', () => {
     expect(heroSection().querySelector('.hero-media-card')?.contains(play)).toBe(true)
     expect(youtubeIframe()).toBeNull()
 
-    await user.click(screen.getByRole('button', { name: en.showAllSources(28) }))
+    await user.click(screen.getByRole('button', { name: en.showAllSources(27) }))
     const number = sourceNumber(hostPlantVideoHref)
-    expect(number).toBe(20)
+    expect(number).toBe(19)
     expect(
       screen.getByRole('link', {
         name: en.sources.cite(number, en.sources.titles[hostPlantVideoHref]),

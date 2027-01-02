@@ -31,14 +31,6 @@ export function Biomass() {
           <SourceCites hrefs={destatisCitationHrefs} />
         </li>
         <li>
-          {messages.biomass.baltpool(
-            market.baltpoolPercent,
-            market.baltpoolFrom,
-            market.baltpoolTo,
-            market.baltpoolPerGj,
-          )}
-        </li>
-        <li>
           <span>
             {messages.biomass.chips(
               formatNumber(market.pruningTon, 0, locale),
