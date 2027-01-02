@@ -1,5 +1,13 @@
 import type { Locale } from './language.ts'
 
+export type FaqLink = {
+  text: string
+  href: string
+  external?: boolean
+}
+
+export type FaqSegment = string | FaqLink
+
 export type Messages = {
   title: string
   description: string
@@ -259,6 +267,8 @@ export type Messages = {
       id: string
       question: string
       paragraphs: string[]
+      richParagraphs?: FaqSegment[][]
+      citeHref?: string
     }[]
     standingCharge: (amount: string) => string
   }
@@ -606,8 +616,9 @@ export const nl: Messages = {
   },
   faq: {
     title: 'Veelgestelde vragen',
-    summary: 'Korte antwoorden over het maximumtarief, lokale afspraken, de gaskoppeling en de aansluitplicht.',
-    lede: 'Maximumtarief, lokale afspraken, gaskoppeling en aansluitplicht.',
+    summary:
+      'Korte antwoorden over het maximumtarief, lokale afspraken, de gaskoppeling, de aansluitplicht en een klacht.',
+    lede: 'Maximumtarief, lokale afspraken, gaskoppeling, aansluitplicht en klachten.',
     standingCharge: (amount) =>
       `Een afnameplicht voor gigajoules staat er meestal niet in. Anders verwarmen mag; het vastrecht van ${amount} per jaar loopt door.`,
     items: [
@@ -644,11 +655,55 @@ export const nl: Messages = {
           'Radio Lelystad meldde op 29 december 2026 dat een bewoner van Warande de gemeenteraad en het college kritische vragen stelde over de verplichting, het vastrecht en de gevolgen voor huurders van Centrada.',
         ],
       },
+      {
+        id: 'klacht',
+        question: 'Waar kan ik een klacht indienen?',
+        paragraphs: [
+          'Eerst bij Ennatuurlijk, schriftelijk en binnen 8 weken. Beschrijf de klacht, je onderbouwing en de periode. Via klantenservice@ennatuurlijk.nl, WhatsApp 06-11461151 of 085-2734567 (werkdagen 8.30–17.00).',
+          'Geen oplossing? Binnen 12 maanden naar De Geschillencommissie Energie. Klachtengeld €162,50 excl. btw, terug als je gelijk krijgt.',
+          'De ACM behandelt geen individuele klachten, maar je kunt een melding doen via ACM ConsuWijzer. Meldingen helpen bij het toezicht.',
+        ],
+        richParagraphs: [
+          [
+            'Eerst bij Ennatuurlijk, schriftelijk en binnen 8 weken. Beschrijf de klacht, je onderbouwing en de periode. Via ',
+            { text: 'klantenservice@ennatuurlijk.nl', href: 'mailto:klantenservice@ennatuurlijk.nl' },
+            ', WhatsApp ',
+            {
+              text: '06-11461151',
+              href: 'https://wa.me/31611461151',
+              external: true,
+            },
+            ' of ',
+            { text: '085-2734567', href: 'tel:+31852734567' },
+            ' (werkdagen 8.30–17.00).',
+          ],
+          [
+            'Geen oplossing? Binnen 12 maanden naar ',
+            {
+              text: 'De Geschillencommissie Energie',
+              href: 'https://www.degeschillencommissie.nl',
+              external: true,
+            },
+            '. Klachtengeld €162,50 excl. btw, terug als je gelijk krijgt.',
+          ],
+          [
+            'De ACM behandelt geen individuele klachten, maar je kunt een melding doen via ',
+            {
+              text: 'ACM ConsuWijzer',
+              href: 'https://www.consuwijzer.nl/doe-uw-melding-bij-acm-consuwijzer',
+              external: true,
+            },
+            '. Meldingen helpen bij het toezicht.',
+          ],
+        ],
+        citeHref:
+          'https://ennatuurlijk.nl/leveringsservice/klantenservice/veelgestelde-vragen/overige-vragen',
+      },
     ],
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 27 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 28 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -705,6 +760,8 @@ export const nl: Messages = {
         'ACM ConsuWijzer – Uw rechten bij stadsverwarming en blokverwarming',
       'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027':
         'Ennatuurlijk – Waarom kan mijn voorschot voor 2027 hoger zijn?',
+      'https://ennatuurlijk.nl/leveringsservice/klantenservice/veelgestelde-vragen/overige-vragen':
+        'Ennatuurlijk – Klacht indienen en Geschillencommissie (FAQ)',
     },
     cite: (number, title) => `Bron ${number}: ${title}`,
   },
@@ -1046,8 +1103,9 @@ export const en: Messages = {
   },
   faq: {
     title: 'Frequently asked questions',
-    summary: 'Short answers on the maximum tariff, local agreements, the gas link and the connection obligation.',
-    lede: 'Maximum tariff, local agreements, gas link and connection obligation.',
+    summary:
+      'Short answers on the maximum tariff, local agreements, the gas link, the connection obligation and complaints.',
+    lede: 'Maximum tariff, local agreements, gas link, connection obligation and complaints.',
     standingCharge: (amount) =>
       `An obligation to take gigajoules is usually not included. Other heating is allowed; the standing charge of ${amount} per year continues.`,
     items: [
@@ -1084,11 +1142,55 @@ export const en: Messages = {
           'On 29 December 2026 Radio Lelystad reported that a Warande resident asked the council and the municipal executive critical questions about the obligation, the standing charge and the effect on Centrada tenants.',
         ],
       },
+      {
+        id: 'klacht',
+        question: 'Where can I file a complaint?',
+        paragraphs: [
+          'First with Ennatuurlijk, in writing and within 8 weeks. Describe the complaint, your supporting facts and the period. Via klantenservice@ennatuurlijk.nl, WhatsApp 06-11461151 or 085-2734567 (weekdays 8.30–17.00).',
+          'No solution? Within 12 months, go to De Geschillencommissie Energie. Complaint fee €162.50 excl. VAT, refunded if you win.',
+          'The ACM does not handle individual complaints, but you can file a report via ACM ConsuWijzer. Reports help with supervision.',
+        ],
+        richParagraphs: [
+          [
+            'First with Ennatuurlijk, in writing and within 8 weeks. Describe the complaint, your supporting facts and the period. Via ',
+            { text: 'klantenservice@ennatuurlijk.nl', href: 'mailto:klantenservice@ennatuurlijk.nl' },
+            ', WhatsApp ',
+            {
+              text: '06-11461151',
+              href: 'https://wa.me/31611461151',
+              external: true,
+            },
+            ' or ',
+            { text: '085-2734567', href: 'tel:+31852734567' },
+            ' (weekdays 8.30–17.00).',
+          ],
+          [
+            'No solution? Within 12 months, go to ',
+            {
+              text: 'De Geschillencommissie Energie',
+              href: 'https://www.degeschillencommissie.nl',
+              external: true,
+            },
+            '. Complaint fee €162.50 excl. VAT, refunded if you win.',
+          ],
+          [
+            'The ACM does not handle individual complaints, but you can file a report via ',
+            {
+              text: 'ACM ConsuWijzer',
+              href: 'https://www.consuwijzer.nl/doe-uw-melding-bij-acm-consuwijzer',
+              external: true,
+            },
+            '. Reports help with supervision.',
+          ],
+        ],
+        citeHref:
+          'https://ennatuurlijk.nl/leveringsservice/klantenservice/veelgestelde-vragen/overige-vragen',
+      },
     ],
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 27 public publications.',
+    summary: 'The figures on this page come from 28 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1145,6 +1247,8 @@ export const en: Messages = {
         'ACM ConsuWijzer – Your rights with district heating and block heating',
       'https://ennatuurlijk.nl/leveringsservice/klantenservice/tarieven/voorschot-2027':
         'Ennatuurlijk – Why can my advance payment for 2027 be higher?',
+      'https://ennatuurlijk.nl/leveringsservice/klantenservice/veelgestelde-vragen/overige-vragen':
+        'Ennatuurlijk – Filing a complaint and the Disputes Committee (FAQ)',
     },
     cite: (number, title) => `Source ${number}: ${title}`,
   },
