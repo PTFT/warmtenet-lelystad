@@ -43,18 +43,6 @@ export type Messages = {
   hero: {
     purpose: string
     title: string
-    houseCostsKicker: string
-    houseCostsType: string
-    houseCostsYear: string
-    houseCostsMonth: string
-    houseCostsUsage: (gj: string) => string
-    houseCostsNote: string
-    houseCostsCalc: string
-    houses: {
-      flat: string
-      terrace: string
-      semi: string
-    }
     deck: (from: string, to: string, change: string) => string
     pointsHeading: string
     points: (
@@ -331,19 +319,6 @@ export const nl: Messages = {
     purpose:
       'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren over de prijsstijging van het warmtenet.',
     title: 'Onze warmte komt uit hout. Waarom betalen we dan de gasprijs?',
-    houseCostsKicker: 'Extra in 2027, afgerond op hele euro’s',
-    houseCostsType: 'Woningtype',
-    houseCostsYear: 'Per jaar',
-    houseCostsMonth: 'Per maand',
-    houseCostsUsage: (gj) => `${gj} GJ`,
-    houseCostsNote:
-      'Warande is energiezuinig gebouwd, dus je verbruik ligt waarschijnlijk lager. Gemiddelden volgens Keuze.nl.',
-    houseCostsCalc: 'Reken met je eigen verbruik in de rekentool hieronder.',
-    houses: {
-      flat: 'Appartement',
-      terrace: 'Tussenwoning',
-      semi: 'Twee-onder-een-kap',
-    },
     deck: (from, to, change) =>
       `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}).`,
     pointsHeading: 'Wat je moet weten',
@@ -780,19 +755,6 @@ export const en: Messages = {
     purpose:
       'Residents of Warande made this site to provide independent information about the heat network price increase.',
     title: 'Our heat comes from wood. So why do we pay the gas price?',
-    houseCostsKicker: 'Extra in 2027, rounded to whole euros',
-    houseCostsType: 'House type',
-    houseCostsYear: 'Per year',
-    houseCostsMonth: 'Per month',
-    houseCostsUsage: (gj) => `${gj} GJ`,
-    houseCostsNote:
-      'Warande homes are built to be energy-efficient, so your usage is likely lower. Averages according to Keuze.nl.',
-    houseCostsCalc: 'Calculate with your own usage in the calculator below.',
-    houses: {
-      flat: 'Apartment',
-      terrace: 'Terraced house',
-      semi: 'Semi-detached house',
-    },
     deck: (from, to, change) =>
       `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}).`,
     pointsHeading: 'What you need to know',

@@ -54,9 +54,8 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
     expect(screen.getByText(nl.hero.purpose)).toBeTruthy()
     expect(screen.getByText(nl.hero.deck('€40,97', '€59,31', '+45%'))).toBeTruthy()
-    expect(screen.getByText('+€525')).toBeTruthy()
-    expect(screen.getByText('+€635')).toBeTruthy()
-    expect(screen.getByText('+€826')).toBeTruthy()
+    expect(document.querySelector('.hero-house-costs')).toBeNull()
+    expect(document.querySelector('.hero-intro-copy table')).toBeNull()
     expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
     expect(
@@ -287,9 +286,8 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
     expect(screen.getByText(en.hero.purpose)).toBeTruthy()
     expect(screen.getByText(en.hero.deck('€40.97', '€59.31', '+45%'))).toBeTruthy()
-    expect(screen.getByText('+€525')).toBeTruthy()
-    expect(screen.getByText('+€635')).toBeTruthy()
-    expect(screen.getByText('+€826')).toBeTruthy()
+    expect(document.querySelector('.hero-house-costs')).toBeNull()
+    expect(document.querySelector('.hero-intro-copy table')).toBeNull()
     expect(screen.getByText(en.brandName)).toBeTruthy()
     expect(screen.getByText(en.independenceMark)).toBeTruthy()
     expect(
