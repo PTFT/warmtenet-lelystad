@@ -41,16 +41,21 @@ export type Messages = {
   scrollHint: string
   opensNewTab: string
   hero: {
+    purpose: string
     title: string
-    deck: (
-      from: string,
-      to: string,
-      change: string,
-      gj: number,
-      extra: string,
-      year2026: string,
-      year2027: string,
-    ) => string
+    houseCostsKicker: string
+    houseCostsType: string
+    houseCostsYear: string
+    houseCostsMonth: string
+    houseCostsUsage: (gj: string) => string
+    houseCostsNote: string
+    houseCostsCalc: string
+    houses: {
+      flat: string
+      terrace: string
+      semi: string
+    }
+    deck: (from: string, to: string, change: string) => string
     pointsHeading: string
     points: (
       vat: number,
@@ -323,9 +328,24 @@ export const nl: Messages = {
   scrollHint: 'Op een smal scherm veeg je de tabel opzij.',
   opensNewTab: ' (opent in een nieuw tabblad)',
   hero: {
-    title: 'Je warmterekening stijgt in 2027 fors. Is dat terecht?',
-    deck: (from, to, change, gj, extra, year2026, year2027) =>
-      `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}). Bij ${gj} GJ betaal je ongeveer ${extra} meer per jaar (ongeveer ${year2026} → ${year2027}). Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.`,
+    purpose:
+      'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren over de prijsstijging van het warmtenet.',
+    title: 'Onze warmte komt uit hout. Waarom betalen we dan de gasprijs?',
+    houseCostsKicker: 'Extra in 2027, afgerond op hele euro’s',
+    houseCostsType: 'Woningtype',
+    houseCostsYear: 'Per jaar',
+    houseCostsMonth: 'Per maand',
+    houseCostsUsage: (gj) => `${gj} GJ`,
+    houseCostsNote:
+      'Warande is energiezuinig gebouwd, dus je verbruik ligt waarschijnlijk lager. Gemiddelden volgens Keuze.nl.',
+    houseCostsCalc: 'Reken met je eigen verbruik in de rekentool hieronder.',
+    houses: {
+      flat: 'Appartement',
+      terrace: 'Tussenwoning',
+      semi: 'Twee-onder-een-kap',
+    },
+    deck: (from, to, change) =>
+      `Ennatuurlijk verhoogt de prijs per GJ van ${from} naar ${to} (${change}).`,
     pointsHeading: 'Wat je moet weten',
     points: (vat, fixedCharge, biomass, gas) => [
       {
@@ -757,9 +777,24 @@ export const en: Messages = {
   scrollHint: 'On a narrow screen, swipe the table sideways.',
   opensNewTab: ' (opens in a new tab)',
   hero: {
-    title: 'Your heating bill rises sharply in 2027. Is that fair?',
-    deck: (from, to, change, gj, extra, year2026, year2027) =>
-      `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}). At ${gj} GJ you pay about ${extra} more per year (about ${year2026} → ${year2027}). This site was made by residents of Warande to provide independent information and context on the heat network price increase.`,
+    purpose:
+      'Residents of Warande made this site to provide independent information about the heat network price increase.',
+    title: 'Our heat comes from wood. So why do we pay the gas price?',
+    houseCostsKicker: 'Extra in 2027, rounded to whole euros',
+    houseCostsType: 'House type',
+    houseCostsYear: 'Per year',
+    houseCostsMonth: 'Per month',
+    houseCostsUsage: (gj) => `${gj} GJ`,
+    houseCostsNote:
+      'Warande homes are built to be energy-efficient, so your usage is likely lower. Averages according to Keuze.nl.',
+    houseCostsCalc: 'Calculate with your own usage in the calculator below.',
+    houses: {
+      flat: 'Apartment',
+      terrace: 'Terraced house',
+      semi: 'Semi-detached house',
+    },
+    deck: (from, to, change) =>
+      `Ennatuurlijk raises the GJ price from ${from} to ${to} (${change}).`,
     pointsHeading: 'What you need to know',
     points: (vat, fixedCharge, biomass, gas) => [
       {

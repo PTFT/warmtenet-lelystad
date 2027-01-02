@@ -226,6 +226,93 @@ h3 {
   margin: 1.5rem 0 0;
 }
 
+.hero-purpose {
+  max-width: 62ch;
+  margin: 0 0 0.7rem;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.hero-house-costs {
+  margin: 0.95rem 0 0.85rem;
+}
+
+.hero-house-costs table {
+  width: 100%;
+  max-width: 28rem;
+  min-width: 0;
+  border-collapse: collapse;
+}
+
+.hero-house-costs caption {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.hero-house-costs th,
+.hero-house-costs td {
+  padding: 0.38rem 0.55rem 0.38rem 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+  position: static;
+  background: transparent;
+}
+
+.hero-house-costs thead th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.hero-house-costs tbody th {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hero-house-costs th:last-child,
+.hero-house-costs td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.hero-house-costs th:nth-child(2),
+.hero-house-costs td:nth-child(2) {
+  text-align: right;
+}
+
+.hero-house-gj {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-house-costs td {
+  color: var(--leaf-dark);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero-house-costs .hint {
+  max-width: 62ch;
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+}
+
+.hero-house-costs .hint a {
+  font-weight: 600;
+}
+
 .hero-points-heading {
   margin: 0.7rem 0 0.28rem;
   font-size: clamp(1.0625rem, 1.638vw, 1.3375rem);
@@ -1970,6 +2057,8 @@ tbody th {
   .fine,
   .chapter-summary,
   .hero-points,
+  .hero-purpose,
+  .hero-house-costs .hint,
   .independence-pill {
     max-width: 70ch;
   }

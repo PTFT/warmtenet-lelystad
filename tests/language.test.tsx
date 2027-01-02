@@ -50,13 +50,13 @@ describe('language switcher', () => {
     expect(document.documentElement.lang).toBe('nl')
     expect(document.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
     expect(nl.title).toBe('Warmtenet Lelystad: waar betaal je in 2027 voor?')
-    expect(nl.hero.title).toBe('Je warmterekening stijgt in 2027 fors. Is dat terecht?')
+    expect(nl.hero.title).toBe('Onze warmte komt uit hout. Waarom betalen we dan de gasprijs?')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(nl.hero.title)
-    expect(
-      screen.getByText(
-        nl.hero.deck('€40,97', '€59,31', '+45%', 35, '€718', '€2.262', '€2.979'),
-      ),
-    ).toBeTruthy()
+    expect(screen.getByText(nl.hero.purpose)).toBeTruthy()
+    expect(screen.getByText(nl.hero.deck('€40,97', '€59,31', '+45%'))).toBeTruthy()
+    expect(screen.getByText('+€525')).toBeTruthy()
+    expect(screen.getByText('+€635')).toBeTruthy()
+    expect(screen.getByText('+€826')).toBeTruthy()
     expect(screen.getByText(nl.brandName)).toBeTruthy()
     expect(screen.getByText(nl.independenceMark)).toBeTruthy()
     expect(
@@ -64,7 +64,7 @@ describe('language switcher', () => {
         'Deze site is gemaakt door bewoners van Warande om onafhankelijk te informeren en context te geven bij de prijsstijging van het warmtenet.',
         { exact: false },
       ),
-    ).toHaveLength(2)
+    ).toHaveLength(1)
     expect(screen.getByRole('heading', { name: 'Wat je moet weten' })).toBeTruthy()
     expect(screen.getByText('Monopolie:')).toBeTruthy()
     expect(screen.getByText('bewoners zijn verplicht aangesloten', { exact: false })).toBeTruthy()
@@ -282,14 +282,14 @@ describe('language switcher', () => {
     expect(document.documentElement.lang).toBe('en')
     expect(document.title).toBe('Lelystad district heating: what are you paying for in 2027?')
     expect(en.title).toBe('Lelystad district heating: what are you paying for in 2027?')
-    expect(en.hero.title).toBe('Your heating bill rises sharply in 2027. Is that fair?')
+    expect(en.hero.title).toBe('Our heat comes from wood. So why do we pay the gas price?')
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title)
-    expect(
-      screen.getByText(
-        en.hero.deck('€40.97', '€59.31', '+45%', 35, '€718', '€2,262', '€2,979'),
-      ),
-    ).toBeTruthy()
+    expect(screen.getByText(en.hero.purpose)).toBeTruthy()
+    expect(screen.getByText(en.hero.deck('€40.97', '€59.31', '+45%'))).toBeTruthy()
+    expect(screen.getByText('+€525')).toBeTruthy()
+    expect(screen.getByText('+€635')).toBeTruthy()
+    expect(screen.getByText('+€826')).toBeTruthy()
     expect(screen.getByText(en.brandName)).toBeTruthy()
     expect(screen.getByText(en.independenceMark)).toBeTruthy()
     expect(
@@ -297,7 +297,7 @@ describe('language switcher', () => {
         'This site was made by residents of Warande to provide independent information and context on the heat network price increase.',
         { exact: false },
       ),
-    ).toHaveLength(2)
+    ).toHaveLength(1)
     expect(screen.getByRole('heading', { name: 'What you need to know' })).toBeTruthy()
     expect(screen.getByText('Monopoly:')).toBeTruthy()
     expect(
