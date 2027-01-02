@@ -100,6 +100,21 @@ test('dutch parsing and step snapping', () => {
   assert.equal(snapToStep(90, 5, 50, 1), 50)
 })
 
+test('hero house types match the calculator extras', () => {
+  const expected = [
+    { gj: 24.5, extraYear: 52497, extraMonth: 4375, extraWhole: '+€525', monthWhole: '+€44' },
+    { gj: 30.5, extraYear: 63501, extraMonth: 5292, extraWhole: '+€635', monthWhole: '+€53' },
+    { gj: 40.9, extraYear: 82575, extraMonth: 6881, extraWhole: '+€826', monthWhole: '+€69' },
+  ]
+  for (const row of expected) {
+    const result = breakdown(row.gj)
+    assert.equal(result.extraYear, row.extraYear)
+    assert.equal(result.extraMonth, row.extraMonth)
+    assert.equal(signedEuroWholeFromCents(result.extraYear), row.extraWhole)
+    assert.equal(signedEuroWholeFromCents(result.extraMonth), row.monthWhole)
+  }
+})
+
 test('usage slider keeps Keuze.nl house averages exact', () => {
   assert.equal(usageBounds.defaultGj, 35)
   assert.equal(usageBounds.step, 0.1)
