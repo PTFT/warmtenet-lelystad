@@ -102,7 +102,7 @@ describe('sequential reading and progressive disclosure', () => {
     renderApp()
 
     const number = sourceNumber(hostPlantVideoHref)
-    expect(number).toBe(20)
+    expect(number).toBe(19)
     expect(document.getElementById(sourceAnchorId(number))?.hidden).toBe(true)
 
     await user.click(
@@ -130,7 +130,7 @@ describe('sequential reading and progressive disclosure', () => {
     expect(en.calc.year2026).toBe('Annual costs 2026 (Ennatuurlijk)')
     expect(screen.queryByText(/ACM maximum\)/)).toBeNull()
     expect(screen.getByRole('button', { name: en.showCalculation })).toBeTruthy()
-    expect(screen.getByRole('button', { name: en.showAllSources(28) })).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.showAllSources(27) })).toBeTruthy()
     expect(screen.getByRole('link', { name: en.hero.ctaPrimary })).toHaveProperty(
       'hash',
       '#rekentool',

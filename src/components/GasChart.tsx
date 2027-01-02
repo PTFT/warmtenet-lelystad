@@ -210,7 +210,7 @@ export function GasChart() {
                       <span className="gas-ketel" style={{ width: `${network.aardgasketelPct}%` }} />
                       <span className="gas-wkk" style={{ width: `${network.aardgasWkkPct}%` }} />
                     </div>
-                    <p className="gas-pct">{network.totaalGasPct}%</p>
+                    <p className="gas-pct">{messages.gas.barPct(network.totaalGasPct, isWarande)}</p>
                   </div>
                 </li>
               )

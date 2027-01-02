@@ -97,7 +97,7 @@ describe('mobile chapter disclosure', () => {
     expect(detailsHidden('tarieven')).toBe(true)
   })
 
-  it('opens only the sources chapter for citations 21 and 22', async () => {
+  it('opens only the sources chapter for citations 20 and 21', async () => {
     const user = userEvent.setup()
     renderApp()
 

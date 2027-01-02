@@ -223,6 +223,7 @@ export type Messages = {
     legendNone: string
     empty: string
     pinned: string
+    barPct: (pct: number, warande: boolean) => string
     barAria: (
       name: string,
       total: number,
@@ -241,7 +242,6 @@ export type Messages = {
     lede: string
     priceTitle: string
     destatis: (percent: string, energiehout: string) => string
-    baltpool: (percent: number, from: number, to: number, perGj: number) => string
     chips: (
       pruningTon: string,
       pruningGj: string,
@@ -559,7 +559,7 @@ export const nl: Messages = {
     title: 'Aandeel aardgas per warmtenet',
     summary: 'Warande gebruikt weinig gas, maar betaalt hetzelfde GJ-tarief als een gasgestookt net.',
     lede: (tariff) =>
-      `Eén landelijk tarief van ${tariff} per GJ, ongeacht centrale of brandstof. Warande (0–4% aardgas, 96% lokale biomassa) betaalt daardoor hetzelfde per GJ als een warmtenet op aardgas. 40 van de 69 warmtenetten van Ennatuurlijk draaien nu voor 100% op aardgas, zoals Zeewolde Polderwijk.`,
+      `Eén landelijk tarief van ${tariff} per GJ, ongeacht centrale of brandstof. Warande (maximaal 4% aardgas, 96% lokale biomassa) betaalt daardoor hetzelfde per GJ als een warmtenet op aardgas. 40 van de 69 warmtenetten van Ennatuurlijk draaien nu voor 100% op aardgas, zoals Zeewolde Polderwijk.`,
     naturalGas: 'aardgas',
     sales: (gj) => `${gj} GJ afzet`,
     weighted: 'Gewogen gemiddelde',
@@ -582,12 +582,13 @@ export const nl: Messages = {
     legendNone: 'Geen aardgas',
     empty: 'Geen warmtenet gevonden.',
     pinned: 'Lelystad Warande valt buiten deze top 15 en staat hier extra.',
+    barPct: (pct, warande) => (warande ? `max. ${pct}% gas` : `${pct}% gas`),
     barAria: (name, total, boiler, chp, sales) =>
       `${name}: ${total}% aardgas, waarvan ${boiler}% aardgasketel en ${chp}% aardgas-wkk. Afzet ${sales} GJ.`,
     source: 'Bron:',
     sourceTitle: 'Ennatuurlijk – Cijfers warmte-etiketten 2025',
     sourceNote:
-      '. De balk loopt van 0% tot 100%. Donkerrood is de aardgasketel, oker is aardgas-wkk. Door afronding in het etiket tellen de bronnen bij een paar netten op tot 99% of 101%.',
+      '. De balk loopt van 0% tot 100%. Donkergrijs is de aardgasketel, lichtgrijs is aardgas-wkk. Lelystad Warande is groen gemarkeerd. Door afronding in het etiket tellen de bronnen bij een paar netten op tot 99% of 101%.',
     missingWarande: 'Lelystad Warande ontbreekt in het etiket 2025',
   },
   biomass: {
@@ -597,8 +598,6 @@ export const nl: Messages = {
     priceTitle: 'Wat er in 2026 met de houtsnipperprijs gebeurde',
     destatis: (percent, energiehout) =>
       `Duitse Destatis-index voor industriële houtsnippers: oktober 2026 ${percent}% hoger dan een jaar eerder (gepubliceerd 10 december 2026). De index meet industriële houtsnippers, niet boshout. Energiehout: september 2026 ${energiehout}% hoger.`,
-    baltpool: (percent, from, to, perGj) =>
-      `Baltpool, vierde kwartaal: ongeveer ${percent}% hoger dan een jaar eerder, van €${from} naar ruim €${to} per MWh, ongeveer €${perGj} per GJ.`,
     chips: (pruningTon, pruningGj, pruningGjPerTon, chipsTon, chipsGj, chipsGjPerTon) =>
       `PBL SDE++ 2026: €${pruningTon}/ton (€${pruningGj}/GJ bij ${pruningGjPerTon} GJ/ton) voor snoei- en dunningshout bij grote centrales; €${chipsTon}/ton (€${chipsGj}/GJ bij ${chipsGjPerTon} GJ/ton) voor schone houtsnippers.`,
     causes:
@@ -703,7 +702,7 @@ export const nl: Messages = {
   },
   sources: {
     title: 'Bronnen',
-    summary: 'De cijfers op deze pagina komen uit 28 openbare publicaties.',
+    summary: 'De cijfers op deze pagina komen uit 27 openbare publicaties.',
     lede: 'De openbare publicaties staan hieronder.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -732,8 +731,6 @@ export const nl: Messages = {
         'Destatis GENESIS-Online – Producentenprijsindex industriële houtsnippers (tabel 61241-0006)',
       'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=':
         'Destatis GENESIS-Online – Bosbouwprijzen en energiehout (tabel 61231-0002)',
-      'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
-        'Baltpool – What is driving biomass prices higher (okt 2026)',
       'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf':
         'PBL – Eindadvies basisbedragen SDE++ 2026 (Tabel 10.2, feb 2026)',
       'https://www.gemeentelelystad.nl/nieuweenergie':
@@ -1046,7 +1043,7 @@ export const en: Messages = {
     title: 'Natural gas share per heat network',
     summary: 'Warande uses little gas, but pays the same GJ rate as a gas-fired network.',
     lede: (tariff) =>
-      `One national rate of ${tariff} per GJ, regardless of plant or fuel. Warande (0–4% natural gas, 96% local biomass) therefore pays the same per GJ as a heat network on natural gas. 40 of Ennatuurlijk's 69 heat networks now run 100% on natural gas, such as Zeewolde Polderwijk.`,
+      `One national rate of ${tariff} per GJ, regardless of plant or fuel. Warande (at most 4% natural gas, 96% local biomass) therefore pays the same per GJ as a heat network on natural gas. 40 of Ennatuurlijk's 69 heat networks now run 100% on natural gas, such as Zeewolde Polderwijk.`,
     naturalGas: 'natural gas',
     sales: (gj) => `${gj} GJ sales`,
     weighted: 'Weighted average',
@@ -1069,12 +1066,13 @@ export const en: Messages = {
     legendNone: 'No natural gas',
     empty: 'No heat network found.',
     pinned: 'Lelystad Warande falls outside this top 15 and is shown here as well.',
+    barPct: (pct, warande) => (warande ? `max. ${pct}% gas` : `${pct}% gas`),
     barAria: (name, total, boiler, chp, sales) =>
       `${name}: ${total}% natural gas, of which ${boiler}% gas boiler and ${chp}% gas CHP. Sales ${sales} GJ.`,
     source: 'Source:',
     sourceTitle: 'Ennatuurlijk – Heat label figures 2025',
     sourceNote:
-      '. The bar runs from 0% to 100%. Dark red is the gas boiler, ochre is gas CHP. Because of rounding on the label, the sources add up to 99% or 101% for a few networks.',
+      '. The bar runs from 0% to 100%. Dark grey is the gas boiler, light grey is gas CHP. Lelystad Warande is marked in green. Because of rounding on the label, the sources add up to 99% or 101% for a few networks.',
     missingWarande: 'Lelystad Warande is missing from the 2025 heat label',
   },
   biomass: {
@@ -1084,8 +1082,6 @@ export const en: Messages = {
     priceTitle: 'What happened to the wood-chip price in 2026',
     destatis: (percent, energiehout) =>
       `German Destatis index for industrial wood chips: October 2026 ${percent}% higher than a year earlier (published 10 December 2026). The index measures industrial wood chips, not forest wood. Energiehout: September 2026 ${energiehout}% higher.`,
-    baltpool: (percent, from, to, perGj) =>
-      `Baltpool, fourth quarter: about ${percent}% higher than a year earlier, from €${from} to just over €${to} per MWh, about €${perGj} per GJ.`,
     chips: (pruningTon, pruningGj, pruningGjPerTon, chipsTon, chipsGj, chipsGjPerTon) =>
       `PBL SDE++ 2026: €${pruningTon}/tonne (€${pruningGj}/GJ at ${pruningGjPerTon} GJ/tonne) for pruning and thinning wood at large plants; €${chipsTon}/tonne (€${chipsGj}/GJ at ${chipsGjPerTon} GJ/tonne) for clean wood chips.`,
     causes:
@@ -1190,7 +1186,7 @@ export const en: Messages = {
   },
   sources: {
     title: 'Sources',
-    summary: 'The figures on this page come from 28 public publications.',
+    summary: 'The figures on this page come from 27 public publications.',
     lede: 'The public publications are listed below.',
     titles: {
       'https://ennatuurlijk.nl/ennatuurlijk-maakt-warmtetarieven-voor-2027-bekend':
@@ -1219,8 +1215,6 @@ export const en: Messages = {
         'Destatis GENESIS-Online – Producer price index industrial wood chips (table 61241-0006)',
       'https://www-genesis.destatis.de/datenbank/online/statistic/61231/table/61231-0002/search/s/cm9oaG9seiUyMFVORCUyMGluZHVzdHJpZWhvbHo=':
         'Destatis GENESIS-Online – Forestry prices and energy wood (table 61231-0002)',
-      'https://www.baltpool.eu/en/as-the-heating-season-begins-what-is-driving-biomass-prices-higher/':
-        'Baltpool – What is driving biomass prices higher (Oct 2026)',
       'https://www.pbl.nl/downloads/pbl-2026-eindadvies-sde-plus-plus-2026-5698pdf':
         'PBL – Final Advice SDE++ 2026 Base Rates (Table 10.2, Feb 2026)',
       'https://www.gemeentelelystad.nl/nieuweenergie':

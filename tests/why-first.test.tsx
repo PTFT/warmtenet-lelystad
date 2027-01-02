@@ -92,7 +92,7 @@ describe('why-first page structure', () => {
     const user = userEvent.setup()
     renderApp()
 
-    expect(sources).toHaveLength(28)
+    expect(sources).toHaveLength(27)
     await user.click(
       screen.getByRole('button', {
         name: nl.faq.items.find((item) => item.id === 'locatie')!.question,
@@ -114,7 +114,7 @@ describe('why-first page structure', () => {
     )
     expect(screen.getByText(councilQuestion!)).toBeTruthy()
     const pvv = sourceNumber(radioLelystadPvvCitationHref)
-    expect(pvv).toBe(21)
+    expect(pvv).toBe(20)
     expect(
       screen.getByRole('link', {
         name: nl.sources.cite(pvv, nl.sources.titles[radioLelystadPvvCitationHref]),
@@ -127,7 +127,7 @@ describe('why-first page structure', () => {
       }),
     )
     const warande = sourceNumber(radioLelystadWarandeCitationHref)
-    expect(warande).toBe(22)
+    expect(warande).toBe(21)
     const warandeCites = screen.getAllByRole('link', {
       name: nl.sources.cite(warande, nl.sources.titles[radioLelystadWarandeCitationHref]),
     })
@@ -174,7 +174,7 @@ describe('why-first page structure', () => {
         ?.querySelector('a[href="https://www.consuwijzer.nl/doe-uw-melding-bij-acm-consuwijzer"]'),
     ).toBeTruthy()
     const complaintSource = sourceNumber(ennatuurlijkComplaintCitationHref)
-    expect(complaintSource).toBe(28)
+    expect(complaintSource).toBe(27)
     expect(
       screen.getByRole('link', {
         name: nl.sources.cite(
