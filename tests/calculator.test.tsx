@@ -151,25 +151,20 @@ describe('calculator house-type cards', () => {
 
     const number = sourceNumber(keuzeCitationHref)
     expect(number).toBe(7)
-    expect(screen.getAllByText(nl.calc.houseWarandeNote, { exact: false }).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(nl.calc.housePickerHint, { exact: false }).length).toBeGreaterThan(0)
+    expect(screen.getByText(nl.calc.houseWarandeNote, { exact: false })).toBeTruthy()
+    expect(screen.getByText(nl.calc.housePickerHint, { exact: false })).toBeTruthy()
     expect(
-      screen.getAllByRole('link', {
+      screen.getByRole('link', {
         name: nl.sources.cite(number, nl.sources.titles[keuzeCitationHref]),
-      }).length,
-    ).toBeGreaterThan(0)
-    expect(
-      screen.getAllByRole('link', {
-        name: nl.sources.cite(number, nl.sources.titles[keuzeCitationHref]),
-      })[0],
+      }),
     ).toHaveProperty('hash', `#${sourceAnchorId(number)}`)
 
     await user.click(screen.getByRole('button', { name: nl.langSwitchToEn }))
 
     expect(screen.getByText(en.calc.housePicker)).toBeTruthy()
     expect(screen.getByText(en.calc.customUsage)).toBeTruthy()
-    expect(screen.getAllByText(en.calc.houseWarandeNote, { exact: false }).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(en.calc.housePickerHint, { exact: false }).length).toBeGreaterThan(0)
+    expect(screen.getByText(en.calc.houseWarandeNote, { exact: false })).toBeTruthy()
+    expect(screen.getByText(en.calc.housePickerHint, { exact: false })).toBeTruthy()
     const englishUsage = en.calc.houseUsage(formatInput(30.5, usageBounds.step, 'en'))
     expect(
       screen.getByRole('button', {
@@ -177,9 +172,9 @@ describe('calculator house-type cards', () => {
       }),
     ).toBeTruthy()
     expect(
-      screen.getAllByRole('link', {
+      screen.getByRole('link', {
         name: en.sources.cite(number, en.sources.titles[keuzeCitationHref]),
-      }).length,
-    ).toBeGreaterThan(0)
+      }),
+    ).toBeTruthy()
   })
 })
